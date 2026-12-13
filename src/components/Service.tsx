@@ -12,7 +12,7 @@ function BlockTitle({ icon: Icon, title, source }: { icon: React.ElementType; ti
         <div className="w-8 h-8 rounded-lg bg-brand-tint grid place-items-center text-brand">
           <Icon size={16} />
         </div>
-        <span className="text-[13px] font-semibold text-ink">{title}</span>
+        <span className="text-[15px] font-semibold text-ink">{title}</span>
       </div>
       <span className="source-note">{source}</span>
     </div>
@@ -52,7 +52,7 @@ export default function Service() {
                   <tr key={m.role}>
                     <td className="text-ink font-medium">{m.role}</td>
                     <td className="text-brand font-medium tabular">{m.count}</td>
-                    <td className="text-[12px]">{m.desc}</td>
+                    <td className="text-[14px]">{m.desc}</td>
                   </tr>
                 ))}
               </tbody>
@@ -71,12 +71,12 @@ export default function Service() {
             <div className="space-y-2.5">
               {videoTypes.map((v, i) => (
                 <div key={v.name} className="flex gap-3.5 rounded-lg border border-line bg-mist/40 p-3.5">
-                  <span className="w-7 h-7 rounded-md bg-white border border-line text-brand grid place-items-center font-mono text-[10px] shrink-0">
+                  <span className="w-7 h-7 rounded-md bg-white border border-line text-brand grid place-items-center font-mono text-[12px] shrink-0">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <div className="text-[13px] font-medium text-ink">{v.name}</div>
-                    <div className="mt-1 text-[11px] leading-6 text-muted">{v.desc}</div>
+                    <div className="text-[15px] font-medium text-ink">{v.name}</div>
+                    <div className="mt-1 text-[13px] leading-6 text-muted">{v.desc}</div>
                   </div>
                 </div>
               ))}
@@ -96,10 +96,10 @@ export default function Service() {
               {equipment.map((e) => (
                 <div key={e.name} className="rounded-lg border border-line p-3.5">
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-[13px] font-medium text-ink">{e.name}</span>
-                    <span className="text-[11px] text-brand">{e.model}</span>
+                    <span className="text-[15px] font-medium text-ink">{e.name}</span>
+                    <span className="text-[13px] text-brand">{e.model}</span>
                   </div>
-                  <div className="mt-1.5 text-[11px] leading-6 text-muted">{e.spec}</div>
+                  <div className="mt-1.5 text-[13px] leading-6 text-muted">{e.spec}</div>
                 </div>
               ))}
             </div>
@@ -114,15 +114,15 @@ export default function Service() {
             className="card rounded-xl p-5 md:p-6 bg-white"
           >
             <BlockTitle icon={WandSparkles} title="动画设计制作" source="P.45–47" />
-            <p className="text-[12px] leading-7 text-ink-soft">{animation.intro}</p>
+            <p className="text-[14px] leading-7 text-ink-soft">{animation.intro}</p>
             <div className="flex flex-wrap gap-2 mt-4">
               {animation.types.map((t) => (
-                <span key={t} className="text-[11px] text-ink-soft bg-mist border border-line px-2.5 py-1 rounded">{t}</span>
+                <span key={t} className="text-[13px] text-ink-soft bg-mist border border-line px-2.5 py-1 rounded">{t}</span>
               ))}
             </div>
             <div className="mt-5 grid grid-cols-2 gap-x-6">
               {animation.spec.map((s) => (
-                <div key={s.k} className="flex justify-between text-[11px] py-2 border-b border-line">
+                <div key={s.k} className="flex justify-between text-[13px] py-2 border-b border-line">
                   <span className="text-muted">{s.k}</span>
                   <span className="text-ink-soft">{s.v}</span>
                 </div>

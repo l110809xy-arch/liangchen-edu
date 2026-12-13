@@ -24,12 +24,12 @@ export default function CTA() {
           >
             <div className="flex items-center gap-3 mb-4">
               <span className="w-8 h-0.5 bg-white/70 rounded-full" />
-              <span className="font-mono text-[10px] tracking-[0.22em] text-white/55 uppercase">Let's Work Together</span>
+              <span className="font-mono text-[12px] tracking-[0.22em] text-white/55 uppercase">Let's Work Together</span>
             </div>
             <h2 className="serif-display leading-[1.35] text-[clamp(1.6rem,3.4vw,2.4rem)]">
               聊聊你的<span className="text-white/55">建设需求</span>
             </h2>
-            <p className="mt-4 text-[13px] leading-8 text-white/65 max-w-xl">
+            <p className="mt-4 text-[15px] leading-8 text-white/65 max-w-xl">
               从课程规划、资源库建设到成片交付，告诉我们你的目标，我们会给出可落地的方案建议。
             </p>
           </motion.div>
@@ -41,16 +41,16 @@ export default function CTA() {
             transition={{ duration: 0.65, delay: 0.12 }}
             className="flex flex-wrap items-center gap-3 shrink-0"
           >
-            <button onClick={openContact} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-white text-ink text-[13px] font-medium hover:bg-white/90 transition-colors">
+            <button onClick={openContact} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-white text-ink text-[15px] font-medium hover:bg-white/90 transition-colors">
               <Phone size={15} /> 咨询热线 <ArrowRight size={15} />
             </button>
-            <a href="#cases" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md border border-white/30 text-white text-[13px] font-medium hover:bg-white/10 transition-colors">
+            <a href="#cases" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md border border-white/30 text-white text-[15px] font-medium hover:bg-white/10 transition-colors">
               查看项目案例
             </a>
           </motion.div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-white/40">
+        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-2 text-[13px] text-white/40">
           <span>{brand.company}</span>
           <span>{project} · {brand.school}</span>
         </div>

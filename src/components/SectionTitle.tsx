@@ -41,7 +41,7 @@ export default function SectionTitle({
       <motion.h2
         custom={2}
         variants={rise}
-        className="serif-display text-[clamp(1.5rem,3vw,2.1rem)] text-ink leading-snug"
+        className="serif-display text-[clamp(1.7rem,3.3vw,2.4rem)] text-ink leading-snug"
       >
         {title}
       </motion.h2>
@@ -49,7 +49,7 @@ export default function SectionTitle({
         <motion.p
           custom={3}
           variants={rise}
-          className={`mt-3 text-[13px] leading-7 text-muted max-w-2xl ${align === "center" ? "mx-auto" : ""}`}
+          className={`mt-3 text-[15px] leading-7 text-muted max-w-2xl ${align === "center" ? "mx-auto" : ""}`}
         >
           {desc}
         </motion.p>

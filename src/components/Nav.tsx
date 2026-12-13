@@ -65,8 +65,8 @@ export default function Nav() {
         <a href="#top" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <Mark size={36} light={!scrolled} />
           <div className="leading-tight">
-            <div className={cn("text-[13px] font-semibold transition-colors", scrolled ? "text-ink" : "text-white")}>良辰集团</div>
-            <div className={cn("text-[9px] tracking-[0.06em] transition-colors", scrolled ? "text-muted" : "text-white/60")}>创新教育技术 · 共享优质资源</div>
+            <div className={cn("text-[15px] font-semibold transition-colors", scrolled ? "text-ink" : "text-white")}>良辰集团</div>
+            <div className={cn("text-[11px] tracking-[0.06em] transition-colors", scrolled ? "text-muted" : "text-white/60")}>创新教育技术 · 共享优质资源</div>
           </div>
         </a>
 
@@ -76,7 +76,7 @@ export default function Nav() {
               key={l.href}
               href={l.href}
               className={cn(
-                "text-[13px] transition-colors py-2 relative",
+                "text-[15px] transition-colors py-2 relative",
                 active === l.href
                   ? (scrolled ? "text-brand font-medium" : "text-white font-medium")
                   : (scrolled ? "text-ink-soft hover:text-brand" : "text-white/80 hover:text-white")
@@ -89,7 +89,7 @@ export default function Nav() {
         </div>
 
         <button onClick={openContact} className={cn(
-          "hidden sm:inline-flex items-center gap-2 !py-[10px] !px-4 md:!px-5 rounded-md text-[12px] font-medium transition-colors",
+          "hidden sm:inline-flex items-center gap-2 !py-[10px] !px-4 md:!px-5 rounded-md text-[14px] font-medium transition-colors",
           scrolled
             ? "bg-brand text-white hover:bg-brand-deep"
             : "border border-white/50 bg-white/10 backdrop-blur-sm text-white hover:bg-white/20"

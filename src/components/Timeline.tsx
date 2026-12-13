@@ -25,19 +25,19 @@ export default function Timeline() {
               <div className="flex items-center justify-between">
                 <div className="flex items-baseline gap-1.5">
                   <span className="serif-en text-3xl font-semibold text-brand leading-none tabular">{step.day}</span>
-                  <span className="text-[12px] text-muted">{step.unit}</span>
+                  <span className="text-[14px] text-muted">{step.unit}</span>
                 </div>
-                <span className="w-8 h-8 rounded-full bg-brand-tint text-brand grid place-items-center font-mono text-[11px] font-semibold">
+                <span className="w-8 h-8 rounded-full bg-brand-tint text-brand grid place-items-center font-mono text-[13px] font-semibold">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
               <div className="my-4 h-px bg-line" />
-              <h3 className="text-[14px] font-semibold text-ink mb-2">{step.title}</h3>
-              <p className="text-[12px] leading-6 text-muted">{step.desc}</p>
+              <h3 className="text-[16px] font-semibold text-ink mb-2">{step.title}</h3>
+              <p className="text-[14px] leading-6 text-muted">{step.desc}</p>
             </motion.div>
           ))}
         </div>
-        <div className="mt-5 text-[11px] text-muted">
+        <div className="mt-5 text-[13px] text-muted">
           以上天数节点摘自建设方案（以每门课 40 节视频为基准）。<span className="source-note">来源：建设方案 P.10</span>
         </div>
       </div>

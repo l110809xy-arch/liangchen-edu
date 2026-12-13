@@ -32,8 +32,8 @@ export default function Overview() {
                   <FileSpreadsheet size={16} />
                 </div>
                 <div>
-                  <div className="text-[13px] font-semibold text-ink">预算明细</div>
-                  <div className="text-[11px] text-muted">高等职业教育项目库项目</div>
+                  <div className="text-[15px] font-semibold text-ink">预算明细</div>
+                  <div className="text-[13px] text-muted">高等职业教育项目库项目</div>
                 </div>
               </div>
               <span className="source-note">来源：建设方案 P.3</span>
@@ -85,14 +85,14 @@ export default function Overview() {
                     <Icon size={20} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-[13px] font-semibold text-ink">{c.name}</div>
-                    <div className="text-[11px] text-muted mt-0.5 leading-5">{c.summary}</div>
+                    <div className="text-[15px] font-semibold text-ink">{c.name}</div>
+                    <div className="text-[13px] text-muted mt-0.5 leading-5">{c.summary}</div>
                   </div>
                   <span className="serif-en text-2xl font-semibold text-brand whitespace-nowrap tabular">{c.unit}</span>
                 </div>
               )
             })}
-            <div className="pt-2 text-[11px] text-muted leading-6">
+            <div className="pt-2 text-[13px] text-muted leading-6">
               覆盖 11 院 1 部、10 个二级学院，各建设单元按方案分配资源。
               <span className="source-note block mt-1">来源：建设方案 P.3</span>
             </div>

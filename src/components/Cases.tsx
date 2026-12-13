@@ -29,7 +29,7 @@ export default function Cases() {
                 <div className="w-8 h-8 rounded-lg bg-brand-tint grid place-items-center text-brand">
                   <FolderOpen size={16} />
                 </div>
-                <span className="text-[13px] font-semibold text-ink">资源库案例</span>
+                <span className="text-[15px] font-semibold text-ink">资源库案例</span>
               </div>
               <span className="source-note">来源：P.76–78</span>
             </div>
@@ -57,11 +57,11 @@ export default function Cases() {
                         show: { opacity: 1, x: 0, transition: { duration: 0.4 } },
                       }}
                     >
-                      <td className="font-mono text-[11px] text-brand tabular">{String(i + 1).padStart(2, "0")}</td>
-                      <td className="text-ink text-[12px] font-medium">{c.school}</td>
-                      <td className="text-[12px]">{c.name}</td>
+                      <td className="font-mono text-[13px] text-brand tabular">{String(i + 1).padStart(2, "0")}</td>
+                      <td className="text-ink text-[14px] font-medium">{c.school}</td>
+                      <td className="text-[14px]">{c.name}</td>
                       <td className="text-right">
-                        <span className={c.level === "国家级" ? "text-[10px] text-brand bg-brand-tint px-2 py-1 rounded" : "text-[10px] text-muted bg-mist px-2 py-1 rounded"}>
+                        <span className={c.level === "国家级" ? "text-[12px] text-brand bg-brand-tint px-2 py-1 rounded" : "text-[12px] text-muted bg-mist px-2 py-1 rounded"}>
                           {c.level}
                         </span>
                       </td>
@@ -70,7 +70,7 @@ export default function Cases() {
                 </motion.tbody>
               </table>
             </div>
-            <div className="px-5 py-3 border-t border-line text-[11px] text-muted">
+            <div className="px-5 py-3 border-t border-line text-[13px] text-muted">
               共 {cases.length} 项案例，等级按原文如实标注。
             </div>
           </motion.div>
@@ -88,11 +88,11 @@ export default function Cases() {
                 <div className="w-8 h-8 rounded-lg bg-brand-tint grid place-items-center text-brand">
                   <Boxes size={16} />
                 </div>
-                <span className="text-[13px] font-semibold text-ink">虚拟仿真实训资源</span>
+                <span className="text-[15px] font-semibold text-ink">虚拟仿真实训资源</span>
               </div>
               <span className="source-note">来源：P.67–75</span>
             </div>
-            <p className="text-[12px] leading-7 text-muted mb-4">覆盖领域（节选）</p>
+            <p className="text-[14px] leading-7 text-muted mb-4">覆盖领域（节选）</p>
             <motion.div
               className="flex flex-wrap gap-2"
               initial="hidden"
@@ -104,7 +104,7 @@ export default function Cases() {
                 <motion.span
                   key={s}
                   variants={{ hidden: { opacity: 0, scale: 0.92 }, show: { opacity: 1, scale: 1, transition: { duration: 0.35 } } }}
-                  className="text-[11px] text-ink-soft bg-mist border border-line px-2.5 py-1.5 rounded-md hover:border-brand/40 hover:text-brand transition-colors"
+                  className="text-[13px] text-ink-soft bg-mist border border-line px-2.5 py-1.5 rounded-md hover:border-brand/40 hover:text-brand transition-colors"
                 >
                   {s}
                 </motion.span>

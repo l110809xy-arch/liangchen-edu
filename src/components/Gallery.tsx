@@ -68,8 +68,8 @@ function GalleryCard({
 
       {/* 标题：轻微上浮 */}
       <div className="absolute left-0 right-0 bottom-0 p-4 text-left translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out delay-75">
-        <div className="text-white text-[13px] font-medium tracking-wide">{p.title}</div>
-        <div className="text-white/75 text-[11px] mt-0.5">{p.desc}</div>
+        <div className="text-white text-[15px] font-medium tracking-wide">{p.title}</div>
+        <div className="text-white/75 text-[13px] mt-0.5">{p.desc}</div>
       </div>
 
       {/* 放大图标：旋转入场 */}
@@ -137,11 +137,11 @@ export default function Gallery() {
           >
             <div className="flex items-center justify-between px-5 sm:px-8 py-4 text-white">
               <div>
-                <div className="text-[14px] font-medium">{photos[active].title}</div>
-                <div className="text-[11px] text-white/60 mt-0.5">{photos[active].desc}</div>
+                <div className="text-[16px] font-medium">{photos[active].title}</div>
+                <div className="text-[13px] text-white/60 mt-0.5">{photos[active].desc}</div>
               </div>
               <div className="flex items-center gap-4">
-                <span className="text-[12px] text-white/70 tabular">{active + 1} / {photos.length}</span>
+                <span className="text-[14px] text-white/70 tabular">{active + 1} / {photos.length}</span>
                 <button
                   onClick={() => setActive(null)}
                   aria-label="关闭大图"

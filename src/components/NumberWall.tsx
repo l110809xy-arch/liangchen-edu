@@ -30,7 +30,7 @@ export default function NumberWall() {
           className="flex items-center gap-3 mb-10"
         >
           <span className="w-8 h-0.5 bg-white/70 rounded-full" />
-          <span className="font-mono text-[10px] tracking-[0.22em] text-white/55 uppercase">By the numbers</span>
+          <span className="font-mono text-[12px] tracking-[0.22em] text-white/55 uppercase">By the numbers</span>
         </motion.div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
@@ -45,10 +45,10 @@ export default function NumberWall() {
             >
               <div className="flex items-baseline justify-center lg:justify-start gap-1.5">
                 <span className="serif-display text-[clamp(2.6rem,6vw,4.2rem)] leading-none tabular text-white">{s.value}</span>
-                <span className="text-[15px] text-brand-light font-medium">{s.unit}</span>
+                <span className="text-[17px] text-brand-light font-medium">{s.unit}</span>
               </div>
-              <div className="mt-3 text-[13px] text-white/80">{s.label}</div>
-              <div className="mt-1 text-[10px] text-white/35">{s.note}</div>
+              <div className="mt-3 text-[15px] text-white/80">{s.label}</div>
+              <div className="mt-1 text-[12px] text-white/35">{s.note}</div>
             </motion.div>
           ))}
         </div>

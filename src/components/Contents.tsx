@@ -22,16 +22,16 @@ function Accordion({ item, index }: { item: (typeof siteConfig.contents)[number]
           </div>
           <div>
             <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] text-brand">{item.no}</span>
-              <span className="text-[15px] font-semibold text-ink group-hover:text-brand transition-colors">
+              <span className="font-mono text-[13px] text-brand">{item.no}</span>
+              <span className="text-[17px] font-semibold text-ink group-hover:text-brand transition-colors">
                 {item.name}
               </span>
             </div>
-            <div className="text-[11px] text-muted mt-1">{item.summary}</div>
+            <div className="text-[13px] text-muted mt-1">{item.summary}</div>
           </div>
         </div>
         <div className="flex items-center gap-4 shrink-0">
-          <span className="hidden sm:inline text-[12px] text-brand bg-brand-tint px-3 py-1 rounded-full">{item.unit}</span>
+          <span className="hidden sm:inline text-[14px] text-brand bg-brand-tint px-3 py-1 rounded-full">{item.unit}</span>
           <ChevronDown size={18} className={`text-muted transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
         </div>
       </button>
@@ -47,8 +47,8 @@ function Accordion({ item, index }: { item: (typeof siteConfig.contents)[number]
             <div className="px-5 pb-5 pt-2 border-t border-line space-y-3.5">
               {item.details.map((d) => (
                 <div key={d.k} className="grid md:grid-cols-[110px_1fr] gap-2 md:gap-5">
-                  <div className="text-[12px] font-medium text-brand pt-0.5">{d.k}</div>
-                  <div className="text-[12px] leading-7 text-ink-soft">{d.v}</div>
+                  <div className="text-[14px] font-medium text-brand pt-0.5">{d.k}</div>
+                  <div className="text-[14px] leading-7 text-ink-soft">{d.v}</div>
                 </div>
               ))}
             </div>
@@ -72,7 +72,7 @@ export default function Contents() {
           {siteConfig.contents.map((item, i) => (
             <Accordion key={item.name} item={item} index={i} />
           ))}
-          <div className="text-[11px] text-muted mt-3">
+          <div className="text-[13px] text-muted mt-3">
             细则摘录自建设方案 P.4–7。<span className="source-note">来源：建设方案</span>
           </div>
         </div>

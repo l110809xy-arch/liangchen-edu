@@ -53,7 +53,7 @@ export default function Hero() {
       {/* ===== 主内容：自适应居中，顶部为导航留白 ===== */}
       <div className="section-shell relative z-10 w-full flex-1 flex flex-col justify-center pt-24 md:pt-20 pb-4">
         <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.12 }}>
-          <motion.div variants={floatIn} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/25 bg-white/10 backdrop-blur-sm text-white/90 text-[11px] font-medium mb-5 md:mb-6">
+          <motion.div variants={floatIn} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/25 bg-white/10 backdrop-blur-sm text-white/90 text-[13px] font-medium mb-5 md:mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-white" />
             教育数字化综合服务商
           </motion.div>
@@ -62,7 +62,7 @@ export default function Hero() {
             以专业服务<br /><span className="text-[#8fc0f0]">助力教学质量提升</span>
           </motion.h1>
 
-          <motion.p variants={floatIn} className="mt-6 text-[13px] md:text-[14px] leading-7 text-white/75 max-w-[560px]">
+          <motion.p variants={floatIn} className="mt-6 text-[15px] md:text-[16px] leading-7 text-white/75 max-w-[560px]">
             {brand.slogan}。集高等教育综合服务方案于一体，为高等教育、职业教育领域提供数字化资源、资源库建设、精品在线课程制作等一站式服务。
           </motion.p>
 
@@ -70,12 +70,12 @@ export default function Hero() {
             <a href="#contents" className="btn-primary">
               了解我们的服务 <ArrowRight size={15} />
             </a>
-            <a href="#cases" className="inline-flex items-center justify-center gap-2 px-[26px] py-[13px] rounded-md border border-white/40 bg-white/10 backdrop-blur-sm text-white text-[13px] font-medium hover:bg-white/20 transition-colors">
+            <a href="#cases" className="inline-flex items-center justify-center gap-2 px-[26px] py-[13px] rounded-md border border-white/40 bg-white/10 backdrop-blur-sm text-white text-[15px] font-medium hover:bg-white/20 transition-colors">
               <PlayCircle size={15} /> 查看项目案例
             </a>
           </motion.div>
 
-          <motion.div variants={floatIn} className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[12px] text-white/70">
+          <motion.div variants={floatIn} className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[14px] text-white/70">
             {brand.motto.map((m) => (
               <span key={m} className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-[#8fc0f0]" />
@@ -104,7 +104,7 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.35 }}
-                className="mt-2.5 md:mt-3 text-[11px] text-white/75 tracking-wide"
+                className="mt-2.5 md:mt-3 text-[13px] text-white/75 tracking-wide"
               >
                 {slides[active].label}
               </motion.div>
@@ -134,18 +134,18 @@ export default function Hero() {
                 ) : (
                   <>
                     <CountUp value={d.n} className="serif-en text-2xl md:text-3xl font-semibold text-white" delay={i * 90} />
-                    <span className="text-[12px] text-white/70">{d.u}</span>
+                    <span className="text-[14px] text-white/70">{d.u}</span>
                   </>
                 )}
               </div>
-              <div className="text-[11px] md:text-[12px] text-white/80 mt-1">{d.l}</div>
-              <div className="mt-1 text-[9px] text-white/45 font-mono tracking-wide">建设方案 {d.s}</div>
+              <div className="text-[13px] md:text-[14px] text-white/80 mt-1">{d.l}</div>
+              <div className="mt-1 text-[11px] text-white/45 font-mono tracking-wide">建设方案 {d.s}</div>
             </div>
           ))}
           {/* 60+ 角标：融入数据条右上角 */}
           <div className="hidden lg:flex absolute top-1/2 -translate-y-1/2 right-5 items-center gap-2">
             <div className="serif-en text-2xl font-semibold text-[#8fc0f0] leading-none"><CountUp value="60+" suffixClassName="text-lg" /></div>
-            <div className="text-[10px] text-white/65 leading-tight">参与制作<br />省级在线课程</div>
+            <div className="text-[12px] text-white/65 leading-tight">参与制作<br />省级在线课程</div>
           </div>
         </div>
       </motion.div>

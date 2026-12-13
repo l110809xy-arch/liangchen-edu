@@ -58,10 +58,10 @@ function CopyRow({ icon: Icon, label, value, tel }: { icon: typeof Phone; label:
         <Icon size={16} />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="text-[11px] text-muted">{label}</div>
-        <div className="text-[14px] text-ink truncate mt-0.5">{value}</div>
+        <div className="text-[13px] text-muted">{label}</div>
+        <div className="text-[16px] text-ink truncate mt-0.5">{value}</div>
         {(copied || failed) && (
-          <div className={`text-[11px] mt-1 ${failed ? "text-red-600" : "text-green-700"}`}>
+          <div className={`text-[13px] mt-1 ${failed ? "text-red-600" : "text-green-700"}`}>
             {copied ? "已复制到剪贴板" : `复制失败，请手动复制：${value}`}
           </div>
         )}
@@ -69,7 +69,7 @@ function CopyRow({ icon: Icon, label, value, tel }: { icon: typeof Phone; label:
       <button
         onClick={handleCopy}
         aria-label={`复制${label}`}
-        className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-line text-[12px] text-ink-soft hover:text-brand hover:border-brand transition-colors"
+        className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-line text-[14px] text-ink-soft hover:text-brand hover:border-brand transition-colors"
       >
         {copied ? <Check size={13} /> : <Copy size={13} />}
         {copied ? "已复制" : "复制"}
@@ -78,7 +78,7 @@ function CopyRow({ icon: Icon, label, value, tel }: { icon: typeof Phone; label:
         <a
           href={`tel:${value}`}
           aria-label={`拨打${value}`}
-          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-brand text-white text-[12px] hover:bg-brand-deep transition-colors"
+          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-brand text-white text-[14px] hover:bg-brand-deep transition-colors"
         >
           <Phone size={13} />
           拨打
@@ -132,8 +132,8 @@ export default function ContactDialog() {
               <div className="flex items-center gap-3">
                 <Mark size={36} />
                 <div>
-                  <div className="text-[15px] font-semibold text-ink">联系我们</div>
-                  <div className="text-[11px] text-muted mt-0.5">{brand.company}</div>
+                  <div className="text-[17px] font-semibold text-ink">联系我们</div>
+                  <div className="text-[13px] text-muted mt-0.5">{brand.company}</div>
                 </div>
               </div>
               <button
@@ -159,10 +159,10 @@ export default function ContactDialog() {
                   <MapPin size={16} />
                 </div>
                 <div>
-                  <div className="text-[11px] text-muted">办公地址</div>
-                  <div className="text-[13px] text-ink leading-7 mt-0.5">{contact.address}</div>
+                  <div className="text-[13px] text-muted">办公地址</div>
+                  <div className="text-[15px] text-ink leading-7 mt-0.5">{contact.address}</div>
                   {contact.branches.map((b) => (
-                    <div key={b} className="text-[12px] text-muted leading-6">{b}</div>
+                    <div key={b} className="text-[14px] text-muted leading-6">{b}</div>
                   ))}
                 </div>
               </div>
@@ -172,7 +172,7 @@ export default function ContactDialog() {
             <div className="px-6 pb-6 pt-2">
               <button
                 onClick={() => setOpen(false)}
-                className="w-full py-2.5 rounded-lg bg-mist text-[13px] text-ink-soft hover:text-brand hover:bg-brand-tint transition-colors"
+                className="w-full py-2.5 rounded-lg bg-mist text-[15px] text-ink-soft hover:text-brand hover:bg-brand-tint transition-colors"
               >
                 关闭
               </button>

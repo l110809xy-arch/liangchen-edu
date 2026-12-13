@@ -27,26 +27,26 @@ export default function Company() {
               <div className="w-9 h-9 rounded-lg bg-brand-tint grid place-items-center text-brand">
                 <Building2 size={18} />
               </div>
-              <span className="text-[13px] font-semibold text-ink">公司简介</span>
+              <span className="text-[15px] font-semibold text-ink">公司简介</span>
             </div>
-            <p className="text-[14px] leading-8 text-ink-soft">{company.intro}</p>
-            <p className="mt-4 text-[14px] leading-8 text-ink-soft">{company.closing}</p>
+            <p className="text-[16px] leading-8 text-ink-soft">{company.intro}</p>
+            <p className="mt-4 text-[16px] leading-8 text-ink-soft">{company.closing}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               {["数字化资源", "资源库建设", "精品在线课程", "课程顾问服务"].map((t) => (
-                <span key={t} className="text-[11px] text-brand bg-brand-tint px-3 py-1.5 rounded-md">{t}</span>
+                <span key={t} className="text-[13px] text-brand bg-brand-tint px-3 py-1.5 rounded-md">{t}</span>
               ))}
             </div>
 
             {/* 成果数据 */}
-            <p className="mt-8 text-[11px] leading-5 text-brand bg-brand-tint rounded-md px-3 py-2">{company.achievementsNote}</p>
+            <p className="mt-8 text-[13px] leading-5 text-brand bg-brand-tint rounded-md px-3 py-2">{company.achievementsNote}</p>
             <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3">
               {company.achievements.map((a) => (
                 <div key={a.label} className="rounded-lg border border-line bg-mist/50 px-4 py-4">
                   <div className="flex items-baseline gap-0.5">
                     <span className="serif-en text-3xl font-semibold text-brand leading-none tabular">{a.value}</span>
-                    <span className="text-[13px] text-brand">{a.suffix}</span>
+                    <span className="text-[15px] text-brand">{a.suffix}</span>
                   </div>
-                  <div className="text-[11px] text-muted mt-2">{a.label}</div>
+                  <div className="text-[13px] text-muted mt-2">{a.label}</div>
                 </div>
               ))}
             </div>
@@ -67,16 +67,16 @@ export default function Company() {
                   <Award size={18} />
                 </div>
                 <div>
-                  <div className="text-[13px] font-semibold text-ink">教学能力大赛服务成果</div>
+                  <div className="text-[15px] font-semibold text-ink">教学能力大赛服务成果</div>
                   <div className="source-note mt-0.5">来源：建设方案 P.67</div>
                 </div>
               </div>
-              <p className="mb-4 text-[11px] leading-5 text-brand bg-brand-tint rounded-md px-3 py-2">{company.awardsNote}</p>
+              <p className="mb-4 text-[13px] leading-5 text-brand bg-brand-tint rounded-md px-3 py-2">{company.awardsNote}</p>
               <div className="space-y-3.5">
                 {company.awards.map((a, i) => (
                   <div key={i} className="flex gap-3">
                     <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0" />
-                    <span className="text-[12px] leading-6 text-ink-soft">{a}</span>
+                    <span className="text-[14px] leading-6 text-ink-soft">{a}</span>
                   </div>
                 ))}
               </div>
@@ -88,7 +88,7 @@ export default function Company() {
                   <Users size={18} />
                 </div>
                 <div>
-                  <div className="text-[13px] font-semibold text-ink">部分合作院校</div>
+                  <div className="text-[15px] font-semibold text-ink">部分合作院校</div>
                   <div className="source-note mt-0.5">来源：建设方案 P.67</div>
                 </div>
               </div>
@@ -103,7 +103,7 @@ export default function Company() {
                   <motion.span
                     key={p}
                     variants={{ hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0, transition: { duration: 0.3 } } }}
-                    className="text-[11px] text-ink-soft bg-mist border border-line px-2.5 py-1.5 rounded hover:border-brand/40 hover:text-brand transition-colors"
+                    className="text-[13px] text-ink-soft bg-mist border border-line px-2.5 py-1.5 rounded hover:border-brand/40 hover:text-brand transition-colors"
                   >
                     {p}
                   </motion.span>

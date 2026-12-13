@@ -51,7 +51,7 @@ function FloatingActions() {
       <button
         onClick={openContact}
         aria-label="咨询热线"
-        className={`sm:hidden h-11 px-4 rounded-full bg-brand text-white shadow-lift flex items-center gap-2 text-[12px] font-medium hover:bg-brand-deep transition-all duration-300 ${showTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"}`}
+        className={`sm:hidden h-11 px-4 rounded-full bg-brand text-white shadow-lift flex items-center gap-2 text-[14px] font-medium hover:bg-brand-deep transition-all duration-300 ${showTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"}`}
       >
         <Phone size={16} />
         咨询热线

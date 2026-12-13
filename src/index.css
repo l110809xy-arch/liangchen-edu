@@ -57,7 +57,7 @@ body {
 
 .eyebrow {
   font-family: "Cormorant Garamond", serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -66,7 +66,7 @@ body {
 
 .eyebrow-mono {
   font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #8792a2;
@@ -115,7 +115,7 @@ body {
   padding: 13px 26px;
   background: #1f5a9e;
   color: #ffffff;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   border-radius: 6px;
   transition: background 0.25s ease, transform 0.25s ease;
@@ -132,7 +132,7 @@ body {
   padding: 13px 26px;
   background: #ffffff;
   color: #16202e;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   border: 1px solid #d5dae2;
   border-radius: 6px;
@@ -147,7 +147,7 @@ body {
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .data-table th {
   text-align: left;
@@ -156,7 +156,7 @@ body {
   padding: 14px 16px;
   background: #f7f8fa;
   border-bottom: 1px solid #e6e9ef;
-  font-size: 12px;
+  font-size: 14px;
   white-space: nowrap;
 }
 .data-table td {
@@ -199,7 +199,7 @@ body {
 /* 来源标注 */
 .source-note {
   font-family: "JetBrains Mono", monospace;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.02em;
   color: #98a2b3;
 }

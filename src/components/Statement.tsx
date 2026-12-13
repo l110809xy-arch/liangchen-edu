@@ -12,7 +12,7 @@ function Marquee() {
     <div className="relative overflow-hidden border-y border-line bg-white py-4" aria-label="服务关键词">
       <div className="marquee-track flex w-max gap-10 whitespace-nowrap">
         {track.map((t, i) => (
-          <span key={i} className="flex items-center gap-10 text-[12px] tracking-[0.2em] text-ink-soft">
+          <span key={i} className="flex items-center gap-10 text-[14px] tracking-[0.2em] text-ink-soft">
             <span className="font-sans">{t}</span>
             <span className="serif-en text-brand text-base leading-none">✦</span>
           </span>
@@ -72,7 +72,7 @@ export default function Statement() {
               className="flex items-center gap-3 mb-5"
             >
               <span className="w-8 h-0.5 bg-white/80 rounded-full" />
-              <span className="font-mono text-[10px] tracking-[0.22em] text-white/70 uppercase">Our Commitment</span>
+              <span className="font-mono text-[12px] tracking-[0.22em] text-white/70 uppercase">Our Commitment</span>
             </motion.div>
             <motion.h2
               initial={{ opacity: 0, y: 22 }}
@@ -90,7 +90,7 @@ export default function Statement() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="mt-5 text-[13px] leading-8 text-white/75 max-w-lg"
+              className="mt-5 text-[15px] leading-8 text-white/75 max-w-lg"
             >
               从课程规划到成品交付，以专业化、精准化服务助力教学质量稳步提升，树立学校的品牌形象。
             </motion.p>
@@ -100,7 +100,7 @@ export default function Statement() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="mt-7 inline-flex items-center gap-2 px-6 py-3 rounded-md bg-white text-ink text-[13px] font-medium hover:bg-white/90 transition-colors w-fit"
+              className="mt-7 inline-flex items-center gap-2 px-6 py-3 rounded-md bg-white text-ink text-[15px] font-medium hover:bg-white/90 transition-colors w-fit"
             >
               与我们合作 <span aria-hidden>→</span>
             </motion.a>

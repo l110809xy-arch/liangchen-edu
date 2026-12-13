@@ -35,10 +35,10 @@ export default function Contact() {
             <div>
               <Mark size={44} />
               <div className="serif-display text-xl mt-5">{brand.company}</div>
-              <div className="text-[11px] tracking-wide text-white/70 mt-1.5">{brand.companyEn}</div>
-              <div className="text-[12px] text-white/80 mt-5">{brand.slogan}</div>
+              <div className="text-[13px] tracking-wide text-white/70 mt-1.5">{brand.companyEn}</div>
+              <div className="text-[14px] text-white/80 mt-5">{brand.slogan}</div>
             </div>
-            <button onClick={openContact} className="mt-7 inline-flex items-center gap-2 text-[13px] font-medium text-white border-b border-white/50 w-fit pb-1">
+            <button onClick={openContact} className="mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-white border-b border-white/50 w-fit pb-1">
               查看联系方式 <ArrowUpRight size={14} />
             </button>
           </motion.div>
@@ -56,13 +56,13 @@ export default function Contact() {
                 <div key={it.label}>
                   <div className="flex items-center gap-2 text-muted mb-3">
                     <it.icon size={15} />
-                    <span className="text-[11px]">{it.label}</span>
+                    <span className="text-[13px]">{it.label}</span>
                   </div>
                   {it.lines.map((v) =>
                     it.action ? (
-                      <button key={v} onClick={openContact} className="block text-[13px] text-ink link-underline w-fit mb-1 text-left">{v}</button>
+                      <button key={v} onClick={openContact} className="block text-[15px] text-ink link-underline w-fit mb-1 text-left">{v}</button>
                     ) : (
-                      <div key={v} className="text-[13px] text-ink mb-1">{v}</div>
+                      <div key={v} className="text-[15px] text-ink mb-1">{v}</div>
                     )
                   )}
                 </div>
@@ -72,10 +72,10 @@ export default function Contact() {
             <div className="flex items-start gap-2">
               <MapPin size={15} className="text-muted mt-0.5 shrink-0" />
               <div>
-                <div className="text-[11px] text-muted mb-2">办公地址</div>
-                <div className="text-[13px] text-ink leading-7">{contact.address}</div>
+                <div className="text-[13px] text-muted mb-2">办公地址</div>
+                <div className="text-[15px] text-ink leading-7">{contact.address}</div>
                 {contact.branches.map((b) => (
-                  <div key={b} className="text-[12px] text-muted leading-7">{b}</div>
+                  <div key={b} className="text-[14px] text-muted leading-7">{b}</div>
                 ))}
               </div>
             </div>
