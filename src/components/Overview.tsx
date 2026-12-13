@@ -86,7 +86,7 @@ export default function Overview() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="text-[13px] font-semibold text-ink">{c.name}</div>
-                    <div className="text-[11px] text-muted mt-0.5 truncate">{c.summary}</div>
+                    <div className="text-[11px] text-muted mt-0.5 leading-5">{c.summary}</div>
                   </div>
                   <span className="serif-en text-2xl font-semibold text-brand whitespace-nowrap tabular">{c.unit}</span>
                 </div>

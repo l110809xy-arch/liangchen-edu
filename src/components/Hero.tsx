@@ -2,7 +2,6 @@ import { useEffect, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { ArrowRight, PlayCircle } from "lucide-react"
 import { siteConfig } from "@/config/site"
-import { Mark } from "./Nav"
 import CountUp from "./CountUp"
 
 const { brand } = siteConfig
@@ -54,14 +53,9 @@ export default function Hero() {
       {/* ===== 主内容：自适应居中，顶部为导航留白 ===== */}
       <div className="section-shell relative z-10 w-full flex-1 flex flex-col justify-center pt-24 md:pt-20 pb-4">
         <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.12 }}>
-          <motion.div variants={floatIn} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/25 bg-white/10 backdrop-blur-sm text-white/90 text-[11px] font-medium mb-6">
+          <motion.div variants={floatIn} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/25 bg-white/10 backdrop-blur-sm text-white/90 text-[11px] font-medium mb-5 md:mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-white" />
             教育数字化综合服务商
-          </motion.div>
-
-          <motion.div variants={floatIn} className="flex items-center gap-3 mb-5">
-            <Mark size={42} light />
-            <div className="text-[13px] font-medium text-white/90 tracking-wide">{brand.company}</div>
           </motion.div>
 
           <motion.h1 variants={floatIn} className="serif-display text-white leading-[1.2] text-[clamp(2.2rem,5.4vw,4.2rem)] max-w-[16ch]">
@@ -90,30 +84,30 @@ export default function Hero() {
             ))}
           </motion.div>
 
-          {/* 轮播指示器：放在主内容流内，避免绝对定位错位 */}
-          <motion.div variants={floatIn} className="mt-8 flex items-center gap-3">
-            <div className="flex gap-1.5">
+          {/* 轮播指示器：桌面横排；手机竖排，圆点加大且文字独占一行，避免糊在一起 */}
+          <motion.div variants={floatIn} className="mt-7 md:mt-8">
+            <div className="flex gap-2 md:gap-1.5">
               {slides.map((s, i) => (
                 <button
                   key={s.src}
                   onClick={() => setActive(i)}
                   aria-label={`查看场景：${s.label}`}
                   aria-current={i === active}
-                  className={`h-[3px] rounded-full transition-all duration-500 ${i === active ? "w-8 bg-white" : "w-4 bg-white/40 hover:bg-white/70"}`}
+                  className={`h-1 md:h-[3px] rounded-full transition-all duration-500 ${i === active ? "w-9 md:w-8 bg-white" : "w-5 md:w-4 bg-white/40 hover:bg-white/70"}`}
                 />
               ))}
             </div>
             <AnimatePresence mode="wait">
-              <motion.span
+              <motion.div
                 key={active}
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.35 }}
-                className="text-[11px] text-white/70 tracking-wide"
+                className="mt-2.5 md:mt-3 text-[11px] text-white/75 tracking-wide"
               >
                 {slides[active].label}
-              </motion.span>
+              </motion.div>
             </AnimatePresence>
           </motion.div>
         </motion.div>

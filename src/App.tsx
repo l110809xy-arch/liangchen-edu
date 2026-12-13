@@ -47,11 +47,11 @@ function FloatingActions() {
       >
         <ArrowUp size={18} />
       </button>
-      {/* 悬浮咨询仅移动端显示；桌面端导航已有咨询按钮，避免重复 */}
+      {/* 悬浮咨询仅手机端显示，且滚动后才出现（避免遮挡首屏数据条）；桌面/平板导航已有咨询按钮 */}
       <button
         onClick={openContact}
         aria-label="咨询热线"
-        className="sm:hidden h-11 px-4 rounded-full bg-brand text-white shadow-lift flex items-center gap-2 text-[12px] font-medium hover:bg-brand-deep transition-colors"
+        className={`sm:hidden h-11 px-4 rounded-full bg-brand text-white shadow-lift flex items-center gap-2 text-[12px] font-medium hover:bg-brand-deep transition-all duration-300 ${showTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"}`}
       >
         <Phone size={16} />
         咨询热线

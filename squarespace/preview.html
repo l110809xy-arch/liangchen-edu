@@ -57,7 +57,8 @@
   .lc-nav .lc-wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
   .lc-logo{display:flex;align-items:center;gap:10px}
   .lc-logo .lc-n{font-size:14px;font-weight:600;color:var(--lc-ink)}
-  .lc-logo .lc-e{font-size:9px;letter-spacing:.1em;color:var(--lc-mute)}
+  .lc-logo .lc-e{font-size:9px;letter-spacing:.03em;color:var(--lc-mute);white-space:nowrap}
+  .lc-logo img{flex-shrink:0}
   .lc-navlinks{display:flex;align-items:center;gap:28px}
   .lc-navlinks a{font-size:13px;color:var(--lc-soft);transition:color .2s}
   .lc-navlinks a:hover{color:var(--lc-brand)}
@@ -475,7 +476,7 @@
 <div class="lc-site" id="lc-top">
 <div class="lc-nav">
   <div class="lc-wrap">
-    <a class="lc-logo" href="#lc-hero"><svg width="34" height="34" viewBox="0 0 40 40" fill="none"><rect x="5" y="5" width="30" height="30" rx="4" fill="#1f5a9e"/><path d="M12 27V13l8 10 8-10v14" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="lc-n">良辰文化</span><br><span class="lc-e">LIANGCHEN EDU</span></span></a>
+    <a class="lc-logo" href="#lc-hero"><img src="logo/logo-icon.png" width="34" height="34" alt="良辰集团" style="object-fit:contain"><span><span class="lc-n">良辰集团</span><br><span class="lc-e">创新教育技术 · 共享优质资源</span></span></a>
     <div class="lc-navlinks"><a href="#lc-company">关于我们</a><a href="#lc-contents">服务内容</a><a href="#lc-process">服务流程</a><a href="#lc-promise">服务保障</a><a href="#lc-cases">项目案例</a><a href="#lc-contact">联系我们</a></div>
     <a class="lc-navcta" href="tel:17724801234">☎ 咨询热线</a>
     <button class="lc-menubtn" onclick="var n=document.querySelector('.lc-navlinks');n.style.display=n.style.display==='flex'?'none':'flex'">☰</button>
@@ -494,11 +495,7 @@
     </div>
     <div class="lc-wrap fh-main">
       <div class="lc-badge"><i></i>教育数字化综合服务商</div>
-      <div class="lc-company">
-        <svg width="42" height="42" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="4" fill="#fff"/><path d="M12 27V13l8 10 8-10v14" stroke="#1f5a9e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="lc-cn">河南省良辰文化集团有限公司</span>
-      </div>
-      <h1>以专业服务<br><em>助力教学质量提升</em></h1>
+<h1>以专业服务<br><em>助力教学质量提升</em></h1>
       <p class="lc-lede">创新教育技术 · 共享优质资源。集高等教育综合服务方案于一体，为高等教育、职业教育领域提供数字化资源、资源库建设、精品在线课程制作等一站式服务。</p>
       <div class="lc-actions">
         <a class="lc-btn primary" href="#lc-contents">了解我们的服务 →</a>

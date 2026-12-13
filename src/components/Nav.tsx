@@ -14,13 +14,18 @@ const links = [
   { label: "联系我们", href: "#contact" },
 ]
 
-/** 品牌标识 */
-export function Mark({ size = 34, light = false }: { size?: number; light?: boolean }) {
+/** 品牌标识：良辰集团真实 logo 图标（蓝色六边形 + 心形） */
+export function Mark({ size = 34, light: _light = false }: { size?: number; light?: boolean }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <rect x="5" y="5" width="30" height="30" rx="4" fill={light ? "#ffffff" : "#1f5a9e"} />
-      <path d="M12 27V13l8 10 8-10v14" stroke={light ? "#1f5a9e" : "#ffffff"} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <img
+      src="/logo/logo-icon.png"
+      width={size}
+      height={size}
+      alt="良辰集团"
+      className="object-contain shrink-0"
+      style={{ width: size, height: size }}
+      draggable={false}
+    />
   )
 }
 
@@ -60,8 +65,8 @@ export default function Nav() {
         <a href="#top" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <Mark size={36} light={!scrolled} />
           <div className="leading-tight">
-            <div className={cn("text-[13px] font-semibold transition-colors", scrolled ? "text-ink" : "text-white")}>良辰文化</div>
-            <div className={cn("text-[9px] tracking-[0.1em] transition-colors", scrolled ? "text-muted" : "text-white/60")}>LIANGCHEN EDU</div>
+            <div className={cn("text-[13px] font-semibold transition-colors", scrolled ? "text-ink" : "text-white")}>良辰集团</div>
+            <div className={cn("text-[9px] tracking-[0.06em] transition-colors", scrolled ? "text-muted" : "text-white/60")}>创新教育技术 · 共享优质资源</div>
           </div>
         </a>
 
@@ -83,7 +88,12 @@ export default function Nav() {
           ))}
         </div>
 
-        <button onClick={openContact} className={cn("hidden md:inline-flex items-center gap-2 !py-[10px] !px-5 rounded-md text-[12px] font-medium transition-colors", scrolled ? "btn-primary" : "border border-white/50 bg-white/10 backdrop-blur-sm text-white hover:bg-white/20")}>
+        <button onClick={openContact} className={cn(
+          "hidden sm:inline-flex items-center gap-2 !py-[10px] !px-4 md:!px-5 rounded-md text-[12px] font-medium transition-colors",
+          scrolled
+            ? "bg-brand text-white hover:bg-brand-deep"
+            : "border border-white/50 bg-white/10 backdrop-blur-sm text-white hover:bg-white/20"
+        )}>
           <Phone size={14} />
           咨询热线
         </button>
