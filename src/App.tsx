@@ -1,0 +1,92 @@
+import { motion, useScroll, useSpring } from "framer-motion"
+import { Phone, ArrowUp } from "lucide-react"
+import { useEffect, useState } from "react"
+import { useTilt } from "./hooks/useTilt"
+import ContactDialog, { openContact } from "./components/ContactDialog"
+import Nav from "./components/Nav"
+import Hero from "./components/Hero"
+import Company from "./components/Company"
+import Gallery from "./components/Gallery"
+import Statement from "./components/Statement"
+import NumberWall from "./components/NumberWall"
+import Overview from "./components/Overview"
+import Contents from "./components/Contents"
+import Timeline from "./components/Timeline"
+import Service from "./components/Service"
+import Guarantee from "./components/Guarantee"
+import Cases from "./components/Cases"
+import CTA from "./components/CTA"
+import Contact from "./components/Contact"
+import Footer from "./components/Footer"
+
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
+  return (
+    <motion.div
+      style={{ scaleX }}
+      className="fixed top-0 left-0 right-0 h-[3px] bg-brand origin-left z-[60]"
+    />
+  )
+}
+
+function FloatingActions() {
+  const [showTop, setShowTop] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 600)
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  return (
+    <div className="fixed bottom-6 right-5 md:bottom-8 md:right-8 z-50 flex flex-col gap-3 items-end">
+      <button
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="返回顶部"
+        className={`w-11 h-11 rounded-full bg-white border border-line shadow-lift grid place-items-center text-ink-soft hover:text-brand transition-all duration-300 ${showTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"}`}
+      >
+        <ArrowUp size={18} />
+      </button>
+      {/* 悬浮咨询仅移动端显示；桌面端导航已有咨询按钮，避免重复 */}
+      <button
+        onClick={openContact}
+        aria-label="咨询热线"
+        className="sm:hidden h-11 px-4 rounded-full bg-brand text-white shadow-lift flex items-center gap-2 text-[12px] font-medium hover:bg-brand-deep transition-colors"
+      >
+        <Phone size={16} />
+        咨询热线
+      </button>
+    </div>
+  )
+}
+
+export default function App() {
+  useTilt()
+
+  return (
+    <div className="relative min-h-screen bg-white text-ink font-sans">
+      <ScrollProgress />
+      <Nav />
+
+      <main className="relative">
+        <Hero />
+        <Company />
+        <Gallery />
+        <Statement />
+        <NumberWall />
+        <Overview />
+        <Contents />
+        <Timeline />
+        <Service />
+        <Guarantee />
+        <Cases />
+        <CTA />
+        <Contact />
+      </main>
+
+      <Footer />
+      <FloatingActions />
+      <ContactDialog />
+    </div>
+  )
+}

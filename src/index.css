@@ -1,0 +1,308 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #16202e;
+  font-family: "Noto Sans SC", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #1f5a9e;
+  color: #ffffff;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #d5dae2;
+  border-radius: 9px;
+  border: 2px solid #ffffff;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1f5a9e;
+}
+
+/* ============ 通用 ============ */
+.section-shell {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.eyebrow {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1f5a9e;
+}
+
+.eyebrow-mono {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8792a2;
+}
+
+.serif-display {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.serif-en {
+  font-family: "Cormorant Garamond", serif;
+}
+
+/* 卡片 */
+.card {
+  background: #ffffff;
+  border: 1px solid #e6e9ef;
+  border-radius: 10px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card-hover:hover {
+  border-color: #c9d8ec;
+  box-shadow: 0 12px 32px rgba(16, 24, 40, 0.09);
+  transform: translateY(-3px);
+}
+
+/* 极细分隔线 */
+.rule {
+  height: 1px;
+  background: #e6e9ef;
+}
+.rule-brand {
+  height: 2px;
+  width: 40px;
+  background: #1f5a9e;
+}
+
+/* 主按钮 */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  background: #1f5a9e;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.btn-primary:hover {
+  background: #173f73;
+  transform: translateY(-1px);
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  background: #ffffff;
+  color: #16202e;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid #d5dae2;
+  border-radius: 6px;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+.btn-ghost:hover {
+  border-color: #1f5a9e;
+  color: #1f5a9e;
+}
+
+/* 数据表格 */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th {
+  text-align: left;
+  font-weight: 600;
+  color: #344054;
+  padding: 14px 16px;
+  background: #f7f8fa;
+  border-bottom: 1px solid #e6e9ef;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 15px 16px;
+  border-bottom: 1px solid #eef0f4;
+  color: #475467;
+  line-height: 1.7;
+  vertical-align: top;
+}
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+.data-table tbody tr:hover td {
+  background: #fbfcfe;
+}
+
+/* 链接悬停下划线 */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 1px;
+  background: #1f5a9e;
+  transition: width 0.4s ease;
+}
+.link-underline:hover::after {
+  width: 100%;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* 来源标注 */
+.source-note {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  color: #98a2b3;
+}
+
+@media (max-width: 768px) {
+  .section-shell {
+    padding: 0 20px;
+  }
+  .data-table th,
+  .data-table td {
+    padding: 12px 10px;
+  }
+}
+
+/* 编辑感滚动标语带：无缝循环 */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-x 38s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* 实景图片：持续单向放大 + 无缝循环
+   两张同一张图错开半个周期交叉淡化：一张放大到顶淡出时，另一张正好从原始大小淡入继续放大 */
+.kb-img {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10%;
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  animation: kb-zoom 22s linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes kb-zoom {
+  0%   { transform: scale(1);    opacity: 0; }
+  8%   { opacity: 1; }
+  50%  { transform: scale(1.16); opacity: 1; }
+  58%  { opacity: 0; }
+  100% { transform: scale(1.16); opacity: 0; }
+}
+
+/* ============ 数字翻滚（里程表 / odometer） ============ */
+/* 每一格高度统一为 --odo-h，数字用 flex 精确居中、格子自身裁剪，
+   避免字体行高导致相邻数字从窗口上下边缘露出 */
+.odo {
+  --odo-h: 1.16em;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+.odo-col {
+  display: inline-block;
+  height: var(--odo-h);
+  overflow: hidden;
+  flex: none;
+}
+.odo-reel {
+  display: flex;
+  flex-direction: column;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.odo-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--odo-h);
+  line-height: 1;
+  overflow: hidden;
+}
+
+/* ============ 交互：轻微 3D 倾斜 ============ */
+/* 光标在按钮/卡片内移动时，视角随位置微微转动（左右看、上下看），幅度很小 */
+[data-tilt], .btn-primary, .btn-ghost, .card, .card-hover, button {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+}
+.btn-primary.is-tilting,
+.btn-ghost.is-tilting,
+.card.is-tilting,
+.card-hover.is-tilting,
+button.is-tilting,
+[data-tilt].is-tilting {
+  transform: perspective(800px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.16s ease-out;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* 减少动画时只显示一张静态图，避免交叉层全透明导致空白 */
+  .kb-img { animation: none !important; opacity: 0; }
+  .kb-img-a { opacity: 1 !important; transform: scale(1.05); }
+}

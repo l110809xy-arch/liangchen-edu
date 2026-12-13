@@ -1,0 +1,17 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.tsbuildinfo
+
+# 一次性构建辅助脚本（非网站运行所需）
+squarespace/*.py
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 临时预览目录
+.review/
+.research/

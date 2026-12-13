@@ -1,0 +1,67 @@
+/* ============================================================
+   良辰文化官网 · Squarespace Custom CSS（白色官网版）
+   位置：Squarespace 后台 → 页面 → Website Tools → Custom CSS
+   作用：把放代码块的页面改成白色官网背景，去掉多余留白。
+   注意：Custom CSS 全站生效，用 [data-page-id] 精确限定到目标页面。
+   ============================================================ */
+
+/* ---- 1. 目标页面：白色背景 ---- */
+[data-page-id="YOUR_PAGE_ID"] {
+  background: #ffffff !important;
+}
+
+/* 隐藏该页 Squarespace 自带页面标题（避免和代码块标题重复） */
+[data-page-id="YOUR_PAGE_ID"] .page-title,
+[data-page-id="YOUR_PAGE_ID"] h1[data-title] {
+  display: none !important;
+}
+
+/* ---- 2. 让代码块铺满、去掉 section 内边距 ---- */
+[data-page-id="YOUR_PAGE_ID"] section,
+[data-page-id="YOUR_PAGE_ID"] .page-section {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+[data-page-id="YOUR_PAGE_ID"] .sqs-block-code {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+[data-page-id="YOUR_PAGE_ID"] .sqs-block-code > div,
+[data-page-id="YOUR_PAGE_ID"] .sqs-block-code code {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  max-width: none !important;
+}
+
+/* ---- 3. 字体兜底（若已在 Site Styles 上传，可删掉本段） ---- */
+.lc-site {
+  font-family: 'Noto Sans SC', sans-serif !important;
+}
+.lc-site .lc-serif,
+.lc-site h1, .lc-site h2, .lc-site h3,
+.lc-site .lc-sec-head h2, .lc-site .lc-card h3,
+.lc-site .lc-acc summary .lc-t, .lc-site .lc-bn {
+  font-family: 'Noto Serif SC', serif !important;
+}
+.lc-site .lc-eyebrow, .lc-site .lc-en, .lc-site .lc-n,
+.lc-site .lc-d, .lc-site .lc-u, .lc-site .lc-tot,
+.lc-site .lc-be, .lc-site .lc-ce, .lc-site .lc-project {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+}
+
+/* ---- 4. 修正 Squarespace 代码块内默认排版 ---- */
+.lc-site p { margin: 0 !important; }
+.lc-site a { text-decoration: none !important; }
+.lc-site table { border-collapse: collapse !important; }
+.lc-site details summary { cursor: pointer !important; }
+
+/* ---- 5. 可选：隐藏 Squarespace 自带页头页脚 ---- */
+/* [data-page-id="YOUR_PAGE_ID"] header,
+[data-page-id="YOUR_PAGE_ID"] #site-header,
+[data-page-id="YOUR_PAGE_ID"] footer,
+[data-page-id="YOUR_PAGE_ID"] #site-footer { display: none !important; } */
