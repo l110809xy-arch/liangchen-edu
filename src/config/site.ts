@@ -231,6 +231,54 @@ export const siteConfig = {
     { school: "商丘医学高等专科学校", name: "助产资源库", level: "省级" },
   ],
 
+  // 画册中的课程案例二维码（公司画册 P22–24，扫码查看课程样片）
+  courseCases: {
+    groups: [
+      { key: "ug", label: "本科院校 · 国家级在线课程", en: "Undergraduate", items: [
+        { name: "郑州大学《人体寄生虫学》", qr: "/cases/ug-01.png", link: "https://qr61.cn/op7J8B/qx31Iac" },
+        { name: "郑州大学《营养与食品卫生学》", qr: "/cases/ug-02.png", link: "https://qr71.cn/op7J8B/qrBy7Sn" },
+        { name: "郑州航空工业管理学院《航空危险品运输》", qr: "/cases/ug-03.png", link: "https://qr71.cn/op7J8B/qC3haff" },
+        { name: "玉林师范学院《数字电子技术》", qr: "/cases/ug-04.png", link: "https://qr71.cn/op7J8B/qjINLIt" },
+        { name: "中国美术学院《艺用人体解剖学》", qr: "/cases/ug-05.png", link: "https://qr61.cn/op7J8B/qGf9STe" },
+        { name: "郑州大学《机能实验1》", qr: "/cases/ug-06.png", link: "https://qr61.cn/op7J8B/qWwJLnw" },
+        { name: "郑州大学《弹性力学》", qr: "/cases/ug-07.png", link: "https://qr61.cn/op7J8B/qTVE3bJ" },
+        { name: "郑州大学《房地产开发与经营》", qr: "/cases/ug-08.png", link: "https://qr61.cn/op7J8B/qkyKuXv" },
+        { name: "华北水利水电大学《汉字与中国文化》", qr: "/cases/ug-09.png", link: "https://qr61.cn/op7J8B/qLozUYr" },
+        { name: "华北水利水电大学《工程训练》", qr: "/cases/ug-10.png", link: "https://qr61.cn/op7J8B/qV6hJ1D" },
+        { name: "河南工业大学《书籍设计与印刷工艺》", qr: "/cases/ug-11.png", link: "https://qr61.cn/op7J8B/qnDAqh0" },
+        { name: "郑州轻工业大学《荷球》", qr: "/cases/ug-12.png", link: "https://qr61.cn/op7J8B/q0akllc" },
+      ] },
+      { key: "col", label: "高职院校 · 国家级在线课程", en: "Vocational", items: [
+        { name: "黄河水利职业技术学院《水电站》", qr: "/cases/col-01.png", link: "https://qr61.cn/op7J8B/qsKe9Ba" },
+        { name: "河南经贸职业学院《财务会计》", qr: "/cases/col-02.png", link: "https://qr71.cn/op7J8B/qbA7dhH" },
+        { name: "许昌职业技术学院《数控机床编程与操作》", qr: "/cases/col-03.png", link: "https://qr71.cn/op7J8B/qJelmE4" },
+        { name: "郑州旅游职业学院《旅游策划实务》", qr: "/cases/col-04.png", link: "https://qr71.cn/op7J8B/q4UPQ91" },
+        { name: "安阳职业技术学院《中医护理技术》", qr: "/cases/col-05.png", link: "https://qr71.cn/op7J8B/qC1KMoz" },
+        { name: "黄河水利职业技术学院《旅游学概论》", qr: "/cases/col-06.png", link: "https://qr61.cn/op7J8B/qqZUySQ" },
+        { name: "河南经贸职业学院《财务机器人应用与开发》", qr: "/cases/col-07.png", link: "https://qr61.cn/op7J8B/qocMSbS" },
+        { name: "河南经贸职业学院《计算机网络安全技术》", qr: "/cases/col-08.png", link: "https://qr61.cn/op7J8B/qEnG8cJ" },
+        { name: "河南职业技术学院《食品雕刻工艺》", qr: "/cases/col-09.png", link: "https://qr61.cn/op7J8B/qn3CXnq" },
+        { name: "郑州旅游职业学院《VI设计》", qr: "/cases/col-10.png", link: "https://qr61.cn/op7J8B/qLQzmOv" },
+        { name: "商丘职业技术学院《计算机应用基础》", qr: "/cases/col-11.png", link: "https://qr61.cn/op7J8B/qsfRSX4" },
+        { name: "广西建设职业技术学院《测量平差》", qr: "/cases/col-12.png", link: "https://qr61.cn/op7J8B/qZXNbqi" },
+      ] },
+      { key: "form", label: "精品课程 · 制作形式", en: "Production", items: [
+        { name: "笔录屏幕式", qr: "/cases/form-01.png", link: "https://qr61.cn/op7J8B/qMcxaA4" },
+        { name: "课程宣传片", qr: "/cases/form-02.png", link: "https://qr61.cn/op7J8B/qVIw97K" },
+        { name: "动画传播式", qr: "/cases/form-03.png", link: "https://qr61.cn/op7J8B/qfWtn9f" },
+        { name: "剧情播报式", qr: "/cases/form-04.png", link: "https://qr61.cn/op7J8B/qgiC4Ov" },
+        { name: "现场教学式", qr: "/cases/form-05.png", link: "https://qr61.cn/op7J8B/q9xBAp9" },
+        { name: "手写板书法式", qr: "/cases/form-06.png", link: "https://qr61.cn/op7J8B/qxhcbjs" },
+        { name: "高端访谈式", qr: "/cases/form-07.png", link: "https://qr61.cn/op7J8B/qmdHq3a" },
+        { name: "现场实操式", qr: "/cases/form-08.png", link: "https://qr61.cn/op7J8B/qMqXONA" },
+        { name: "影棚录播式", qr: "/cases/form-09.png", link: "https://qr61.cn/op7J8B/qayaVAI" },
+        { name: "公开讲堂式", qr: "/cases/form-10.png", link: "https://qr61.cn/op7J8B/qj3Yfs7" },
+        { name: "实验室现场录像", qr: "/cases/form-11.png", link: "https://qr61.cn/op7J8B/qo0YhLI" },
+        { name: "虚拟数字人式", qr: "/cases/form-12.png", link: "https://qr61.cn/op7J8B/qvOHzJ6" },
+      ] },
+    ],
+  },
+
   // 虚拟仿真实训领域（方案 P67-P75 节选）
   simulation: [
     "虚拟数控车床加工", "工业机器人示教编程", "3D 打印", "虚拟注塑机", "智能制造单元",

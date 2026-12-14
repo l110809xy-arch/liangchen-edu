@@ -11,6 +11,7 @@ const links = [
   { label: "服务流程", href: "#process" },
   { label: "服务保障", href: "#promise" },
   { label: "项目案例", href: "#cases" },
+  { label: "课程样片", href: "#courses" },
   { label: "联系我们", href: "#contact" },
 ]
 

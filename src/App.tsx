@@ -15,6 +15,7 @@ import Timeline from "./components/Timeline"
 import Service from "./components/Service"
 import Guarantee from "./components/Guarantee"
 import Cases from "./components/Cases"
+import CourseCases from "./components/CourseCases"
 import CTA from "./components/CTA"
 import Contact from "./components/Contact"
 import Footer from "./components/Footer"
@@ -80,6 +81,7 @@ export default function App() {
         <Service />
         <Guarantee />
         <Cases />
+        <CourseCases />
         <CTA />
         <Contact />
       </main>

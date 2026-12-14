@@ -466,13 +466,34 @@
     .lc-site .lc-nav.is-top .lc-navlinks a{color:#fff}
   }
 
+
+  /* ===== 课程案例样片 ===== */
+  .lc-courses{background:#fff}
+  .lc-courses .lc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+  .lc-courses .lc-tab{border:0;cursor:pointer;font:inherit;font-size: 15px;font-weight:500;color:var(--lc-soft);background:var(--lc-mist);padding:10px 18px;border-radius:8px;transition:all .2s ease}
+  .lc-courses .lc-tab:hover{background:var(--lc-tint);color:var(--lc-brand)}
+  .lc-courses .lc-tab.on{background:var(--lc-brand);color:#fff}
+  .lc-courses .lc-cgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .lc-courses .lc-ccard{background:#fff;border:1px solid var(--lc-line);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;transition:box-shadow .25s ease,border-color .25s ease,transform .25s ease}
+  .lc-courses .lc-ccard:hover{border-color:rgba(31,90,158,.4);box-shadow:0 10px 30px rgba(20,40,80,.1);transform:translateY(-4px)}
+  .lc-courses .lc-cqr{width:100%;max-width:132px;aspect-ratio:1/1;border:1px solid var(--lc-line);border-radius:8px;padding:8px;background:#fff}
+  .lc-courses .lc-cqr img{width:100%;height:100%;object-fit:contain}
+  .lc-courses .lc-cname{font-size: 14px;color:var(--lc-ink);line-height:1.6;margin-top:12px;min-height:44px;display:flex;align-items:flex-start;justify-content:center}
+  .lc-courses .lc-cmore{font-size: 13px;color:var(--lc-brand);margin-top:8px;opacity:0;transition:opacity .2s ease}
+  .lc-courses .lc-ccard:hover .lc-cmore{opacity:1}
+  .lc-courses .lc-cfoot{display:flex;align-items:center;gap:8px;font-size: 14px;color:var(--lc-soft);margin-top:24px}
+  .lc-courses .lc-cbody{display:none}
+  .lc-courses .lc-cbody.on{display:grid}
+  @media(max-width:1024px){.lc-courses .lc-cgrid{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:768px){.lc-courses .lc-cgrid{grid-template-columns:repeat(2,1fr)}.lc-courses .lc-cname{font-size: 13px;min-height:40px}}
+
 </style>
 
 <div class="lc-site" id="lc-top">
 <div class="lc-nav">
   <div class="lc-wrap">
     <a class="lc-logo" href="#lc-hero"><img src="logo/logo-icon.png" width="34" height="34" alt="良辰集团" style="object-fit:contain"><span><span class="lc-n">良辰集团</span><br><span class="lc-e">创新教育技术 · 共享优质资源</span></span></a>
-    <div class="lc-navlinks"><a href="#lc-company">关于我们</a><a href="#lc-contents">服务内容</a><a href="#lc-process">服务流程</a><a href="#lc-promise">服务保障</a><a href="#lc-cases">项目案例</a><a href="#lc-contact">联系我们</a></div>
+    <div class="lc-navlinks"><a href="#lc-company">关于我们</a><a href="#lc-contents">服务内容</a><a href="#lc-process">服务流程</a><a href="#lc-promise">服务保障</a><a href="#lc-cases">项目案例</a><a href="#lc-courses">课程样片</a><a href="#lc-contact">联系我们</a></div>
     <a class="lc-navcta" href="tel:17724801234">☎ 咨询热线</a>
     <button class="lc-menubtn" onclick="var n=document.querySelector('.lc-navlinks');n.style.display=n.style.display==='flex'?'none':'flex'">☰</button>
   </div>
@@ -902,6 +923,67 @@
   </section>
 
   <!-- ============ 联系 ============ -->
+
+<!-- ============ 课程案例样片 ============ -->
+<section class="lc-sec lc-courses" id="lc-courses">
+  <div class="lc-wrap">
+    <div class="lc-sec-head lc-reveal">
+      <div class="lc-top"><span class="lc-mono">09</span><span class="lc-line"></span><span class="lc-eyebrow">Course Samples</span></div>
+      <h2>课程案例<span class="lc-gold">样片</span></h2>
+      <p class="lc-desc">国家级在线课程与精品课程制作案例，扫描二维码即可查看课程样片。</p>
+      <div class="lc-rule"></div>
+    </div>
+    <div class="lc-tabs lc-reveal">
+      <button class="lc-tab on" data-cg="ug">本科院校 · 国家级在线课程</button>
+      <button class="lc-tab" data-cg="col">高职院校 · 国家级在线课程</button>
+      <button class="lc-tab" data-cg="form">精品课程 · 制作形式</button>
+    </div>
+    <div class="lc-cgrid lc-cbody on" data-cbody="ug">
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qx31Iac" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/ug-01.png" alt="郑州大学《人体寄生虫学》 课程样片二维码" loading="lazy"></div><div class="lc-cname">郑州大学《人体寄生虫学》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr71.cn/op7J8B/qrBy7Sn" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/ug-02.png" alt="郑州大学《营养与食品卫生学》 课程样片二维码" loading="lazy"></div><div class="lc-cname">郑州大学《营养与食品卫生学》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr71.cn/op7J8B/qC3haff" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/ug-03.png" alt="郑州航空工业管理学院《航空危险品运输》 课程样片二维码" loading="lazy"></div><div class="lc-cname">郑州航空工业管理学院《航空危险品运输》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr71.cn/op7J8B/qjINLIt" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/ug-04.png" alt="玉林师范学院《数字电子技术》 课程样片二维码" loading="lazy"></div><div class="lc-cname">玉林师范学院《数字电子技术》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qGf9STe" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/ug-05.png" alt="中国美术学院《艺用人体解剖学》 课程样片二维码" loading="lazy"></div><div class="lc-cname">中国美术学院《艺用人体解剖学》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qWwJLnw" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/ug-06.png" alt="郑州大学《机能实验1》 课程样片二维码" loading="lazy"></div><div class="lc-cname">郑州大学《机能实验1》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qTVE3bJ" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/ug-07.png" alt="郑州大学《弹性力学》 课程样片二维码" loading="lazy"></div><div class="lc-cname">郑州大学《弹性力学》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qkyKuXv" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/ug-08.png" alt="郑州大学《房地产开发与经营》 课程样片二维码" loading="lazy"></div><div class="lc-cname">郑州大学《房地产开发与经营》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qLozUYr" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/ug-09.png" alt="华北水利水电大学《汉字与中国文化》 课程样片二维码" loading="lazy"></div><div class="lc-cname">华北水利水电大学《汉字与中国文化》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qV6hJ1D" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/ug-10.png" alt="华北水利水电大学《工程训练》 课程样片二维码" loading="lazy"></div><div class="lc-cname">华北水利水电大学《工程训练》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qnDAqh0" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/ug-11.png" alt="河南工业大学《书籍设计与印刷工艺》 课程样片二维码" loading="lazy"></div><div class="lc-cname">河南工业大学《书籍设计与印刷工艺》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/q0akllc" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/ug-12.png" alt="郑州轻工业大学《荷球》 课程样片二维码" loading="lazy"></div><div class="lc-cname">郑州轻工业大学《荷球》</div><div class="lc-cmore">查看样片 ↗</div></a>
+    </div>
+    <div class="lc-cgrid lc-cbody" data-cbody="col">
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qsKe9Ba" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/col-01.png" alt="黄河水利职业技术学院《水电站》 课程样片二维码" loading="lazy"></div><div class="lc-cname">黄河水利职业技术学院《水电站》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr71.cn/op7J8B/qbA7dhH" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/col-02.png" alt="河南经贸职业学院《财务会计》 课程样片二维码" loading="lazy"></div><div class="lc-cname">河南经贸职业学院《财务会计》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr71.cn/op7J8B/qJelmE4" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/col-03.png" alt="许昌职业技术学院《数控机床编程与操作》 课程样片二维码" loading="lazy"></div><div class="lc-cname">许昌职业技术学院《数控机床编程与操作》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr71.cn/op7J8B/q4UPQ91" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/col-04.png" alt="郑州旅游职业学院《旅游策划实务》 课程样片二维码" loading="lazy"></div><div class="lc-cname">郑州旅游职业学院《旅游策划实务》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr71.cn/op7J8B/qC1KMoz" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/col-05.png" alt="安阳职业技术学院《中医护理技术》 课程样片二维码" loading="lazy"></div><div class="lc-cname">安阳职业技术学院《中医护理技术》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qqZUySQ" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/col-06.png" alt="黄河水利职业技术学院《旅游学概论》 课程样片二维码" loading="lazy"></div><div class="lc-cname">黄河水利职业技术学院《旅游学概论》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qocMSbS" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/col-07.png" alt="河南经贸职业学院《财务机器人应用与开发》 课程样片二维码" loading="lazy"></div><div class="lc-cname">河南经贸职业学院《财务机器人应用与开发》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qEnG8cJ" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/col-08.png" alt="河南经贸职业学院《计算机网络安全技术》 课程样片二维码" loading="lazy"></div><div class="lc-cname">河南经贸职业学院《计算机网络安全技术》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qn3CXnq" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/col-09.png" alt="河南职业技术学院《食品雕刻工艺》 课程样片二维码" loading="lazy"></div><div class="lc-cname">河南职业技术学院《食品雕刻工艺》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qLQzmOv" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/col-10.png" alt="郑州旅游职业学院《VI设计》 课程样片二维码" loading="lazy"></div><div class="lc-cname">郑州旅游职业学院《VI设计》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qsfRSX4" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/col-11.png" alt="商丘职业技术学院《计算机应用基础》 课程样片二维码" loading="lazy"></div><div class="lc-cname">商丘职业技术学院《计算机应用基础》</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qZXNbqi" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/col-12.png" alt="广西建设职业技术学院《测量平差》 课程样片二维码" loading="lazy"></div><div class="lc-cname">广西建设职业技术学院《测量平差》</div><div class="lc-cmore">查看样片 ↗</div></a>
+    </div>
+    <div class="lc-cgrid lc-cbody" data-cbody="form">
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qMcxaA4" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/form-01.png" alt="笔录屏幕式 课程样片二维码" loading="lazy"></div><div class="lc-cname">笔录屏幕式</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qVIw97K" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/form-02.png" alt="课程宣传片 课程样片二维码" loading="lazy"></div><div class="lc-cname">课程宣传片</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qfWtn9f" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/form-03.png" alt="动画传播式 课程样片二维码" loading="lazy"></div><div class="lc-cname">动画传播式</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qgiC4Ov" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/form-04.png" alt="剧情播报式 课程样片二维码" loading="lazy"></div><div class="lc-cname">剧情播报式</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/q9xBAp9" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/form-05.png" alt="现场教学式 课程样片二维码" loading="lazy"></div><div class="lc-cname">现场教学式</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qxhcbjs" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/form-06.png" alt="手写板书法式 课程样片二维码" loading="lazy"></div><div class="lc-cname">手写板书法式</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qmdHq3a" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/form-07.png" alt="高端访谈式 课程样片二维码" loading="lazy"></div><div class="lc-cname">高端访谈式</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qMqXONA" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/form-08.png" alt="现场实操式 课程样片二维码" loading="lazy"></div><div class="lc-cname">现场实操式</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qayaVAI" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/form-09.png" alt="影棚录播式 课程样片二维码" loading="lazy"></div><div class="lc-cname">影棚录播式</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qj3Yfs7" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/form-10.png" alt="公开讲堂式 课程样片二维码" loading="lazy"></div><div class="lc-cname">公开讲堂式</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qo0YhLI" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/form-11.png" alt="实验室现场录像 课程样片二维码" loading="lazy"></div><div class="lc-cname">实验室现场录像</div><div class="lc-cmore">查看样片 ↗</div></a>
+      <a class="lc-ccard" href="https://qr61.cn/op7J8B/qvOHzJ6" target="_blank" rel="noopener"><div class="lc-cqr"><img src="cases/form-12.png" alt="虚拟数字人式 课程样片二维码" loading="lazy"></div><div class="lc-cname">虚拟数字人式</div><div class="lc-cmore">查看样片 ↗</div></a>
+    </div>
+    <div class="lc-cfoot"><span>共 36 个课程案例 · 信息来源：公司画册 P.22–24</span></div>
+  </div>
+</section>
+
   <!-- == EDITORIAL: 深色 CTA == -->
 <section class="lc-cta" id="lc-cta">
   <div class="lc-ring a"></div><div class="lc-ring b"></div>
@@ -1161,5 +1243,19 @@
         upd();window.addEventListener('scroll',upd,{passive:true});
       }
     })();
+
+
+  // 课程样片分组切换
+  (function(){
+    var tabs=document.querySelectorAll('.lc-courses .lc-tab');
+    if(!tabs.length)return;
+    tabs.forEach(function(t){t.addEventListener('click',function(){
+      document.querySelectorAll('.lc-courses .lc-tab').forEach(function(x){x.classList.remove('on')});
+      document.querySelectorAll('.lc-courses .lc-cbody').forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on');
+      var body=document.querySelector('.lc-courses .lc-cbody[data-cbody="'+t.getAttribute('data-cg')+'"]');
+      if(body)body.classList.add('on');
+    })});
+  })();
 
 </script>
