@@ -19,6 +19,12 @@ export const siteConfig = {
     emails: ["18625580690@163.com", "312610567@qq.com"],
     address: "郑州市经三路金成国际广场 B 座 13 层（总部）",
     branches: ["广西壮族自治区南宁市西乡塘区罗文大道", "福建省福州市鼓楼区铜盘路"],
+    // 微信咨询二维码（摘自公司画册封底，链接由二维码解码得到）
+    wechat: {
+      qr: "/qrcode-wechat.png",
+      link: "https://u.wechat.com/MPmqQqNJwDWl7PtQA6Ea_DY",
+      note: "扫码添加微信 · 在线沟通",
+    },
   },
 
   hero: {

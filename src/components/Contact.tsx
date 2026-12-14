@@ -1,5 +1,5 @@
 import { motion } from "framer-motion"
-import { Phone, Mail, MapPin, User, ArrowUpRight } from "lucide-react"
+import { Phone, Mail, MapPin, User, ArrowUpRight, ScanLine } from "lucide-react"
 import { siteConfig } from "@/config/site"
 import SectionTitle from "./SectionTitle"
 import { Mark } from "./Nav"
@@ -30,17 +30,38 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="rounded-xl p-7 bg-brand text-white flex flex-col justify-between min-h-[220px]"
+            className="rounded-xl p-7 bg-brand text-white flex flex-col min-h-[220px]"
           >
             <div>
               <Mark size={44} />
               <div className="serif-display text-xl mt-5">{brand.company}</div>
               <div className="text-[13px] tracking-wide text-white/70 mt-1.5">{brand.companyEn}</div>
-              <div className="text-[14px] text-white/80 mt-5">{brand.slogan}</div>
+              <div className="text-[14px] text-white/80 mt-4">{brand.slogan}</div>
             </div>
-            <button onClick={openContact} className="mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-white border-b border-white/50 w-fit pb-1">
-              查看联系方式 <ArrowUpRight size={14} />
-            </button>
+
+            {/* 微信咨询二维码 — 摘自公司画册封底 */}
+            <a
+              href={contact.wechat.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-6 flex items-center gap-4 rounded-lg bg-white p-3.5 transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              <img
+                src={contact.wechat.qr}
+                alt="良辰集团微信咨询二维码"
+                className="w-[76px] h-[76px] shrink-0 rounded-md"
+                loading="lazy"
+              />
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 text-brand text-[15px] font-semibold">
+                  <ScanLine size={15} /> 微信咨询
+                </div>
+                <div className="text-[13px] text-ink/70 mt-1 leading-relaxed">{contact.wechat.note}</div>
+                <div className="text-[12px] text-brand mt-1.5 inline-flex items-center gap-1">
+                  点击打开 <ArrowUpRight size={12} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+              </div>
+            </a>
           </motion.div>
 
           {/* 联系信息 */}

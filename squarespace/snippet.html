@@ -214,11 +214,18 @@
   /* ===== 联系 ===== */
   .lc-contact{background:#fff;border-top:1px solid var(--lc-line)}
   .lc-contact .lc-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}
-  .lc-brand{background:var(--lc-brand);border-radius:12px;padding:28px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:240px}
+  .lc-brand{background:var(--lc-brand);border-radius:12px;padding:28px;color:#fff;display:flex;flex-direction:column;min-height:240px}
   .lc-brand .lc-bn{font-family:var(--lc-serif);font-size: 19px;font-weight:600;margin-top:20px}
   .lc-brand .lc-be{font-family:var(--lc-en);font-style:italic;font-size: 14px;color:rgba(255,255,255,.7);margin-top:4px}
   .lc-brand .lc-bs{font-size: 14px;color:rgba(255,255,255,.8);margin-top:16px}
   .lc-brand .lc-hotline{display:inline-flex;align-items:center;gap:6px;margin-top:24px;font-size: 15px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:4px;width:fit-content}
+  .lc-wechat{display:flex;align-items:center;gap:14px;margin-top:24px;background:#fff;border-radius:10px;padding:12px;text-decoration:none;transition:transform .25s ease}
+  .lc-wechat:hover{transform:translateY(-3px)}
+  .lc-wechat img{width:78px;height:78px;object-fit:contain;border-radius:6px;flex:none}
+  .lc-wechat>span{display:block;min-width:0}
+  .lc-wechat .lc-wt{display:block;color:var(--lc-brand);font-size: 16px;font-weight:600}
+  .lc-wechat .lc-wd{display:block;color:rgba(20,32,46,.7);font-size: 13px;margin-top:4px;line-height:1.5}
+  .lc-wechat .lc-wl{display:block;color:var(--lc-brand);font-size: 12px;margin-top:6px}
   .lc-cinfo{background:#fff;border:1px solid var(--lc-line);border-radius:12px;padding:26px}
   .lc-cinfo .lc-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .lc-cinfo .lc-grp{margin-bottom:0}
@@ -925,7 +932,11 @@
       <div class="lc-g">
         <div class="lc-brand lc-reveal">
           <svg width="52" height="52" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="4" fill="#1f5a9e"/><path d="M12 27V13l8 10 8-10v14" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><div class="lc-bn">河南省良辰文化集团有限公司</div><div class="lc-be">Henan Liangchen Culture Co., Ltd.</div><div class="lc-bs">创新教育技术 · 共享优质资源</div><a class="lc-hotline" href="tel:17724801234">拨打咨询热线 →</a></div></div>
+          <div><div class="lc-bn">河南省良辰文化集团有限公司</div><div class="lc-be">Henan Liangchen Culture Co., Ltd.</div><div class="lc-bs">创新教育技术 · 共享优质资源</div><a class="lc-hotline" href="tel:17724801234">拨打咨询热线 →</a></div>
+          <a class="lc-wechat" href="https://u.wechat.com/MPmqQqNJwDWl7PtQA6Ea_DY" target="_blank" rel="noopener">
+            <img src="qrcode-wechat.png" alt="良辰集团微信咨询二维码">
+            <span><span class="lc-wt">微信咨询</span><span class="lc-wd">扫码添加微信 · 在线沟通</span><span class="lc-wl">点击打开 ↗</span></span>
+          </a>
         </div>
         <div class="lc-cinfo lc-reveal">
           <div class="lc-grp"><div class="lc-k">联系人</div><div class="lc-v">李修剑</div></div>
