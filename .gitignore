@@ -16,3 +16,6 @@ Thumbs.db
 .review/
 .research/
 .mobile/
+
+# 人脸模糊处理备份（含未打码原图，严禁提交到公开仓库）
+.faceblur-backup/
