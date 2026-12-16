@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { QrCode, ExternalLink } from "lucide-react"
+import { Play, Film } from "lucide-react"
 import { siteConfig } from "@/config/site"
 import SectionTitle from "./SectionTitle"
 
@@ -11,12 +11,12 @@ export default function CourseCases() {
   const group = groups.find((g) => g.key === active) ?? groups[0]
 
   return (
-    <section id="courses" className="relative py-16 md:py-24 bg-white">
+    <section id="courses" className="relative py-16 md:py-24 bg-mist/40">
       <div className="section-shell">
         <SectionTitle
           en="Course Samples"
           title={<>课程案例<span className="text-brand">样片</span></>}
-          desc="国家级在线课程与精品课程制作案例，扫描二维码即可查看课程样片。"
+          desc="国家级在线课程与精品课程制作案例，点击封面即可观看课程样片。"
         />
 
         {/* 分组切换 */}
@@ -26,7 +26,7 @@ export default function CourseCases() {
               key={g.key}
               onClick={() => setActive(g.key)}
               className={`relative px-4 py-2.5 rounded-lg text-[14px] font-medium transition-colors ${
-                active === g.key ? "text-white" : "text-ink-soft bg-mist hover:bg-brand-tint hover:text-brand"
+                active === g.key ? "text-white" : "text-ink-soft bg-white hover:bg-brand-tint hover:text-brand border border-line"
               }`}
             >
               {active === g.key && (
@@ -48,41 +48,54 @@ export default function CourseCases() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3 }}
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
           >
             {group.items.map((item, i) => (
               <motion.a
-                key={item.qr}
+                key={item.name}
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: i * 0.025 }}
-                whileHover={{ y: -4 }}
-                className="group card rounded-xl p-4 bg-white flex flex-col items-center text-center hover:border-brand/40 hover:shadow-lg transition-shadow"
+                transition={{ duration: 0.4, delay: i * 0.03 }}
+                className="group card rounded-xl overflow-hidden bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 block"
               >
-                <div className="relative w-full aspect-square max-w-[132px] rounded-lg bg-white border border-line p-2 overflow-hidden">
+                {/* 视频封面 16:9 */}
+                <div className="relative w-full aspect-video overflow-hidden bg-brand/5">
                   <img
-                    src={item.qr}
-                    alt={`${item.name} 课程样片二维码`}
-                    className="w-full h-full object-contain"
+                    src={item.cover ?? item.qr}
+                    alt={`${item.name} 课程样片封面`}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
+                  {/* 渐变遮罩 + 播放按钮 */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="relative flex items-center justify-center w-14 h-14 rounded-full bg-white/90 backdrop-blur shadow-lg group-hover:scale-110 transition-transform">
+                      <Play size={22} className="text-brand fill-brand ml-0.5" />
+                    </span>
+                  </div>
+                  <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-ink/55 backdrop-blur text-white text-[11px] tracking-wide">
+                    <Film size={12} /> 样片
+                  </span>
                 </div>
-                <div className="mt-3 text-[13px] text-ink leading-relaxed min-h-[38px] flex items-start justify-center">
-                  {item.name}
-                </div>
-                <div className="mt-2 inline-flex items-center gap-1 text-[12px] text-brand opacity-0 group-hover:opacity-100 transition-opacity">
-                  <ExternalLink size={12} /> 查看样片
+                {/* 课程名 */}
+                <div className="p-4">
+                  <div className="text-[15px] text-ink font-medium leading-snug min-h-[42px] flex items-start">
+                    {item.name}
+                  </div>
+                  <div className="mt-2 inline-flex items-center gap-1.5 text-[13px] text-brand">
+                    <Play size={12} className="fill-brand" /> 点击观看样片
+                  </div>
                 </div>
               </motion.a>
             ))}
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-6 flex items-center gap-2 text-[13px] text-muted">
-          <QrCode size={15} className="text-brand" />
+        <div className="mt-7 flex items-center gap-2 text-[13px] text-muted">
+          <Film size={15} className="text-brand" />
           <span>共 {groups.reduce((n, g) => n + g.items.length, 0)} 个课程案例 · 信息来源：公司画册 P.22–24</span>
         </div>
       </div>
