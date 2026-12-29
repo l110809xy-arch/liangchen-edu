@@ -22,6 +22,7 @@ import CourseCases from "./components/CourseCases"
 import CTA from "./components/CTA"
 import Contact from "./components/Contact"
 import Footer from "./components/Footer"
+import FormsPage from "./components/FormsPage"
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll()
@@ -64,8 +65,31 @@ function FloatingActions() {
   )
 }
 
+const isFormsRoute = () => window.location.hash === "#/forms"
+
 export default function App() {
   useTilt()
+  const [page, setPage] = useState<"home" | "forms">(() => (isFormsRoute() ? "forms" : "home"))
+
+  useEffect(() => {
+    const onHash = () => setPage(isFormsRoute() ? "forms" : "home")
+    window.addEventListener("hashchange", onHash)
+    return () => window.removeEventListener("hashchange", onHash)
+  }, [])
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [page])
+
+  if (page === "forms") {
+    return (
+      <div className="relative min-h-screen bg-white text-ink font-sans">
+        <ScrollProgress />
+        <FormsPage />
+        <ContactDialog />
+      </div>
+    )
+  }
 
   return (
     <div className="relative min-h-screen bg-white text-ink font-sans">

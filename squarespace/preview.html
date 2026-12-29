@@ -288,6 +288,65 @@
   .lc-flow-h h3{font-size: 16px;font-weight:600;color:var(--lc-ink)}
   .lc-flow-item p{font-size: 14px;line-height:1.8;color:var(--lc-mute);margin-top:12px}
 
+  /* ===== 图例化流程 + 站内二级页 ===== */
+  .lc-flow-legend{position:relative}
+  .lc-flow-legend:before{content:"";position:absolute;left:5%;right:5%;top:38px;height:1px;background:var(--lc-line)}
+  .lc-flow-steps{position:relative;display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
+  .lc-fstep{border:0;background:transparent;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0}
+  .lc-fstep-no{font-family:var(--lc-mono);font-size:12px;letter-spacing:.12em;color:var(--lc-brand);opacity:.65;margin-bottom:10px}
+  .lc-fstep-ic{width:52px;height:52px;border-radius:50%;border:1px solid var(--lc-line);background:#fff;color:var(--lc-brand);display:grid;place-items:center;position:relative;z-index:1;transition:.25s}
+  .lc-fstep-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .lc-fstep-title{margin-top:12px;font-size:14px;font-weight:500;color:var(--lc-soft);transition:color .25s}
+  .lc-fstep.on .lc-fstep-ic{background:var(--lc-brand);border-color:var(--lc-brand);color:#fff;transform:scale(1.07)}
+  .lc-fstep.on .lc-fstep-title{color:var(--lc-brand);font-weight:600}
+  .lc-fstep:hover .lc-fstep-ic{border-color:var(--lc-brand)}
+  .lc-flow-detail{margin-top:34px;background:var(--lc-mist);border:1px solid var(--lc-line);border-radius:10px;padding:20px 26px;min-height:96px}
+  .lc-flow-detail-h{display:flex;align-items:baseline;gap:12px}
+  .lc-flow-detail-h .lc-n{font-family:var(--lc-mono);font-size:13px;color:var(--lc-brand)}
+  .lc-flow-detail-h h3{font-size:17px;font-weight:600;color:var(--lc-ink)}
+  .lc-flow-detail p{margin-top:8px;font-size:15px;line-height:1.8;color:var(--lc-mute);max-width:760px}
+  .lc-cat-desc-btn{margin-top:14px;border:0;background:none;padding:0;cursor:pointer;font:inherit;font-size:13px;color:var(--lc-mute);display:inline-flex;align-items:center;gap:4px}
+  .lc-cat-desc-btn:hover{color:var(--lc-brand)}
+  .lc-cat-desc{display:none;font-size:14px;line-height:1.8;color:var(--lc-mute);margin-top:8px}
+  .lc-cat-desc.on{display:block}
+  .lc-subpage{display:none;min-height:100vh}
+  .lc-subpage.lc-on{display:block}
+  .lc-site.lc-subpage-on>.lc-site{display:none}
+  .lc-subnav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);border-bottom:1px solid var(--lc-line)}
+  .lc-subnav .lc-wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .lc-subnav-brand{display:flex;align-items:center;gap:10px}
+  .lc-subnav-brand img{width:34px;height:34px;object-fit:contain}
+  .lc-subnav-b{font-size:15px;font-weight:600;color:var(--lc-ink);line-height:1.2}
+  .lc-subnav-s{font-size:11px;color:var(--lc-mute)}
+  .lc-subnav-r{display:flex;align-items:center;gap:10px}
+  .lc-subbtn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;font-size:14px;border:1px solid var(--lc-line);color:var(--lc-ink);transition:.2s;cursor:pointer;font:inherit;background:#fff}
+  .lc-subbtn:hover{border-color:var(--lc-brand);color:var(--lc-brand)}
+  .lc-subbtn.primary{background:var(--lc-brand);border-color:var(--lc-brand);color:#fff}
+  .lc-subbtn.primary:hover{background:var(--lc-deep);color:#fff}
+  .lc-subhero{padding:64px 0 56px;border-bottom:1px solid var(--lc-line)}
+  .lc-subhero h1{font-family:var(--lc-serif);font-size:clamp(30px,4vw,48px);font-weight:600;color:var(--lc-ink);margin-top:12px}
+  .lc-subhero p{margin-top:16px;max-width:700px;font-size:16px;line-height:1.9;color:var(--lc-mute)}
+  .lc-substats{display:flex;flex-wrap:wrap;gap:40px;margin-top:32px;align-items:flex-end}
+  .lc-substat .lc-n{font-family:var(--lc-en);font-size:38px;line-height:1;color:var(--lc-brand)}
+  .lc-substat .lc-t{font-size:13px;color:var(--lc-mute);margin-top:6px}
+  .lc-subgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .lc-subcard{border:1px solid var(--lc-line);border-radius:10px;background:#fff;overflow:hidden;transition:.25s;display:block}
+  .lc-subcard:hover{border-color:#c9d8ec;box-shadow:0 12px 32px rgba(16,24,40,.09);transform:translateY(-3px)}
+  .lc-subcover{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--lc-mist)}
+  .lc-subcover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+  .lc-subcard:hover .lc-subcover img{transform:scale(1.05)}
+  .lc-subcover .lc-no{position:absolute;top:10px;left:10px;font-family:var(--lc-mono);font-size:11px;color:#fff;background:rgba(22,32,46,.6);padding:3px 8px;border-radius:4px}
+  .lc-subcover .lc-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:.25s}
+  .lc-subcard:hover .lc-subcover .lc-play{transform:translate(-50%,-50%) scale(1.1)}
+  .lc-subcover .lc-play svg{width:17px;height:17px;fill:var(--lc-brand)}
+  .lc-subname{padding:14px 16px;font-size:15px;font-weight:500;color:var(--lc-ink);display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .lc-subname span.arw{color:var(--lc-mute);font-size:16px}
+  .lc-subtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .lc-subtab{border:1px solid var(--lc-line);background:#fff;color:var(--lc-soft);padding:10px 18px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer;transition:.2s;display:none}
+  .lc-subtab.on{background:var(--lc-brand);border-color:var(--lc-brand);color:#fff}
+  .lc-subgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .lc-courses .lc-tab.lc-tablink{display:inline-flex;align-items:center;gap:6px}
+
   /* ===== 响应式 ===== */
   @media(max-width:1024px){
     .lc-navlinks,.lc-navcta{display:none}
@@ -316,10 +375,23 @@
     .lc-acc summary .lc-badge{display:none}
     .lc-hero .lc-mottos{gap:14px}
   }
+  @media(max-width:1024px){
+    .lc-flow-steps{grid-template-columns:repeat(5,1fr)}
+    .lc-flow-legend:before{display:none}
+    .lc-subgrid{grid-template-columns:repeat(2,1fr)}
+    .lc-subgrid3{grid-template-columns:repeat(2,1fr)}
+  }
   @media(max-width:480px){
     .lc-tl{grid-template-columns:1fr}
     .lc-svc-grid{grid-template-columns:1fr 1fr}
     .lc-footer .lc-fgroups{grid-template-columns:1fr}
+    .lc-flow-steps{grid-template-columns:repeat(3,1fr)}
+    .lc-subgrid,.lc-subgrid3{grid-template-columns:1fr}
+    .lc-subnav-s{display:none}
+    .lc-subnav .lc-subbtn.primary{display:none}
+    .lc-subnav .lc-wrap{height:60px}
+    .lc-subnav-b{font-size:13px;white-space:nowrap}
+    .lc-subbtn{white-space:nowrap;flex:none}
   }
 
 
@@ -532,6 +604,7 @@
 
 </style>
 
+<div class="lc-site" id="lc-root">
 <div class="lc-site" id="lc-top">
 <div class="lc-nav">
   <div class="lc-wrap">
@@ -650,37 +723,43 @@
         <a class="lc-cat" href="#lc-contents">
           <div class="lc-cat-top"><span class="lc-cat-no">01</span><span class="lc-cat-arw">&#8599;</span></div>
           <h3>在线课程资源</h3><div class="lc-cat-en">Course Resources</div>
-          <p>围绕课程建设需求，提供微课视频、教学课件与习题等电子资源制作服务。</p>
+          <span class="lc-cat-desc-btn" data-toggle="desc">服务说明 &#9662;</span>
+          <div class="lc-cat-desc"><p>围绕课程建设需求，提供微课视频、教学课件与习题等电子资源制作服务。</p></div>
           <div class="lc-cat-tags"><span>微课视频</span><span>教学课件</span><span>习题</span></div>
         </a>
-        <a class="lc-cat feat" href="#lc-courses" data-go="form">
+        <a class="lc-cat feat" href="#lc-forms">
           <div class="lc-cat-top"><span class="lc-cat-no">02</span><span class="lc-cat-arw">&#8599;</span></div>
           <h3>精品课程制作</h3><div class="lc-cat-en">Course Production</div>
-          <p>根据课程内容与教学场景匹配制作形式，提供从脚本、拍摄到后期合成的一体化制作。</p>
+          <span class="lc-cat-desc-btn" data-toggle="desc">服务说明 &#9662;</span>
+          <div class="lc-cat-desc"><p>根据课程内容与教学场景匹配制作形式，提供从脚本、拍摄到后期合成的一体化制作。</p></div>
           <div class="lc-cat-tags"><span>笔录屏幕式</span><span>课程宣传片</span><span>动画传播式</span><span>现场教学式</span><span>虚拟数字人式</span><span class="more">等 12 种形式</span></div>
         </a>
         <a class="lc-cat" href="#lc-service">
           <div class="lc-cat-top"><span class="lc-cat-no">03</span><span class="lc-cat-arw">&#8599;</span></div>
           <h3>动画设计制作</h3><div class="lc-cat-en">Animation Design</div>
-          <p>以动画辅助课程导入与原理展示，适配无法实拍或需要直观表达的教学内容。</p>
+          <span class="lc-cat-desc-btn" data-toggle="desc">服务说明 &#9662;</span>
+          <div class="lc-cat-desc"><p>以动画辅助课程导入与原理展示，适配无法实拍或需要直观表达的教学内容。</p></div>
           <div class="lc-cat-tags"><span>三维动画</span><span>二维动画</span><span>图文动画</span><span>图片动画</span><span>图形动画</span></div>
         </a>
         <a class="lc-cat" href="#lc-simulation">
           <div class="lc-cat-top"><span class="lc-cat-no">04</span><span class="lc-cat-arw">&#8599;</span></div>
           <h3>虚拟仿真实训</h3><div class="lc-cat-en">Virtual Simulation</div>
-          <p>覆盖装备制造、信息技术、建筑工程、汽车、化工、学前教育与中医等实训方向。</p>
+          <span class="lc-cat-desc-btn" data-toggle="desc">服务说明 &#9662;</span>
+          <div class="lc-cat-desc"><p>覆盖装备制造、信息技术、建筑工程、汽车、化工、学前教育与中医等实训方向。</p></div>
           <div class="lc-cat-tags"><span>虚拟数控加工</span><span>工业机器人</span><span>3D 打印</span><span>中医经穴 VR</span></div>
         </a>
         <a class="lc-cat" href="#lc-cases">
           <div class="lc-cat-top"><span class="lc-cat-no">05</span><span class="lc-cat-arw">&#8599;</span></div>
           <h3>专业资源库建设</h3><div class="lc-cat-en">Resource Libraries</div>
-          <p>参与国家级、省级专业教学资源库建设，形成面向专业教学的数字化资源体系。</p>
+          <span class="lc-cat-desc-btn" data-toggle="desc">服务说明 &#9662;</span>
+          <div class="lc-cat-desc"><p>参与国家级、省级专业教学资源库建设，形成面向专业教学的数字化资源体系。</p></div>
           <div class="lc-cat-tags"><span>国家级资源库</span><span>省级资源库</span><span>专业教学资源</span></div>
         </a>
         <a class="lc-cat" href="#lc-company">
           <div class="lc-cat-top"><span class="lc-cat-no">06</span><span class="lc-cat-arw">&#8599;</span></div>
           <h3>课程申报与大赛服务</h3><div class="lc-cat-en">Application &amp; Contests</div>
-          <p>提供课程申报流程指导与大赛服务，由合作院校教师取得相应教学能力大赛成果。</p>
+          <span class="lc-cat-desc-btn" data-toggle="desc">服务说明 &#9662;</span>
+          <div class="lc-cat-desc"><p>提供课程申报流程指导与大赛服务，由合作院校教师取得相应教学能力大赛成果。</p></div>
           <div class="lc-cat-tags"><span>申报流程指导</span><span>课程制作支持</span><span>大赛服务</span></div>
         </a>
       </div>
@@ -734,19 +813,25 @@
       <div class="lc-sec-head lc-reveal">
         <div class="lc-top"><span class="lc-mono">04</span><span class="lc-line"></span><span class="lc-eyebrow">Content Production</span></div>
         <h2>内容<span class="lc-gold">制作</span></h2>
-        <p class="lc-desc">从需求沟通到后期合成，九步衔接的课程资源制作流程。</p>
+        <p class="lc-desc">从需求沟通到后期合成，九步衔接的课程资源制作流程。点击任一步骤查看详细说明。</p>
         <div class="lc-rule"></div>
       </div>
-      <div class="lc-flow lc-reveal">
-        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">01</span><h3>需求沟通</h3></div><p>课程顾问与教师团队现场交流，明确课程定位、教学目标与学习者，挖掘课程重点。</p></div>
-        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">02</span><h3>课程规划</h3></div><p>梳理课程结构与知识要点，划分模块和讲次，形成课程整体规划表与制作形式方案。</p></div>
-        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">03</span><h3>协调准备</h3></div><p>统筹拍摄时间、场地、人员与设备，完成灯光、化妆、收音等前期准备。</p></div>
-        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">04</span><h3>脚本设计</h3></div><p>教师编写课程脚本与 PPT，编导提供参考样例，协助优化教学内容与呈现方式。</p></div>
-        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">05</span><h3>课程拍摄</h3></div><p>按选定制作形式完成多机位、多角度拍摄，完整记录教师授课与实操示范。</p></div>
-        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">06</span><h3>素材整理</h3></div><p>对拍摄素材进行分类、筛选与整理，核对画面、声音和素材来源。</p></div>
-        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">07</span><h3>视频剪辑</h3></div><p>完成精准剪辑、调色、片头片尾、人名条与字幕，保证课程层次清晰。</p></div>
-        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">08</span><h3>动画特效</h3></div><p>按需加入三维、二维、图文等动画，辅助原理展示与教学内容表达。</p></div>
-        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">09</span><h3>后期合成</h3></div><p>完成配音、音效、动画与画面合成，输出符合技术标准的成片并交付。</p></div>
+      <div class="lc-flow-legend lc-reveal">
+        <div class="lc-flow-steps">
+          <button class="lc-fstep on" data-t="需求沟通" data-d="课程顾问与教师团队现场交流，明确课程定位、教学目标与学习者，挖掘课程重点。"><span class="lc-fstep-no">01</span><span class="lc-fstep-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></svg></span><span class="lc-fstep-title">需求沟通</span></button>
+          <button class="lc-fstep" data-t="课程规划" data-d="梳理课程结构与知识要点，划分模块和讲次，形成课程整体规划表与制作形式方案。"><span class="lc-fstep-no">02</span><span class="lc-fstep-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="lc-fstep-title">课程规划</span></button>
+          <button class="lc-fstep" data-t="协调准备" data-d="统筹拍摄时间、场地、人员与设备，完成灯光、化妆、收音等前期准备。"><span class="lc-fstep-no">03</span><span class="lc-fstep-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="lc-fstep-title">协调准备</span></button>
+          <button class="lc-fstep" data-t="脚本设计" data-d="教师编写课程脚本与 PPT，编导提供参考样例，协助优化教学内容与呈现方式。"><span class="lc-fstep-no">04</span><span class="lc-fstep-ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg></span><span class="lc-fstep-title">脚本设计</span></button>
+          <button class="lc-fstep" data-t="课程拍摄" data-d="按选定制作形式完成多机位、多角度拍摄，完整记录教师授课与实操示范。"><span class="lc-fstep-no">05</span><span class="lc-fstep-ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></svg></span><span class="lc-fstep-title">课程拍摄</span></button>
+          <button class="lc-fstep" data-t="素材整理" data-d="对拍摄素材进行分类、筛选与整理，核对画面、声音和素材来源。"><span class="lc-fstep-no">06</span><span class="lc-fstep-ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg></span><span class="lc-fstep-title">素材整理</span></button>
+          <button class="lc-fstep" data-t="视频剪辑" data-d="完成精准剪辑、调色、片头片尾、人名条与字幕，保证课程层次清晰。"><span class="lc-fstep-no">07</span><span class="lc-fstep-ic"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/><path d="M8 5v4M15 10v4M10 15v4"/></svg></span><span class="lc-fstep-title">视频剪辑</span></button>
+          <button class="lc-fstep" data-t="动画特效" data-d="按需加入三维、二维、图文等动画，辅助原理展示与教学内容表达。"><span class="lc-fstep-no">08</span><span class="lc-fstep-ic"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z"/></svg></span><span class="lc-fstep-title">动画特效</span></button>
+          <button class="lc-fstep" data-t="后期合成" data-d="完成配音、音效、动画与画面合成，输出符合技术标准的成片并交付。"><span class="lc-fstep-no">09</span><span class="lc-fstep-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 8v8M9 11l3-3 3 3"/></svg></span><span class="lc-fstep-title">后期合成</span></button>
+        </div>
+        <div class="lc-flow-detail" id="lcFlowDetail">
+          <div class="lc-flow-detail-h"><span class="lc-n" id="lcFlowNo">01 / 09</span><h3 id="lcFlowTitle">需求沟通</h3></div>
+          <p id="lcFlowDesc">课程顾问与教师团队现场交流，明确课程定位、教学目标与学习者，挖掘课程重点。</p>
+        </div>
       </div>
       <p class="lc-note">以上环节依据建设方案中的课程设计、拍摄、剪辑、动画与交付要求归纳整理。</p>
     </div>
@@ -1053,7 +1138,7 @@
     <div class="lc-tabs lc-reveal">
       <button class="lc-tab on" data-cg="ug">本科院校 · 国家级在线课程</button>
       <button class="lc-tab" data-cg="col">高职院校 · 国家级在线课程</button>
-      <button class="lc-tab" data-cg="form">精品课程 · 制作形式</button>
+      <a class="lc-tab lc-tablink" href="#lc-forms">精品课程 · 制作形式 &#8599;</a>
     </div>
     <div class="lc-cgrid lc-cbody on" data-cbody="ug">
       <a class="lc-ccard" href="https://qr61.cn/op7J8B/qx31Iac" target="_blank" rel="noopener"><div class="lc-ccover"><img src="covers/ug-01.jpg" alt="郑州大学《人体寄生虫学》 课程样片封面" loading="lazy"><span class="lc-cbadge">样片</span><span class="lc-cplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-cname">郑州大学《人体寄生虫学》</div><div class="lc-cmore">查看样片 ↗</div></a>
@@ -1169,6 +1254,122 @@
 
 </div>
 
+<!-- ============ 站内二级页：精品课程 · 制作形式 ============ -->
+<div class="lc-site lc-subpage" id="lc-forms">
+  <div class="lc-subnav">
+    <div class="lc-wrap">
+      <a class="lc-subnav-brand" href="#lc-top" data-home>
+        <img src="logo/logo-icon.png" alt="良辰集团 Logo">
+        <div><div class="lc-subnav-b">良辰文化官网</div><div class="lc-subnav-s">创新教育技术 · 共享优质资源</div></div>
+      </a>
+      <div class="lc-subnav-r">
+        <button class="lc-subbtn primary" type="button" data-lc-open>拨打咨询热线</button>
+        <a class="lc-subbtn" href="#lc-top" data-home>&#8592; 返回首页</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="lc-subhero">
+    <div class="lc-wrap">
+      <div class="lc-top"><span class="lc-line"></span><span class="lc-eyebrow">Course Production Forms</span></div>
+      <h1>精品课程<span class="lc-gold">· 制作形式</span></h1>
+      <p>依据公司画册「精品课程 · 制作形式」与课程案例整理。以下为真实制作形式与可观看的课程样片，点击封面即可播放。</p>
+      <div class="lc-substats">
+        <div class="lc-substat"><div class="lc-n">12</div><div class="lc-t">真实制作形式</div></div>
+        <div class="lc-substat"><div class="lc-n">36</div><div class="lc-t">可观看课程样片</div></div>
+        <div class="lc-substat"><div class="lc-t">信息来源：公司画册 P.22–24</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lc-sec alt" id="lc-form-types">
+    <div class="lc-wrap">
+      <div class="lc-sec-head">
+        <div class="lc-top"><span class="lc-mono">01</span><span class="lc-line"></span><span class="lc-eyebrow">12 Forms</span></div>
+        <h2>制作形式<span class="lc-gold">图例</span></h2>
+        <p class="lc-desc">点击任一形式，观看对应样片。</p>
+        <div class="lc-rule"></div>
+      </div>
+      <div class="lc-subgrid">
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qMcxaA4" target="_blank" rel="noopener"><div class="lc-subcover"><img src="covers/form-01.jpg" alt="笔录屏幕式 课程样片封面" loading="lazy"><span class="lc-no">01</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">笔录屏幕式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qVIw97K" target="_blank" rel="noopener"><div class="lc-subcover"><img src="covers/form-02.jpg" alt="课程宣传片 课程样片封面" loading="lazy"><span class="lc-no">02</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">课程宣传片<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qfWtn9f" target="_blank" rel="noopener"><div class="lc-subcover"><img src="covers/form-03.jpg" alt="动画传播式 课程样片封面" loading="lazy"><span class="lc-no">03</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">动画传播式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qgiC4Ov" target="_blank" rel="noopener"><div class="lc-subcover"><img src="covers/form-04.jpg" alt="剧情播报式 课程样片封面" loading="lazy"><span class="lc-no">04</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">剧情播报式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/q9xBAp9" target="_blank" rel="noopener"><div class="lc-subcover"><img src="covers/form-05.jpg" alt="现场教学式 课程样片封面" loading="lazy"><span class="lc-no">05</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">现场教学式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qxhcbjs" target="_blank" rel="noopener"><div class="lc-subcover"><img src="covers/form-06.jpg" alt="手写板书法式 课程样片封面" loading="lazy"><span class="lc-no">06</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">手写板书法式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qmdHq3a" target="_blank" rel="noopener"><div class="lc-subcover"><img src="covers/form-07.jpg" alt="高端访谈式 课程样片封面" loading="lazy"><span class="lc-no">07</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">高端访谈式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qMqXONA" target="_blank" rel="noopener"><div class="lc-subcover"><img src="covers/form-08.jpg" alt="现场实操式 课程样片封面" loading="lazy"><span class="lc-no">08</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">现场实操式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qayaVAI" target="_blank" rel="noopener"><div class="lc-subcover"><img src="covers/form-09.jpg" alt="影棚录播式 课程样片封面" loading="lazy"><span class="lc-no">09</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">影棚录播式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qj3Yfs7" target="_blank" rel="noopener"><div class="lc-subcover"><img src="covers/form-10.jpg" alt="公开讲堂式 课程样片封面" loading="lazy"><span class="lc-no">10</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">公开讲堂式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qo0YhLI" target="_blank" rel="noopener"><div class="lc-subcover"><img src="covers/form-11.jpg" alt="实验室现场录像 课程样片封面" loading="lazy"><span class="lc-no">11</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">实验室现场录像<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qvOHzJ6" target="_blank" rel="noopener"><div class="lc-subcover"><img src="covers/form-12.jpg" alt="虚拟数字人式 课程样片封面" loading="lazy"><span class="lc-no">12</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">虚拟数字人式<span class="arw">&#8599;</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lc-sec" id="lc-form-samples">
+    <div class="lc-wrap">
+      <div class="lc-sec-head">
+        <div class="lc-top"><span class="lc-mono">02</span><span class="lc-line"></span><span class="lc-eyebrow">Course Samples</span></div>
+        <h2>全部课程<span class="lc-gold">样片</span></h2>
+        <p class="lc-desc">共 36 个真实课程样片，可按分类筛选。</p>
+        <div class="lc-rule"></div>
+      </div>
+      <div class="lc-subtabs" id="lcSubTabs">
+        <button class="lc-subtab on" type="button" data-f="all">全部样片 36</button>
+        <button class="lc-subtab" type="button" data-f="ug">本科院校 · 国家级在线课程 12</button>
+        <button class="lc-subtab" type="button" data-f="col">高职院校 · 国家级在线课程 12</button>
+        <button class="lc-subtab" type="button" data-f="form">精品课程 · 制作形式 12</button>
+      </div>
+      <div class="lc-subgrid3" id="lcSubCards">
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qx31Iac" target="_blank" rel="noopener" data-grp="ug"><div class="lc-subcover"><img src="covers/ug-01.jpg" alt="郑州大学《人体寄生虫学》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">郑州大学《人体寄生虫学》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr71.cn/op7J8B/qrBy7Sn" target="_blank" rel="noopener" data-grp="ug"><div class="lc-subcover"><img src="covers/ug-02.jpg" alt="郑州大学《营养与食品卫生学》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">郑州大学《营养与食品卫生学》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr71.cn/op7J8B/qC3haff" target="_blank" rel="noopener" data-grp="ug"><div class="lc-subcover"><img src="covers/ug-03.jpg" alt="郑州航空工业管理学院《航空危险品运输》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">郑州航空工业管理学院《航空危险品运输》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr71.cn/op7J8B/qjINLIt" target="_blank" rel="noopener" data-grp="ug"><div class="lc-subcover"><img src="covers/ug-04.jpg" alt="玉林师范学院《数字电子技术》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">玉林师范学院《数字电子技术》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qGf9STe" target="_blank" rel="noopener" data-grp="ug"><div class="lc-subcover"><img src="covers/ug-05.jpg" alt="中国美术学院《艺用人体解剖学》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">中国美术学院《艺用人体解剖学》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qWwJLnw" target="_blank" rel="noopener" data-grp="ug"><div class="lc-subcover"><img src="covers/ug-06.jpg" alt="郑州大学《机能实验1》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">郑州大学《机能实验1》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qTVE3bJ" target="_blank" rel="noopener" data-grp="ug"><div class="lc-subcover"><img src="covers/ug-07.jpg" alt="郑州大学《弹性力学》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">郑州大学《弹性力学》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qkyKuXv" target="_blank" rel="noopener" data-grp="ug"><div class="lc-subcover"><img src="covers/ug-08.jpg" alt="郑州大学《房地产开发与经营》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">郑州大学《房地产开发与经营》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qLozUYr" target="_blank" rel="noopener" data-grp="ug"><div class="lc-subcover"><img src="covers/ug-09.jpg" alt="华北水利水电大学《汉字与中国文化》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">华北水利水电大学《汉字与中国文化》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qV6hJ1D" target="_blank" rel="noopener" data-grp="ug"><div class="lc-subcover"><img src="covers/ug-10.jpg" alt="华北水利水电大学《工程训练》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">华北水利水电大学《工程训练》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qnDAqh0" target="_blank" rel="noopener" data-grp="ug"><div class="lc-subcover"><img src="covers/ug-11.jpg" alt="河南工业大学《书籍设计与印刷工艺》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">河南工业大学《书籍设计与印刷工艺》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/q0akllc" target="_blank" rel="noopener" data-grp="ug"><div class="lc-subcover"><img src="covers/ug-12.jpg" alt="郑州轻工业大学《荷球》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">郑州轻工业大学《荷球》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qsKe9Ba" target="_blank" rel="noopener" data-grp="col"><div class="lc-subcover"><img src="covers/col-01.jpg" alt="黄河水利职业技术学院《水电站》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">黄河水利职业技术学院《水电站》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr71.cn/op7J8B/qbA7dhH" target="_blank" rel="noopener" data-grp="col"><div class="lc-subcover"><img src="covers/col-02.jpg" alt="河南经贸职业学院《财务会计》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">河南经贸职业学院《财务会计》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr71.cn/op7J8B/qJelmE4" target="_blank" rel="noopener" data-grp="col"><div class="lc-subcover"><img src="covers/col-03.jpg" alt="许昌职业技术学院《数控机床编程与操作》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">许昌职业技术学院《数控机床编程与操作》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr71.cn/op7J8B/q4UPQ91" target="_blank" rel="noopener" data-grp="col"><div class="lc-subcover"><img src="covers/col-04.jpg" alt="郑州旅游职业学院《旅游策划实务》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">郑州旅游职业学院《旅游策划实务》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr71.cn/op7J8B/qC1KMoz" target="_blank" rel="noopener" data-grp="col"><div class="lc-subcover"><img src="covers/col-05.jpg" alt="安阳职业技术学院《中医护理技术》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">安阳职业技术学院《中医护理技术》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qqZUySQ" target="_blank" rel="noopener" data-grp="col"><div class="lc-subcover"><img src="covers/col-06.jpg" alt="黄河水利职业技术学院《旅游学概论》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">黄河水利职业技术学院《旅游学概论》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qocMSbS" target="_blank" rel="noopener" data-grp="col"><div class="lc-subcover"><img src="covers/col-07.jpg" alt="河南经贸职业学院《财务机器人应用与开发》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">河南经贸职业学院《财务机器人应用与开发》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qEnG8cJ" target="_blank" rel="noopener" data-grp="col"><div class="lc-subcover"><img src="covers/col-08.jpg" alt="河南经贸职业学院《计算机网络安全技术》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">河南经贸职业学院《计算机网络安全技术》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qn3CXnq" target="_blank" rel="noopener" data-grp="col"><div class="lc-subcover"><img src="covers/col-09.jpg" alt="河南职业技术学院《食品雕刻工艺》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">河南职业技术学院《食品雕刻工艺》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qLQzmOv" target="_blank" rel="noopener" data-grp="col"><div class="lc-subcover"><img src="covers/col-10.jpg" alt="郑州旅游职业学院《VI设计》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">郑州旅游职业学院《VI设计》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qsfRSX4" target="_blank" rel="noopener" data-grp="col"><div class="lc-subcover"><img src="covers/col-11.jpg" alt="商丘职业技术学院《计算机应用基础》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">商丘职业技术学院《计算机应用基础》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qZXNbqi" target="_blank" rel="noopener" data-grp="col"><div class="lc-subcover"><img src="covers/col-12.jpg" alt="广西建设职业技术学院《测量平差》 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">广西建设职业技术学院《测量平差》<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qMcxaA4" target="_blank" rel="noopener" data-grp="form"><div class="lc-subcover"><img src="covers/form-01.jpg" alt="笔录屏幕式 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">笔录屏幕式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qVIw97K" target="_blank" rel="noopener" data-grp="form"><div class="lc-subcover"><img src="covers/form-02.jpg" alt="课程宣传片 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">课程宣传片<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qfWtn9f" target="_blank" rel="noopener" data-grp="form"><div class="lc-subcover"><img src="covers/form-03.jpg" alt="动画传播式 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">动画传播式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qgiC4Ov" target="_blank" rel="noopener" data-grp="form"><div class="lc-subcover"><img src="covers/form-04.jpg" alt="剧情播报式 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">剧情播报式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/q9xBAp9" target="_blank" rel="noopener" data-grp="form"><div class="lc-subcover"><img src="covers/form-05.jpg" alt="现场教学式 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">现场教学式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qxhcbjs" target="_blank" rel="noopener" data-grp="form"><div class="lc-subcover"><img src="covers/form-06.jpg" alt="手写板书法式 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">手写板书法式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qmdHq3a" target="_blank" rel="noopener" data-grp="form"><div class="lc-subcover"><img src="covers/form-07.jpg" alt="高端访谈式 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">高端访谈式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qMqXONA" target="_blank" rel="noopener" data-grp="form"><div class="lc-subcover"><img src="covers/form-08.jpg" alt="现场实操式 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">现场实操式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qayaVAI" target="_blank" rel="noopener" data-grp="form"><div class="lc-subcover"><img src="covers/form-09.jpg" alt="影棚录播式 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">影棚录播式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qj3Yfs7" target="_blank" rel="noopener" data-grp="form"><div class="lc-subcover"><img src="covers/form-10.jpg" alt="公开讲堂式 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">公开讲堂式<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qo0YhLI" target="_blank" rel="noopener" data-grp="form"><div class="lc-subcover"><img src="covers/form-11.jpg" alt="实验室现场录像 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">实验室现场录像<span class="arw">&#8599;</span></div></a>
+      <a class="lc-subcard" href="https://qr61.cn/op7J8B/qvOHzJ6" target="_blank" rel="noopener" data-grp="form"><div class="lc-subcover"><img src="covers/form-12.jpg" alt="虚拟数字人式 课程样片封面" loading="lazy"><span class="lc-no">样片</span><span class="lc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="lc-subname">虚拟数字人式<span class="arw">&#8599;</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lc-sec alt">
+    <div class="lc-wrap lc-cta-foot" style="border:0;padding:0">
+      <span>河南省良辰文化集团有限公司</span>
+      <a class="lc-subbtn" href="#lc-top" data-home>&#8592; 返回官网首页</a>
+    </div>
+  </section>
+</div>
+
 
 <!-- 联系弹窗（键盘/无 JS 时为普通 tel/mailto 链接，见底部脚本） -->
 <div class="lc-mask" id="lc-dialog" role="dialog" aria-modal="true" aria-label="联系方式">
@@ -1193,6 +1394,7 @@
 </div>
 
 <a class="lc-float" href="tel:17724801234">☎ 咨询热线</a>
+</div>
 
 <!-- 渐进增强脚本：无 JS / Basic 套餐时，上面内容完整可见；Core+ 自动获得动画 -->
 <script>
@@ -1378,6 +1580,52 @@
     document.querySelectorAll('.lc-cat[data-go]').forEach(function(a){
       a.addEventListener('click',function(){activate(a.getAttribute('data-go'))});
     });
+  })();
+
+  // ===== 图例化流程 + 服务说明展开 =====
+  (function(){
+    var steps=document.querySelectorAll('.lc-fstep');
+    var no=document.getElementById('lcFlowNo'),ti=document.getElementById('lcFlowTitle'),de=document.getElementById('lcFlowDesc');
+    steps.forEach(function(b,i){b.addEventListener('click',function(){
+      steps.forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      if(no)no.textContent=String(i+1).padStart(2,'0')+' / 09';
+      if(ti)ti.textContent=b.getAttribute('data-t')||'';
+      if(de)de.textContent=b.getAttribute('data-d')||'';
+    })});
+    document.querySelectorAll('[data-toggle="desc"]').forEach(function(s){
+      s.addEventListener('click',function(e){
+        e.preventDefault();e.stopPropagation();
+        var d=s.parentNode.querySelector('.lc-cat-desc');
+        if(d)d.classList.toggle('on');
+      });
+    });
+  })();
+
+  // ===== 站内二级页路由 + 样片筛选 =====
+  (function(){
+    var root=document.getElementById('lc-root'),sub=document.getElementById('lc-forms');
+    if(!root||!sub)return;
+    function route(){
+      var on=window.location.hash==='#lc-forms';
+      root.classList.toggle('lc-subpage-on',on);
+      sub.classList.toggle('lc-on',on);
+      if(on)window.scrollTo(0,0);
+    }
+    window.addEventListener('hashchange',route);
+    route();
+    var tabBtns=document.querySelectorAll('#lcSubTabs .lc-subtab');
+    var cards=document.querySelectorAll('#lcSubCards .lc-subcard');
+    tabBtns.forEach(function(b){b.addEventListener('click',function(){
+      tabBtns.forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var f=b.getAttribute('data-f');
+      cards.forEach(function(c){c.style.display=(f==='all'||c.getAttribute('data-grp')===f)?'block':'none'});
+    })});
+    var mask=document.getElementById('lc-dialog');
+    document.querySelectorAll('[data-lc-open]').forEach(function(b){b.addEventListener('click',function(){
+      if(mask){mask.classList.add('lc-on');document.body.style.overflow='hidden';}
+    })});
   })();
 
 </script>

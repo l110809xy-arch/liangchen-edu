@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Play, Film } from "lucide-react"
+import { Play, Film, ArrowUpRight } from "lucide-react"
 import { siteConfig } from "@/config/site"
 import SectionTitle from "./SectionTitle"
 
@@ -28,26 +28,36 @@ export default function CourseCases() {
           desc="国家级在线课程与精品课程制作案例，点击封面即可观看课程样片。"
         />
 
-        {/* 分组切换 */}
+        {/* 分组切换：制作形式进入自建专题页 */}
         <div className="flex flex-wrap gap-2 mb-8">
-          {groups.map((g) => (
-            <button
-              key={g.key}
-              onClick={() => setActive(g.key)}
-              className={`relative px-4 py-2.5 rounded-lg text-[14px] font-medium transition-colors ${
-                active === g.key ? "text-white" : "text-ink-soft bg-white hover:bg-brand-tint hover:text-brand border border-line"
-              }`}
-            >
-              {active === g.key && (
-                <motion.span
-                  layoutId="course-tab"
-                  className="absolute inset-0 bg-brand rounded-lg"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
-              <span className="relative z-10">{g.label}</span>
-            </button>
-          ))}
+          {groups.map((g) =>
+            g.key === "form" ? (
+              <a
+                key={g.key}
+                href="#/forms"
+                className="relative inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-[14px] font-medium bg-brand text-white hover:bg-brand-deep transition-colors"
+              >
+                {g.label} <ArrowUpRight size={15} />
+              </a>
+            ) : (
+              <button
+                key={g.key}
+                onClick={() => setActive(g.key)}
+                className={`relative px-4 py-2.5 rounded-lg text-[14px] font-medium transition-colors ${
+                  active === g.key ? "text-white" : "text-ink-soft bg-white hover:bg-brand-tint hover:text-brand border border-line"
+                }`}
+              >
+                {active === g.key && (
+                  <motion.span
+                    layoutId="course-tab"
+                    className="absolute inset-0 bg-brand rounded-lg"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span className="relative z-10">{g.label}</span>
+              </button>
+            )
+          )}
         </div>
 
         <AnimatePresence mode="wait">
@@ -103,9 +113,12 @@ export default function CourseCases() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-7 flex items-center gap-2 text-[13px] text-muted">
+        <div className="mt-7 flex flex-wrap items-center gap-2 text-[13px] text-muted">
           <Film size={15} className="text-brand" />
           <span>共 {groups.reduce((n, g) => n + g.items.length, 0)} 个课程案例 · 信息来源：公司画册 P.22–24</span>
+          <a href="#/forms" className="ml-2 inline-flex items-center gap-1 text-brand hover:underline">
+            进入「精品课程 · 制作形式」专题页 <ArrowUpRight size={13} />
+          </a>
         </div>
       </div>
     </section>
