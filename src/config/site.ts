@@ -176,12 +176,54 @@ export const siteConfig = {
 
   // 课程建设周期（方案 P10，以每门课 40 节视频为基准）
   timeline: [
-    { day: "07", unit: "天", title: "课程规划设计", desc: "完成课程整体规划表及视频制作形式设计；编导协助整理课程大纲、答疑解惑。" },
-    { day: "10", unit: "天", title: "课程脚本编写", desc: "教师编写课程脚本与 PPT；结合课程特点提供参考样例、PPT、讲稿、脚本。" },
-    { day: "04", unit: "天", title: "课程录制", desc: "正常录制以每天 15 节为基准，可多位教师同期拍摄；首次拍摄预留半天试录。" },
-    { day: "30", unit: "天", title: "课程制作", desc: "样片设计制作 7–10 天，定稿后批量制作；设计片头片尾、人名条、调色、背景板等元素。" },
-    { day: "05", unit: "天", title: "反馈修改", desc: "教师审核视频，反馈修改意见并汇总给后期制作团队统一修改。" },
-    { day: "03", unit: "天", title: "字幕添加", desc: "所有视频定稿完成后，统一添加画面字幕文件。" },
+    {
+      day: "07", unit: "天", title: "课程规划设计",
+      desc: "完成课程整体规划表及视频制作形式设计；编导协助整理课程大纲、答疑解惑。",
+      samples: [
+        { name: "课程宣传片", cover: "/covers/form-02.jpg", link: "https://qr61.cn/op7J8B/qVIw97K" },
+        { name: "剧情播报式", cover: "/covers/form-04.jpg", link: "https://qr61.cn/op7J8B/qgiC4Ov" },
+      ],
+    },
+    {
+      day: "10", unit: "天", title: "课程脚本编写",
+      desc: "教师编写课程脚本与 PPT；结合课程特点提供参考样例、PPT、讲稿、脚本。",
+      samples: [
+        { name: "笔录屏幕式", cover: "/covers/form-01.jpg", link: "https://qr61.cn/op7J8B/qMcxaA4" },
+        { name: "手写板书法式", cover: "/covers/form-06.jpg", link: "https://qr61.cn/op7J8B/qxhcbjs" },
+      ],
+    },
+    {
+      day: "04", unit: "天", title: "课程录制",
+      desc: "正常录制以每天 15 节为基准，可多位教师同期拍摄；首次拍摄预留半天试录。",
+      samples: [
+        { name: "现场教学式", cover: "/covers/form-05.jpg", link: "https://qr61.cn/op7J8B/q9xBAp9" },
+        { name: "影棚录播式", cover: "/covers/form-09.jpg", link: "https://qr61.cn/op7J8B/qayaVAI" },
+      ],
+    },
+    {
+      day: "30", unit: "天", title: "课程制作",
+      desc: "样片设计制作 7–10 天，定稿后批量制作；设计片头片尾、人名条、调色、背景板等元素。",
+      samples: [
+        { name: "动画传播式", cover: "/covers/form-03.jpg", link: "https://qr61.cn/op7J8B/qfWtn9f" },
+        { name: "现场实操式", cover: "/covers/form-08.jpg", link: "https://qr61.cn/op7J8B/qMqXONA" },
+      ],
+    },
+    {
+      day: "05", unit: "天", title: "反馈修改",
+      desc: "教师审核视频，反馈修改意见并汇总给后期制作团队统一修改。",
+      samples: [
+        { name: "高端访谈式", cover: "/covers/form-07.jpg", link: "https://qr61.cn/op7J8B/qmdHq3a" },
+        { name: "公开讲堂式", cover: "/covers/form-10.jpg", link: "https://qr61.cn/op7J8B/qj3Yfs7" },
+      ],
+    },
+    {
+      day: "03", unit: "天", title: "字幕添加",
+      desc: "所有视频定稿完成后，统一添加画面字幕文件。",
+      samples: [
+        { name: "实验室现场录像", cover: "/covers/form-11.jpg", link: "https://qr61.cn/op7J8B/qo0YhLI" },
+        { name: "虚拟数字人式", cover: "/covers/form-12.jpg", link: "https://qr61.cn/op7J8B/qvOHzJ6" },
+      ],
+    },
   ],
 
   // 服务团队（方案 P8-P9）

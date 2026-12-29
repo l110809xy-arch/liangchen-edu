@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>服务流程 · 图例化展示 — 良辰文化</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#1f5a9e; --deep:#173f73; --tint:#eff5fc;
+    --ink:#1b2430; --soft:#485668; --muted:#7b8798;
+    --line:#e4e9f0; --bg:#ffffff; --panel:#f8fafc;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit}
+  .shell{max-width:1200px;margin:0 auto;padding:0 32px}
+
+  /* 顶部示意条 */
+  .demo-bar{border-bottom:1px solid var(--line);background:#fff}
+  .demo-bar .shell{height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .demo-mark{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+  .demo-mark img{width:30px;height:30px;object-fit:contain}
+  .demo-mark span{color:var(--muted);font-weight:400;font-size:12px;margin-left:4px}
+  .demo-tip{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .demo-tip b{color:var(--brand);font-weight:500}
+
+  /* 标题 */
+  .sec{padding:64px 0 76px}
+  .eyebrow{display:flex;align-items:center;gap:14px;color:var(--muted);
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em}
+  .eyebrow i{display:block;width:28px;height:1px;background:var(--brand)}
+  h1{font-family:"Noto Serif SC",serif;font-size:38px;font-weight:600;letter-spacing:.02em;
+    margin:16px 0 10px;line-height:1.25}
+  h1 em{font-style:normal;color:var(--brand)}
+  .sub{font-size:15px;color:var(--muted);margin:0}
+
+  /* 主干图例带 */
+  .track-wrap{margin-top:52px;position:relative}
+  .track{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative;padding-top:6px}
+  .track::before{content:"";position:absolute;left:8.33%;right:8.33%;top:94px;height:1px;background:var(--line)}
+  .track::after{content:"";position:absolute;left:8.33%;right:8.33%;top:94px;height:1px;
+    background:linear-gradient(90deg,var(--brand),var(--brand));
+    width:var(--progress,0%);transition:width .45s cubic-bezier(.22,1,.36,1)}
+  .node{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .day{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--brand);font-weight:600;
+    line-height:1;margin-bottom:18px;font-variant-numeric:tabular-nums}
+  .day small{font-family:"Noto Sans SC",sans-serif;font-size:12px;font-weight:400;color:var(--muted);margin-left:3px}
+  .hit{width:68px;height:68px;border-radius:50%;border:1px solid var(--line);background:#fff;
+    display:grid;place-items:center;cursor:pointer;position:relative;z-index:2;color:var(--soft);
+    transition:all .28s cubic-bezier(.22,1,.36,1);padding:0}
+  .hit svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.5;
+    stroke-linecap:round;stroke-linejoin:round}
+  .no{position:absolute;top:-8px;right:-6px;min-width:21px;height:21px;border-radius:11px;
+    background:#fff;border:1px solid var(--line);color:var(--muted);
+    font-family:"JetBrains Mono",monospace;font-size:10px;display:grid;place-items:center;
+    transition:all .28s}
+  .hit:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px);
+    box-shadow:0 8px 24px rgba(31,90,158,.08)}
+  .node.on .hit{background:var(--brand);border-color:var(--brand);color:#fff;
+    box-shadow:0 10px 26px rgba(31,90,158,.2)}
+  .node.on .no{background:var(--tint);border-color:var(--brand);color:var(--brand)}
+  .node-title{margin-top:18px;font-size:15px;font-weight:600;color:var(--ink);line-height:1.4}
+  .node.on .node-title{color:var(--brand)}
+  .node-branch-count{margin-top:5px;font-size:11px;color:var(--muted);
+    font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
+
+  /* 展开详情 */
+  .detail{ margin-top:34px;border:1px solid var(--line);border-radius:14px;background:var(--panel);
+    padding:26px 30px;display:none;animation:rise .32s cubic-bezier(.22,1,.36,1)}
+  .detail.show{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .detail-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .detail-id{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--brand)}
+  .detail-h{font-family:"Noto Serif SC",serif;font-size:22px;font-weight:600;margin:6px 0 8px}
+  .detail-desc{font-size:14px;color:var(--soft);line-height:1.85;max-width:620px;margin:0}
+  .watch-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;
+    background:var(--brand);color:#fff;font-size:13px;font-weight:500;white-space:nowrap;
+    transition:background .2s,transform .2s}
+  .watch-btn:hover{background:var(--deep);transform:translateY(-1px)}
+  .watch-btn svg{width:14px;height:14px;fill:currentColor}
+  .branch-label{display:flex;align-items:center;gap:10px;margin:22px 0 12px;
+    font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .branch-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .branch{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);
+    border-radius:10px;padding:10px;transition:all .25s cubic-bezier(.22,1,.36,1)}
+  .branch:hover{border-color:var(--brand);transform:translateY(-2px);
+    box-shadow:0 10px 26px rgba(31,90,158,.1)}
+  .branch-cover{width:118px;aspect-ratio:16/9;flex:none;border-radius:6px;overflow:hidden;
+    background:#eef2f7;position:relative}
+  .branch-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .branch:hover .branch-cover img{transform:scale(1.06)}
+  .play{position:absolute;inset:0;margin:auto;width:30px;height:30px;border-radius:50%;
+    background:rgba(255,255,255,.92);display:grid;place-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.14);transition:transform .25s,background .25s}
+  .play svg{width:11px;height:11px;fill:var(--brand);margin-left:2px}
+  .branch:hover .play{background:var(--brand);transform:scale(1.08)}
+  .branch:hover .play svg{fill:#fff}
+  .branch-txt{min-width:0;flex:1}
+  .branch-name{font-size:14px;font-weight:600;color:var(--ink);line-height:1.4}
+  .branch-meta{font-size:12px;color:var(--muted);margin-top:5px;display:flex;align-items:center;gap:5px}
+  .branch-meta svg{width:12px;height:12px;stroke:var(--brand);fill:none;stroke-width:1.6}
+
+  .foot{margin-top:24px;font-size:12px;color:var(--muted);line-height:1.8}
+
+  @media(max-width:900px){
+    .shell{padding:0 20px}
+    .sec{padding:44px 0 56px}
+    h1{font-size:30px}
+    .track{grid-template-columns:1fr;gap:0;padding-top:0}
+    .track::before,.track::after{left:33px;right:auto;top:34px;bottom:34px;width:1px;height:auto}
+    .track::after{height:var(--progress-v,0%);width:1px;
+      background:linear-gradient(180deg,var(--brand),var(--brand))}
+    .node{flex-direction:row;align-items:center;text-align:left;gap:16px;padding:14px 0}
+    .day{width:44px;flex:none;margin:0;font-size:22px;text-align:right}
+    .day small{display:block;margin:0;font-size:10px}
+    .hit{width:52px;height:52px;flex:none}
+    .hit svg{width:20px;height:20px}
+    .node-title{margin:0;font-size:14px}
+    .node-branch-count{margin-top:3px}
+    .node-info{flex:1;min-width:0}
+    .detail{padding:20px}
+    .branches{grid-template-columns:1fr}
+  }
+  @media(max-width:480px){
+    .demo-tip{display:none}
+    .branch-cover{width:96px}
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar"><div class="shell">
+  <div class="demo-mark"><img src="logo/logo-icon.png" alt="良辰集团">良辰文化官网 <span>／ 服务流程 · 图例版</span></div>
+  <div class="demo-tip">点<b>节点</b>展开说明，点<b>分支封面</b>直达视频</div>
+</div></div>
+
+<section class="sec"><div class="shell">
+  <div class="eyebrow"><i></i>OUR PROCESS</div>
+  <h1>服务<em>流程</em></h1>
+  <p class="sub">以每门课 40 节视频为基准，六阶段标准化建设流程。点击任一节点查看说明与对应样片。</p>
+
+  <div class="track-wrap">
+    <div class="track" id="track">
+      <!-- 01 -->
+      <div class="node on" data-i="0">
+        <div class="day">07<small>天</small></div>
+        <button class="hit" aria-label="课程规划设计"><span class="no">01</span>
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>
+        </button>
+        <div class="node-info"><div class="node-title">课程规划设计</div><div class="node-branch-count">2 个样片分支</div></div>
+      </div>
+      <!-- 02 -->
+      <div class="node" data-i="1">
+        <div class="day">10<small>天</small></div>
+        <button class="hit" aria-label="课程脚本编写"><span class="no">02</span>
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4M9 12h7M9 16h5"/></svg>
+        </button>
+        <div class="node-info"><div class="node-title">课程脚本编写</div><div class="node-branch-count">2 个样片分支</div></div>
+      </div>
+      <!-- 03 -->
+      <div class="node" data-i="2">
+        <div class="day">04<small>天</small></div>
+        <button class="hit" aria-label="课程录制"><span class="no">03</span>
+          <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10l6-3v10l-6-3z"/></svg>
+        </button>
+        <div class="node-info"><div class="node-title">课程录制</div><div class="node-branch-count">2 个样片分支</div></div>
+      </div>
+      <!-- 04 -->
+      <div class="node" data-i="3">
+        <div class="day">30<small>天</small></div>
+        <button class="hit" aria-label="课程制作"><span class="no">04</span>
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11M14 13h4M14 16h3"/></svg>
+        </button>
+        <div class="node-info"><div class="node-title">课程制作</div><div class="node-branch-count">2 个样片分支</div></div>
+      </div>
+      <!-- 05 -->
+      <div class="node" data-i="4">
+        <div class="day">05<small>天</small></div>
+        <button class="hit" aria-label="反馈修改"><span class="no">05</span>
+          <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.2-5M4 4v3.5h3.5"/><path d="M4 13a8 8 0 0 0 14.2 5M20 20v-3.5h-3.5"/></svg>
+        </button>
+        <div class="node-info"><div class="node-title">反馈修改</div><div class="node-branch-count">2 个样片分支</div></div>
+      </div>
+      <!-- 06 -->
+      <div class="node" data-i="5">
+        <div class="day">03<small>天</small></div>
+        <button class="hit" aria-label="字幕添加"><span class="no">06</span>
+          <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M6 14h4M13 14h5M6 17h7M16 17h2"/></svg>
+        </button>
+        <div class="node-info"><div class="node-title">字幕添加</div><div class="node-branch-count">2 个样片分支</div></div>
+      </div>
+    </div>
+
+    <div class="detail show" id="detail"></div>
+  </div>
+
+  <p class="foot">以上天数节点摘自建设方案（以每门课 40 节视频为基准）。来源：建设方案 P.10。<br>
+  下方分支为对应环节的代表性制作形式样片，点击封面可直接打开视频页观看。</p>
+</div></section>
+
+<script>
+const STEPS = [
+  {
+    no:"01", day:"07", title:"课程规划设计",
+    desc:"完成课程整体规划表及视频制作形式设计；编导协助整理课程大纲、答疑解惑。",
+    branches:[
+      { name:"课程宣传片", cover:"covers/form-02.jpg", link:"https://qr61.cn/op7J8B/qVIw97K" },
+      { name:"剧情播报式", cover:"covers/form-04.jpg", link:"https://qr61.cn/op7J8B/qgiC4Ov" }
+    ]
+  },
+  {
+    no:"02", day:"10", title:"课程脚本编写",
+    desc:"教师编写课程脚本与 PPT；结合课程特点提供参考样例、PPT、讲稿、脚本。",
+    branches:[
+      { name:"笔录屏幕式", cover:"covers/form-01.jpg", link:"https://qr61.cn/op7J8B/qMcxaA4" },
+      { name:"手写板书法式", cover:"covers/form-06.jpg", link:"https://qr61.cn/op7J8B/qxhcbjs" }
+    ]
+  },
+  {
+    no:"03", day:"04", title:"课程录制",
+    desc:"正常录制以每天 15 节为基准，可多位教师同期拍摄；首次拍摄预留半天试录。",
+    branches:[
+      { name:"现场教学式", cover:"covers/form-05.jpg", link:"https://qr61.cn/op7J8B/q9xBAp9" },
+      { name:"影棚录播式", cover:"covers/form-09.jpg", link:"https://qr61.cn/op7J8B/qayaVAI" }
+    ]
+  },
+  {
+    no:"04", day:"30", title:"课程制作",
+    desc:"样片设计制作 7–10 天，定稿后批量制作；设计片头片尾、人名条、调色、背景板等元素。",
+    branches:[
+      { name:"动画传播式", cover:"covers/form-03.jpg", link:"https://qr61.cn/op7J8B/qfWtn9f" },
+      { name:"现场实操式", cover:"covers/form-08.jpg", link:"https://qr61.cn/op7J8B/qMqXONA" }
+    ]
+  },
+  {
+    no:"05", day:"05", title:"反馈修改",
+    desc:"教师审核视频，反馈修改意见并汇总给后期制作团队统一修改。",
+    branches:[
+      { name:"高端访谈式", cover:"covers/form-07.jpg", link:"https://qr61.cn/op7J8B/qmdHq3a" },
+      { name:"公开讲堂式", cover:"covers/form-10.jpg", link:"https://qr61.cn/op7J8B/qj3Yfs7" }
+    ]
+  },
+  {
+    no:"06", day:"03", title:"字幕添加",
+    desc:"所有视频定稿完成后，统一添加画面字幕文件。",
+    branches:[
+      { name:"实验室现场录像", cover:"covers/form-11.jpg", link:"https://qr61.cn/op7J8B/qo0YhLI" },
+      { name:"虚拟数字人式", cover:"covers/form-12.jpg", link:"https://qr61.cn/op7J8B/qvOHzJ6" }
+    ]
+  }
+];
+
+const nodes = [...document.querySelectorAll(".node")];
+const detail = document.getElementById("detail");
+const track = document.getElementById("track");
+const PLAY = '<svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg>';
+const ARROW = '<svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg>';
+
+function render(i){
+  const s = STEPS[i];
+  nodes.forEach((n, k) => n.classList.toggle("on", k === i));
+  const pct = (i / (STEPS.length - 1)) * 100;
+  track.style.setProperty("--progress", pct + "%");
+  track.style.setProperty("--progress-v", pct + "%");
+  detail.innerHTML = `
+    <div class="detail-top">
+      <div>
+        <div class="detail-id">STEP ${s.no} / 06 · ${s.day} 天</div>
+        <div class="detail-h">${s.title}</div>
+        <p class="detail-desc">${s.desc}</p>
+      </div>
+      <a class="watch-btn" href="${s.branches[0].link}" target="_blank" rel="noreferrer">${PLAY} 观看该环节样片</a>
+    </div>
+    <div class="branch-label">对应制作形式样片 · 点击直接进入视频</div>
+    <div class="branches">
+      ${s.branches.map(b => `
+        <a class="branch" href="${b.link}" target="_blank" rel="noreferrer">
+          <div class="branch-cover"><img src="${b.cover}" alt="${b.name}" loading="lazy"><span class="play">${PLAY}</span></div>
+          <div class="branch-txt">
+            <div class="branch-name">${b.name}</div>
+            <div class="branch-meta">点击播放样片 ${ARROW}</div>
+          </div>
+        </a>`).join("")}
+    </div>`;
+  detail.classList.remove("show");
+  void detail.offsetWidth;
+  detail.classList.add("show");
+}
+
+nodes.forEach((n, i) => n.querySelector(".hit").addEventListener("click", () => render(i)));
+render(0);
+</script>
+</body>
+</html>
