@@ -261,6 +261,14 @@ const detail = document.getElementById("detail");
 const track = document.getElementById("track");
 const PLAY = '<svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg>';
 const ARROW = '<svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6"/></svg>';
+const REMOTE = 'https://liangchen-edu.app.workbuddy.host/';
+document.addEventListener('error', function(e){
+  var t = e.target;
+  if (t && t.tagName === 'IMG' && t.dataset.remote && !t.dataset.fallback) {
+    t.dataset.fallback = '1';
+    t.src = t.dataset.remote;
+  }
+}, true);
 
 function render(i){
   const s = STEPS[i];
@@ -281,7 +289,7 @@ function render(i){
     <div class="branches">
       ${s.branches.map(b => `
         <a class="branch" href="${b.link}" target="_blank" rel="noreferrer">
-          <div class="branch-cover"><img src="${b.cover}" alt="${b.name}" loading="lazy"><span class="play">${PLAY}</span></div>
+          <div class="branch-cover"><img src="${b.cover}" data-remote="${REMOTE}${b.cover}?sharecode=LSTAUJOQAU" alt="${b.name}" loading="lazy"><span class="play">${PLAY}</span></div>
           <div class="branch-txt">
             <div class="branch-name">${b.name}</div>
             <div class="branch-meta">点击播放样片 ${ARROW}</div>
