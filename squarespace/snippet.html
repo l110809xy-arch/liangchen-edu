@@ -252,9 +252,34 @@
   .lc-float{position:fixed;right:24px;bottom:24px;z-index:60;display:inline-flex;align-items:center;gap:8px;background:var(--lc-brand);color:#fff;font-size: 14px;font-weight:500;padding:12px 18px;border-radius:30px;box-shadow:0 10px 28px rgba(31,90,158,.35)}
   .lc-float:hover{background:var(--lc-deep)}
 
+  /* ===== 服务分类 & 内容制作流程 ===== */
+  .lc-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .lc-cat{display:flex;flex-direction:column;padding:24px;border:1px solid var(--lc-line);border-radius:10px;background:#fff;transition:.3s;text-decoration:none}
+  .lc-cat:hover{border-color:#c9d8ec;box-shadow:0 12px 32px rgba(16,24,40,.09);transform:translateY(-3px)}
+  .lc-cat.feat{background:rgba(239,245,252,.5);border-color:rgba(31,90,158,.25)}
+  .lc-cat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .lc-cat-no{font-family:var(--lc-en);font-size: 15px;color:var(--lc-brand)}
+  .lc-cat-arw{font-size: 17px;color:var(--lc-mute);transition:.2s}
+  .lc-cat:hover .lc-cat-arw{color:var(--lc-brand);transform:translate(2px,-2px)}
+  .lc-cat h3{font-size: 18px;font-weight:600;color:var(--lc-ink);line-height:1.4;transition:color .2s}
+  .lc-cat:hover h3{color:var(--lc-brand)}
+  .lc-cat-en{font-family:var(--lc-en);font-size: 11px;letter-spacing:.16em;text-transform:uppercase;color:var(--lc-faint);margin-top:4px}
+  .lc-cat p{font-size: 14px;line-height:1.8;color:var(--lc-mute);margin:12px 0 18px;flex:1}
+  .lc-cat-tags{display:flex;flex-wrap:wrap;gap:6px;padding-top:14px;border-top:1px solid var(--lc-line)}
+  .lc-cat-tags span{font-size: 12px;color:var(--lc-soft);background:var(--lc-mist);border:1px solid var(--lc-line);padding:3px 8px;border-radius:4px}
+  .lc-cat-tags span.more{color:var(--lc-brand);background:rgba(239,245,252,.9);border-color:transparent}
+  .lc-flow{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px}
+  .lc-flow-item{border-top:1px solid var(--lc-line);padding:22px 16px 22px 0;transition:.25s}
+  .lc-flow-item:hover .lc-flow-no{color:var(--lc-brand)}
+  .lc-flow-h{display:flex;align-items:baseline;gap:12px}
+  .lc-flow-no{font-family:var(--lc-en);font-size: 32px;line-height:1;color:rgba(31,90,158,.35);transition:color .25s}
+  .lc-flow-h h3{font-size: 16px;font-weight:600;color:var(--lc-ink)}
+  .lc-flow-item p{font-size: 14px;line-height:1.8;color:var(--lc-mute);margin-top:12px}
+
   /* ===== 响应式 ===== */
   @media(max-width:1024px){
     .lc-navlinks,.lc-navcta{display:none}
+    .lc-cats,.lc-flow{grid-template-columns:repeat(2,1fr)}
     .lc-menubtn{display:block}
     .lc-hero-inner{grid-template-columns:1fr;gap:36px}
     .lc-tl{grid-template-columns:repeat(2,1fr)}
@@ -266,7 +291,7 @@
     .lc-figs{grid-template-columns:repeat(2,1fr)}
     .lc-fig:nth-child(2){border-right:0}
     .lc-fig:nth-child(-n+2){border-bottom:1px solid var(--lc-line)}
-    .lc-cards{grid-template-columns:1fr}
+    .lc-cards,.lc-cats,.lc-flow{grid-template-columns:1fr}
     .lc-grid5,.lc-grid2,.lc-contact .lc-g,.lc-footer .lc-r1{grid-template-columns:1fr}
     .lc-ach{grid-template-columns:repeat(2,1fr)}
     .lc-ach .lc-a:nth-child(2n){border-right:0}
@@ -499,7 +524,7 @@
 <div class="lc-nav">
   <div class="lc-wrap">
     <a class="lc-logo" href="#lc-hero"><img src="logo/logo-icon.png" width="34" height="34" alt="良辰集团" style="object-fit:contain"><span><span class="lc-n">良辰集团</span><br><span class="lc-e">创新教育技术 · 共享优质资源</span></span></a>
-    <div class="lc-navlinks"><a href="#lc-company">关于我们</a><a href="#lc-contents">服务内容</a><a href="#lc-process">服务流程</a><a href="#lc-promise">服务保障</a><a href="#lc-cases">项目案例</a><a href="#lc-courses">课程样片</a><a href="#lc-contact">联系我们</a></div>
+    <div class="lc-navlinks"><a href="#lc-company">关于我们</a><a href="#lc-services">服务分类</a><a href="#lc-production">内容制作</a><a href="#lc-contents">服务内容</a><a href="#lc-process">服务流程</a><a href="#lc-promise">服务保障</a><a href="#lc-cases">项目案例</a><a href="#lc-courses">课程样片</a><a href="#lc-contact">联系我们</a></div>
     <a class="lc-navcta" href="tel:17724801234">☎ 咨询热线</a>
     <button class="lc-menubtn" onclick="var n=document.querySelector('.lc-navlinks');n.style.display=n.style.display==='flex'?'none':'flex'">☰</button>
   </div>
@@ -600,11 +625,61 @@
     </div>
   </section>
 
+  <!-- ============ 服务分类 ============ -->
+  <section class="lc-sec" id="lc-services">
+    <div class="lc-wrap">
+      <div class="lc-sec-head lc-reveal">
+        <div class="lc-top"><span class="lc-mono">02</span><span class="lc-line"></span><span class="lc-eyebrow">Service Categories</span></div>
+        <h2>服务<span class="lc-gold">分类</span></h2>
+        <p class="lc-desc">围绕课程资源建设与制作，形成六类服务方向。点击任一分类可查看对应内容与案例。</p>
+        <div class="lc-rule"></div>
+      </div>
+      <div class="lc-cats lc-reveal">
+        <a class="lc-cat" href="#lc-contents">
+          <div class="lc-cat-top"><span class="lc-cat-no">01</span><span class="lc-cat-arw">&#8599;</span></div>
+          <h3>在线课程资源</h3><div class="lc-cat-en">Course Resources</div>
+          <p>围绕课程建设需求，提供微课视频、教学课件与习题等电子资源制作服务。</p>
+          <div class="lc-cat-tags"><span>微课视频</span><span>教学课件</span><span>习题</span></div>
+        </a>
+        <a class="lc-cat feat" href="#lc-courses" data-go="form">
+          <div class="lc-cat-top"><span class="lc-cat-no">02</span><span class="lc-cat-arw">&#8599;</span></div>
+          <h3>精品课程制作</h3><div class="lc-cat-en">Course Production</div>
+          <p>根据课程内容与教学场景匹配制作形式，提供从脚本、拍摄到后期合成的一体化制作。</p>
+          <div class="lc-cat-tags"><span>笔录屏幕式</span><span>课程宣传片</span><span>动画传播式</span><span>现场教学式</span><span>虚拟数字人式</span><span class="more">等 12 种形式</span></div>
+        </a>
+        <a class="lc-cat" href="#lc-service">
+          <div class="lc-cat-top"><span class="lc-cat-no">03</span><span class="lc-cat-arw">&#8599;</span></div>
+          <h3>动画设计制作</h3><div class="lc-cat-en">Animation Design</div>
+          <p>以动画辅助课程导入与原理展示，适配无法实拍或需要直观表达的教学内容。</p>
+          <div class="lc-cat-tags"><span>三维动画</span><span>二维动画</span><span>图文动画</span><span>图片动画</span><span>图形动画</span></div>
+        </a>
+        <a class="lc-cat" href="#lc-simulation">
+          <div class="lc-cat-top"><span class="lc-cat-no">04</span><span class="lc-cat-arw">&#8599;</span></div>
+          <h3>虚拟仿真实训</h3><div class="lc-cat-en">Virtual Simulation</div>
+          <p>覆盖装备制造、信息技术、建筑工程、汽车、化工、学前教育与中医等实训方向。</p>
+          <div class="lc-cat-tags"><span>虚拟数控加工</span><span>工业机器人</span><span>3D 打印</span><span>中医经穴 VR</span></div>
+        </a>
+        <a class="lc-cat" href="#lc-cases">
+          <div class="lc-cat-top"><span class="lc-cat-no">05</span><span class="lc-cat-arw">&#8599;</span></div>
+          <h3>专业资源库建设</h3><div class="lc-cat-en">Resource Libraries</div>
+          <p>参与国家级、省级专业教学资源库建设，形成面向专业教学的数字化资源体系。</p>
+          <div class="lc-cat-tags"><span>国家级资源库</span><span>省级资源库</span><span>专业教学资源</span></div>
+        </a>
+        <a class="lc-cat" href="#lc-company">
+          <div class="lc-cat-top"><span class="lc-cat-no">06</span><span class="lc-cat-arw">&#8599;</span></div>
+          <h3>课程申报与大赛服务</h3><div class="lc-cat-en">Application &amp; Contests</div>
+          <p>提供课程申报流程指导与大赛服务，由合作院校教师取得相应教学能力大赛成果。</p>
+          <div class="lc-cat-tags"><span>申报流程指导</span><span>课程制作支持</span><span>大赛服务</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ 建设内容清单 ============ -->
   <section class="lc-sec alt" id="lc-contents">
     <div class="lc-wrap">
       <div class="lc-sec-head lc-reveal">
-        <div class="lc-top"><span class="lc-mono">02</span><span class="lc-line"></span><span class="lc-eyebrow">Construction Content</span></div>
+        <div class="lc-top"><span class="lc-mono">03</span><span class="lc-line"></span><span class="lc-eyebrow">Construction Content</span></div>
         <h2>建设内容<span class="lc-gold">清单</span></h2>
         <p class="lc-desc">微课视频、教学课件、习题三类资源的建设要求。点击展开查看各项细则。</p>
         <div class="lc-rule"></div>
@@ -641,11 +716,35 @@
     </div>
   </section>
 
+  <!-- ============ 内容制作流程 ============ -->
+  <section class="lc-sec alt" id="lc-production">
+    <div class="lc-wrap">
+      <div class="lc-sec-head lc-reveal">
+        <div class="lc-top"><span class="lc-mono">04</span><span class="lc-line"></span><span class="lc-eyebrow">Content Production</span></div>
+        <h2>内容<span class="lc-gold">制作</span></h2>
+        <p class="lc-desc">从需求沟通到后期合成，九步衔接的课程资源制作流程。</p>
+        <div class="lc-rule"></div>
+      </div>
+      <div class="lc-flow lc-reveal">
+        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">01</span><h3>需求沟通</h3></div><p>课程顾问与教师团队现场交流，明确课程定位、教学目标与学习者，挖掘课程重点。</p></div>
+        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">02</span><h3>课程规划</h3></div><p>梳理课程结构与知识要点，划分模块和讲次，形成课程整体规划表与制作形式方案。</p></div>
+        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">03</span><h3>协调准备</h3></div><p>统筹拍摄时间、场地、人员与设备，完成灯光、化妆、收音等前期准备。</p></div>
+        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">04</span><h3>脚本设计</h3></div><p>教师编写课程脚本与 PPT，编导提供参考样例，协助优化教学内容与呈现方式。</p></div>
+        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">05</span><h3>课程拍摄</h3></div><p>按选定制作形式完成多机位、多角度拍摄，完整记录教师授课与实操示范。</p></div>
+        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">06</span><h3>素材整理</h3></div><p>对拍摄素材进行分类、筛选与整理，核对画面、声音和素材来源。</p></div>
+        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">07</span><h3>视频剪辑</h3></div><p>完成精准剪辑、调色、片头片尾、人名条与字幕，保证课程层次清晰。</p></div>
+        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">08</span><h3>动画特效</h3></div><p>按需加入三维、二维、图文等动画，辅助原理展示与教学内容表达。</p></div>
+        <div class="lc-flow-item"><div class="lc-flow-h"><span class="lc-flow-no">09</span><h3>后期合成</h3></div><p>完成配音、音效、动画与画面合成，输出符合技术标准的成片并交付。</p></div>
+      </div>
+      <p class="lc-note">以上环节依据建设方案中的课程设计、拍摄、剪辑、动画与交付要求归纳整理。</p>
+    </div>
+  </section>
+
   <!-- ============ 建设周期 ============ -->
   <section class="lc-sec" id="lc-process">
     <div class="lc-wrap">
       <div class="lc-sec-head lc-reveal">
-        <div class="lc-top"><span class="lc-mono">03</span><span class="lc-line"></span><span class="lc-eyebrow">Construction Timeline</span></div>
+        <div class="lc-top"><span class="lc-mono">05</span><span class="lc-line"></span><span class="lc-eyebrow">Construction Timeline</span></div>
         <h2>课程建设<span class="lc-gold">周期</span></h2>
         <p class="lc-desc">以每门课 40 节视频为基准，六阶段标准化流程。天数摘自建设方案节点规划。</p>
         <div class="lc-rule"></div>
@@ -665,7 +764,7 @@
   <section class="lc-sec" id="lc-service">
     <div class="lc-wrap">
       <div class="lc-sec-head lc-reveal">
-        <div class="lc-top"><span class="lc-mono">04</span><span class="lc-line"></span><span class="lc-eyebrow">Service Plan</span></div>
+        <div class="lc-top"><span class="lc-mono">06</span><span class="lc-line"></span><span class="lc-eyebrow">Service Plan</span></div>
         <h2>服务方案与<span class="lc-gold">团队</span></h2>
         <p class="lc-desc">技术人员配备齐全、分工明确。为本项目配备总负责人、项目经理、摄像团队、后期技术团队、售后服务人员等，从业年限均达到 3 年以上。</p>
         <div class="lc-rule"></div>
@@ -717,7 +816,7 @@
   <section class="lc-sec" id="lc-promise">
     <div class="lc-wrap">
       <div class="lc-sec-head lc-reveal">
-        <div class="lc-top"><span class="lc-mono">05</span><span class="lc-line"></span><span class="lc-eyebrow">Service Promise &amp; Quality</span></div>
+        <div class="lc-top"><span class="lc-mono">07</span><span class="lc-line"></span><span class="lc-eyebrow">Service Promise &amp; Quality</span></div>
         <h2>服务承诺与<span class="lc-gold">质量保证</span></h2>
         <p class="lc-desc">严格执行国家、行业及有关建设质量管理的法律、法规和规章制度，保证工程满足国家和行业施工验收规范要求。</p>
         <div class="lc-rule"></div>
@@ -761,7 +860,7 @@
   <section class="lc-sec" id="lc-company">
     <div class="lc-wrap">
       <div class="lc-sec-head lc-reveal">
-        <div class="lc-top"><span class="lc-mono">06</span><span class="lc-line"></span><span class="lc-eyebrow">Our Strength</span></div>
+        <div class="lc-top"><span class="lc-mono">08</span><span class="lc-line"></span><span class="lc-eyebrow">Our Strength</span></div>
         <h2>公司<span class="lc-gold">实力</span></h2>
         <p class="lc-desc">河南省良辰文化集团有限公司</p>
         <div class="lc-rule"></div>
@@ -873,7 +972,7 @@
 <section class="lc-sec alt" id="lc-cases">
     <div class="lc-wrap">
       <div class="lc-sec-head lc-reveal">
-        <div class="lc-top"><span class="lc-mono">07</span><span class="lc-line"></span><span class="lc-eyebrow">Cases &amp; Resources</span></div>
+        <div class="lc-top"><span class="lc-mono">09</span><span class="lc-line"></span><span class="lc-eyebrow">Cases &amp; Resources</span></div>
         <h2>案例与<span class="lc-gold">资源</span></h2>
         <p class="lc-desc">公司承建的资源库案例（等级严格按建设方案标注）及虚拟仿真实训覆盖领域。</p>
         <div class="lc-rule"></div>
@@ -900,7 +999,7 @@
         </table>
         <p class="lc-note">案例清单摘自建设方案「资源库案例部分展示」，等级按原文标注 · 来源：方案 P.76–78。</p>
       </div>
-      <div class="lc-blk lc-reveal" style="margin-top:60px">
+      <div class="lc-blk lc-reveal" id="lc-simulation" style="margin-top:60px">
         <div class="lc-tag">Virtual Simulation / 虚拟仿真实训资源</div>
         <div class="lc-sim">
           <div class="lc-c"><span>虚拟数控车床加工</span><span class="lc-i">01</span></div>
@@ -934,7 +1033,7 @@
 <section class="lc-sec lc-courses" id="lc-courses">
   <div class="lc-wrap">
     <div class="lc-sec-head lc-reveal">
-      <div class="lc-top"><span class="lc-mono">09</span><span class="lc-line"></span><span class="lc-eyebrow">Course Samples</span></div>
+      <div class="lc-top"><span class="lc-mono">10</span><span class="lc-line"></span><span class="lc-eyebrow">Course Samples</span></div>
       <h2>课程案例<span class="lc-gold">样片</span></h2>
       <p class="lc-desc">国家级在线课程与精品课程制作案例，点击封面即可观看课程样片。</p>
       <div class="lc-rule"></div>
@@ -1012,7 +1111,7 @@
 <section class="lc-sec lc-contact" id="lc-contact">
     <div class="lc-wrap">
       <div class="lc-sec-head lc-reveal">
-        <div class="lc-top"><span class="lc-mono">08</span><span class="lc-line"></span><span class="lc-eyebrow">Get in Touch</span></div>
+        <div class="lc-top"><span class="lc-mono">11</span><span class="lc-line"></span><span class="lc-eyebrow">Get in Touch</span></div>
         <h2>联系<span class="lc-gold">我们</span></h2>
         <p class="lc-desc">如需获取完整建设方案或进一步沟通项目细节，欢迎联系我们。</p>
         <div class="lc-rule"></div>
@@ -1046,7 +1145,7 @@
           <div class="lc-fdesc">创新教育技术 · 共享优质资源。以专业化、精准化服务，专注于教育信息化建设。</div>
         </div>
         <div class="lc-fgroups">
-          <div><div class="lc-fgt">关于我们</div><div class="lc-fgl"><a href="#lc-company">公司简介</a><a href="#lc-contents">服务内容</a><a href="#lc-process">服务流程</a></div></div>
+          <div><div class="lc-fgt">关于我们</div><div class="lc-fgl"><a href="#lc-company">公司简介</a><a href="#lc-services">服务分类</a><a href="#lc-production">内容制作</a><a href="#lc-process">服务流程</a></div></div>
           <div><div class="lc-fgt">服务保障</div><div class="lc-fgl"><a href="#lc-promise">服务承诺</a><a href="#lc-promise">质量保证</a><a href="#lc-cases">项目案例</a></div></div>
           <div><div class="lc-fgt">联系我们</div><div class="lc-fgl"><a href="tel:17724801234">咨询热线</a><a href="mailto:18625580690@163.com">电子邮箱</a><a href="#lc-contact">办公地址</a></div></div>
         </div>
@@ -1255,13 +1354,18 @@
   (function(){
     var tabs=document.querySelectorAll('.lc-courses .lc-tab');
     if(!tabs.length)return;
-    tabs.forEach(function(t){t.addEventListener('click',function(){
+    function activate(key){
       document.querySelectorAll('.lc-courses .lc-tab').forEach(function(x){x.classList.remove('on')});
       document.querySelectorAll('.lc-courses .lc-cbody').forEach(function(x){x.classList.remove('on')});
-      t.classList.add('on');
-      var body=document.querySelector('.lc-courses .lc-cbody[data-cbody="'+t.getAttribute('data-cg')+'"]');
+      var tab=document.querySelector('.lc-courses .lc-tab[data-cg="'+key+'"]');
+      if(tab)tab.classList.add('on');
+      var body=document.querySelector('.lc-courses .lc-cbody[data-cbody="'+key+'"]');
       if(body)body.classList.add('on');
-    })});
+    }
+    tabs.forEach(function(t){t.addEventListener('click',function(){activate(t.getAttribute('data-cg'))})});
+    document.querySelectorAll('.lc-cat[data-go]').forEach(function(a){
+      a.addEventListener('click',function(){activate(a.getAttribute('data-go'))});
+    });
   })();
 
 </script>

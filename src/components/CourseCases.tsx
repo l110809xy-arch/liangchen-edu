@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Play, Film } from "lucide-react"
 import { siteConfig } from "@/config/site"
@@ -9,6 +9,15 @@ const { groups } = siteConfig.courseCases
 export default function CourseCases() {
   const [active, setActive] = useState(groups[0].key)
   const group = groups.find((g) => g.key === active) ?? groups[0]
+
+  useEffect(() => {
+    const onGroup = (e: Event) => {
+      const key = (e as CustomEvent<string>).detail
+      if (groups.some((g) => g.key === key)) setActive(key)
+    }
+    window.addEventListener("lc:course-group", onGroup)
+    return () => window.removeEventListener("lc:course-group", onGroup)
+  }, [])
 
   return (
     <section id="courses" className="relative py-16 md:py-24 bg-mist/40">

@@ -10,9 +10,12 @@ import Gallery from "./components/Gallery"
 import Statement from "./components/Statement"
 import NumberWall from "./components/NumberWall"
 import Overview from "./components/Overview"
+import ServiceCategories from "./components/ServiceCategories"
 import Contents from "./components/Contents"
+import ProductionFlow from "./components/ProductionFlow"
 import Timeline from "./components/Timeline"
 import Service from "./components/Service"
+import Simulation from "./components/Simulation"
 import Guarantee from "./components/Guarantee"
 import Cases from "./components/Cases"
 import CourseCases from "./components/CourseCases"
@@ -76,9 +79,12 @@ export default function App() {
         <Statement />
         <NumberWall />
         <Overview />
+        <ServiceCategories />
         <Contents />
+        <ProductionFlow />
         <Timeline />
         <Service />
+        <Simulation />
         <Guarantee />
         <Cases />
         <CourseCases />

@@ -5,8 +5,8 @@ import { openContact } from "./ContactDialog"
 const { brand } = siteConfig
 
 const groups = [
-  { title: "关于我们", links: [{ l: "公司简介", h: "#company" }, { l: "服务内容", h: "#contents" }, { l: "服务流程", h: "#process" }] },
-  { title: "服务保障", links: [{ l: "服务承诺", h: "#promise" }, { l: "质量保证", h: "#promise" }, { l: "项目案例", h: "#cases" }] },
+  { title: "关于我们", links: [{ l: "公司简介", h: "#company" }, { l: "服务分类", h: "#services" }, { l: "内容制作", h: "#production" }, { l: "服务流程", h: "#process" }] },
+  { title: "服务保障", links: [{ l: "服务承诺", h: "#promise" }, { l: "虚拟仿真实训", h: "#simulation" }, { l: "项目案例", h: "#cases" }, { l: "课程样片", h: "#courses" }] },
   { title: "联系我们", links: [{ l: "咨询热线", h: "#contact", action: true }, { l: "电子邮箱", h: "#contact", action: true }, { l: "办公地址", h: "#contact" }] },
 ]
 

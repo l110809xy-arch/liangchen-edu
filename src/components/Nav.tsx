@@ -7,6 +7,8 @@ import { openContact } from "./ContactDialog"
 const links = [
   { label: "关于我们", href: "#company" },
   { label: "公司实景", href: "#gallery" },
+  { label: "服务分类", href: "#services" },
+  { label: "内容制作", href: "#production" },
   { label: "服务内容", href: "#contents" },
   { label: "服务流程", href: "#process" },
   { label: "服务保障", href: "#promise" },
@@ -71,13 +73,13 @@ export default function Nav() {
           </div>
         </a>
 
-        <div className="hidden lg:flex items-center gap-7">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-5">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
               className={cn(
-                "text-[15px] transition-colors py-2 relative",
+                "text-[14px] transition-colors py-2 relative whitespace-nowrap",
                 active === l.href
                   ? (scrolled ? "text-brand font-medium" : "text-white font-medium")
                   : (scrolled ? "text-ink-soft hover:text-brand" : "text-white/80 hover:text-white")
