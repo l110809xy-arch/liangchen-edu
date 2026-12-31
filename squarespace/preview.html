@@ -416,68 +416,116 @@
 
   /* ===== 服务流程：鱼骨图 ===== */
   /* 鱼骨图容器 */
-  .fb{position:relative;margin-top:56px;padding:0 0 10px}
-  .fb-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
-  .fb-row{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .fb-spine{position:relative;z-index:1;height:96px}
-  .fb-start,.fb-head{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;
-    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--muted)}
-  .fb-start{left:0;padding-right:12px;background:#fff}
-  .fb-head{right:0;padding-left:14px;background:#fff;display:flex;align-items:center;gap:8px;
-    color:var(--brand);font-weight:500}
-  .fb-head b{font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:600;color:var(--ink)}
-  .fb-head .arrow{display:inline-block;width:0;height:0;border:6px solid transparent;border-left-color:var(--brand)}
+  /* ===== 思维导图容器 ===== */
+/* ===== 思维导图容器 ===== */
+  .mm{position:relative;margin-top:52px}
+  .mm-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+  .mm-grid{position:relative;z-index:1;display:grid;
+    grid-template-columns:minmax(0,232px) minmax(0,214px) 174px minmax(0,214px) minmax(0,232px);
+    grid-template-rows:repeat(3,auto);gap:20px 16px;align-items:center}
+  .mm-group{display:contents}
 
-  .fb-item{display:flex;flex-direction:column;gap:10px}
-  .fb-top .fb-item{flex-direction:column-reverse}
-  .fb-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;
-    transition:border-color .25s,box-shadow .25s,transform .25s;cursor:pointer;position:relative}
-  .fb-card:hover,.fb-item.active .fb-card{border-color:var(--brand);
-    box-shadow:0 10px 28px rgba(31,90,158,.10);transform:translateY(-2px)}
-  .fb-card-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
-  .fb-no{width:24px;height:24px;border-radius:50%;background:var(--tint);color:var(--brand);
-    font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;display:grid;place-items:center}
-  .fb-day{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--brand);font-weight:600;line-height:1}
-  .fb-day small{font-family:"Noto Sans SC",sans-serif;font-size:12px;font-weight:400;color:var(--muted);margin-left:2px}
-  .fb-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:5px}
-  .fb-item.active .fb-title{color:var(--brand)}
-  .fb-desc{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+  .mm-core{grid-column:3;grid-row:1/4;align-self:center;justify-self:center;
+    width:166px;padding:24px 14px;text-align:center;border-radius:16px;
+    background:var(--lc-brand);color:#fff;box-shadow:0 16px 40px rgba(31,90,158,.18)}
+  .mm-core-logo{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:10px;padding:5px;
+    display:block;margin:0 auto 12px}
+  .mm-core-en{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.18em;opacity:.72}
+  .mm-core-t{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:600;margin:8px 0 6px;letter-spacing:.04em}
+  .mm-core-s{font-size:11px;opacity:.82;line-height:1.6}
 
-  .fb-twigs{display:flex;flex-direction:column;gap:8px;padding:0 8px}
-  .fb-sample{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
-    border-radius:8px;padding:7px 9px;transition:all .22s}
-  .fb-sample:hover{border-color:var(--brand);transform:translateX(3px);box-shadow:0 6px 18px rgba(31,90,158,.09)}
-  .fb-thumb{width:68px;aspect-ratio:16/9;flex:none;border-radius:5px;overflow:hidden;position:relative;background:#eef2f7}
-  .fb-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
-  .fb-sample:hover .fb-thumb img{transform:scale(1.08)}
-  .fb-play{position:absolute;inset:0;margin:auto;width:22px;height:22px;border-radius:50%;
+  .mm-branch{background:#fff;border:1px solid var(--lc-line);border-radius:12px;padding:14px 15px;
+    cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s;position:relative}
+  .mm-branch:hover,.mm-group.active .mm-branch{border-color:var(--lc-brand);
+    box-shadow:0 10px 26px rgba(31,90,158,.10);transform:translateY(-2px)}
+  .mm-branch-hd{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+  .mm-no{width:26px;height:26px;border-radius:8px;background:var(--lc-tint);color:var(--lc-brand);
+    font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;display:grid;place-items:center;flex:none}
+  .mm-group.active .mm-no{background:var(--lc-brand);color:#fff}
+  .mm-branch-hd svg{width:18px;height:18px;stroke:var(--lc-brand);fill:none;stroke-width:1.6;
+    stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .mm-day{margin-left:auto;font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600;
+    color:var(--lc-brand);line-height:1;white-space:nowrap}
+  .mm-day small{font-family:"Noto Sans SC",sans-serif;font-size:11px;font-weight:400;color:var(--lc-mute);margin-left:2px}
+  .mm-title{font-size:15px;font-weight:600;color:var(--lc-ink);line-height:1.35}
+  .mm-group.active .mm-title{color:var(--lc-brand)}
+  .mm-tag{font-size:11px;color:var(--lc-mute);margin-top:5px;font-family:"JetBrains Mono",monospace}
+  .mm-branch::after{content:"";position:absolute;top:50%;width:5px;height:5px;border-radius:50%;
+    background:var(--lc-brand);opacity:0;transition:opacity .25s}
+  .mm-group.active .mm-branch::after{opacity:1}
+
+  .mm-twigs{display:flex;flex-direction:column;gap:9px}
+  .mm-leaf{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--lc-line);
+    border-radius:9px;padding:7px 9px;transition:all .22s}
+  .mm-leaf:hover{border-color:var(--lc-brand);transform:translateX(-3px);box-shadow:0 6px 18px rgba(31,90,158,.09)}
+  .mm-right .mm-leaf:hover{transform:translateX(3px)}
+  .mm-thumb{width:70px;aspect-ratio:16/9;flex:none;border-radius:5px;overflow:hidden;position:relative;background:#eef2f7}
+  .mm-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+  .mm-leaf:hover .mm-thumb img{transform:scale(1.08)}
+  .mm-play{position:absolute;inset:0;margin:auto;width:22px;height:22px;border-radius:50%;
     background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.16)}
-  .fb-play svg{width:8px;height:8px;fill:var(--brand);margin-left:1px}
-  .fb-sample:hover .fb-play{background:var(--brand)}
-  .fb-sample:hover .fb-play svg{fill:#fff}
-  .fb-sname{font-size:12px;font-weight:600;color:var(--ink);line-height:1.35}
-  .fb-smeta{font-size:10px;color:var(--muted);margin-top:2px}
+  .mm-play svg{width:8px;height:8px;fill:var(--lc-brand);margin-left:1px}
+  .mm-leaf:hover .mm-play{background:var(--lc-brand)}
+  .mm-leaf:hover .mm-play svg{fill:#fff}
+  .mm-lname{font-size:12px;font-weight:600;color:var(--lc-ink);line-height:1.35}
+  .mm-lmeta{font-size:10px;color:var(--lc-mute);margin-top:2px;white-space:nowrap}
 
-  .foot{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.8}
+  /* 当前阶段原文说明 */
+  .mm-detail{margin-top:34px;border:1px solid var(--lc-line);border-radius:12px;background:var(--lc-mist);
+    padding:18px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .mm-detail-id{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;
+    color:var(--lc-brand);white-space:nowrap}
+  .mm-detail-t{font-size:15px;font-weight:600;white-space:nowrap}
+  .mm-detail-d{font-size:13px;color:var(--lc-soft);line-height:1.8;flex:1;min-width:260px;margin:0}
 
-  @media(max-width:960px){
-    .shell{padding:0 20px}
-    .sec{padding:44px 0 60px}
-    h1{font-size:30px}
-    .fb{margin-top:28px;padding-left:34px;display:flex;flex-direction:column}
-    .fb-top,.fb-bottom{display:contents}
-    .fb-spine{position:absolute;left:0;top:0;bottom:0;width:24px;height:auto}
-    .fb-start,.fb-head{display:none}
-    .fb-top .fb-item{flex-direction:column}
-    .fb-item[data-i="0"]{order:1}.fb-item[data-i="1"]{order:2}.fb-item[data-i="2"]{order:3}
-    .fb-item[data-i="3"]{order:4}.fb-item[data-i="4"]{order:5}.fb-item[data-i="5"]{order:6}
-    .fb-item{margin-bottom:22px}
-    .fb-card{padding:13px 14px}
-    .fb-twigs{flex-direction:row;padding:0;gap:8px}
-    .fb-sample{flex:1;min-width:0;padding:6px}
-    .fb-thumb{width:56px}
-    .fb-sname{font-size:11px}
-    .fb-smeta{display:none}
+  .foot{margin-top:26px;font-size:12px;color:var(--lc-mute);line-height:1.8}
+
+/* 桌面格位：左 01/02/03，右 04/05/06 */
+  .mm-group[data-i="0"] .mm-branch{grid-column:2;grid-row:1}
+  .mm-group[data-i="0"] .mm-twigs {grid-column:1;grid-row:1}
+  .mm-group[data-i="1"] .mm-branch{grid-column:2;grid-row:2}
+  .mm-group[data-i="1"] .mm-twigs {grid-column:1;grid-row:2}
+  .mm-group[data-i="2"] .mm-branch{grid-column:2;grid-row:3}
+  .mm-group[data-i="2"] .mm-twigs {grid-column:1;grid-row:3}
+  .mm-group[data-i="3"] .mm-branch{grid-column:4;grid-row:1}
+  .mm-group[data-i="3"] .mm-twigs {grid-column:5;grid-row:1}
+  .mm-group[data-i="4"] .mm-branch{grid-column:4;grid-row:2}
+  .mm-group[data-i="4"] .mm-twigs {grid-column:5;grid-row:2}
+  .mm-group[data-i="5"] .mm-branch{grid-column:4;grid-row:3}
+  .mm-group[data-i="5"] .mm-twigs {grid-column:5;grid-row:3}
+  .mm-group[data-i="0"] .mm-branch::after,
+  .mm-group[data-i="1"] .mm-branch::after,
+  .mm-group[data-i="2"] .mm-branch::after{right:-3px;top:50%;transform:translateY(-50%)}
+  .mm-group[data-i="3"] .mm-branch::after,
+  .mm-group[data-i="4"] .mm-branch::after,
+  .mm-group[data-i="5"] .mm-branch::after{left:-3px;top:50%;transform:translateY(-50%)}
+
+@media(max-width:1120px){
+    .mm-grid{grid-template-columns:minmax(0,206px) minmax(0,194px) 146px minmax(0,194px) minmax(0,206px);gap:16px 10px}
+    .mm-core{width:140px;padding:18px 10px}
+    .mm-thumb{width:60px}
+    .mm-lmeta{display:none}
+  }
+@media(max-width:960px){
+    .demo-tip{display:none}
+    .demo-mark span{display:none}
+    .mm{margin-top:28px;padding-left:28px}
+    .mm-grid{display:flex;flex-direction:column;gap:20px;align-items:stretch}
+    .mm-core{order:-1;width:auto;justify-self:stretch;display:flex;align-items:center;
+      gap:14px;text-align:left;padding:14px 16px;border-radius:12px}
+    .mm-core-logo{width:34px;height:34px;margin:0}
+    .mm-core-en{display:none}
+    .mm-core-t{font-size:17px;margin:0}
+    .mm-core-s{margin-left:auto;font-size:11px}
+    .mm-group{display:flex;flex-direction:column;gap:10px}
+    .mm-branch::after{display:none}
+    .mm-twigs{flex-direction:row;gap:8px}
+    .mm-leaf{flex:1;min-width:0;padding:6px}
+    .mm-thumb{width:56px}
+    .mm-lname{font-size:11px}
+    .mm-detail{margin-top:24px;padding:14px 16px;gap:8px}
+    .mm-detail-t{font-size:14px}
+    .mm-detail-d{min-width:0;flex-basis:100%}
   }
 
   /* ===== 响应式 ===== */
@@ -970,24 +1018,27 @@
     </div>
   </section>
 
-  <!-- ============ 建设周期 / 服务流程鱼骨图 ============ -->
+  <!-- ============ 建设周期 / 服务流程思维导图 ============ -->
   <section class="lc-sec" id="lc-process">
     <div class="lc-wrap">
       <div class="lc-sec-head lc-reveal">
         <div class="lc-top"><span class="lc-mono">05</span><span class="lc-line"></span><span class="lc-eyebrow">Our Process</span></div>
         <h2>服务<span class="lc-gold">流程</span></h2>
-        <p class="lc-desc">以每门课 40 节视频为基准，六阶段标准化建设流程。主脊串联各阶段，分支直达真实样片。</p>
+        <p class="lc-desc">以每门课 40 节视频为基准，六阶段标准化建设流程。每个阶段分支直达对应环节的代表性样片。</p>
         <div class="lc-rule"></div>
       </div>
-      <div class="fb" id="fb">
-        <svg class="fb-lines" id="fbLines" aria-hidden="true"></svg>
-        <div class="fb-row fb-top" id="fbTop"></div>
-        <div class="fb-spine" id="fbSpine">
-          <span class="fb-start">课程建设启动</span>
-          <span class="fb-head"><span class="arrow"></span><b>课程成片交付</b> 40 节 / 门</span>
+      <div class="mm" id="mm">
+        <svg class="mm-lines" id="mmLines" aria-hidden="true"></svg>
+        <div class="mm-grid" id="mmGrid">
+          <div class="mm-core" id="mmCore">
+            <img class="mm-core-logo" src="logo/logo-icon.png" alt="">
+            <div class="mm-core-en">COURSE BUILD</div>
+            <div class="mm-core-t">课程建设流程</div>
+            <div class="mm-core-s">6 阶段 · 40 节 / 门</div>
+          </div>
         </div>
-        <div class="fb-row fb-bottom" id="fbBottom"></div>
       </div>
+      <div class="mm-detail" id="mmDetail"></div>
       <p class="foot" style="margin-top:26px;font-size:12px;color:var(--lc-mute);line-height:1.8">以上天数节点摘自建设方案（以每门课 40 节视频为基准）。来源：建设方案 P.10；各阶段下的分支为对应环节的代表性制作形式样片，点击封面可直接打开视频页观看。</p>
     </div>
   </section>
@@ -1798,122 +1849,139 @@
   })();
 
 
-  // 服务流程鱼骨图：主脊 + 交错骨刺 + 样片分支直跳视频
+  // 服务流程思维导图：中心放射 + 曲线连接 + 样片分支直跳视频
   (function(){
-var STEPS = [
-  { no:"01", day:"07", title:"课程规划设计", desc:"完成课程整体规划表及视频制作形式设计；编导协助整理课程大纲、答疑解惑。",
-    samples:[{name:"课程宣传片",cover:"covers/form-02.jpg",link:"https://qr61.cn/op7J8B/qVIw97K"},{name:"剧情播报式",cover:"covers/form-04.jpg",link:"https://qr61.cn/op7J8B/qgiC4Ov"}] },
-  { no:"02", day:"10", title:"课程脚本编写", desc:"教师编写课程脚本与 PPT；结合课程特点提供参考样例、PPT、讲稿、脚本。",
-    samples:[{name:"笔录屏幕式",cover:"covers/form-01.jpg",link:"https://qr61.cn/op7J8B/qMcxaA4"},{name:"手写板书法式",cover:"covers/form-06.jpg",link:"https://qr61.cn/op7J8B/qxhcbjs"}] },
-  { no:"03", day:"04", title:"课程录制", desc:"正常录制以每天 15 节为基准，可多位教师同期拍摄；首次拍摄预留半天试录。",
-    samples:[{name:"现场教学式",cover:"covers/form-05.jpg",link:"https://qr61.cn/op7J8B/q9xBAp9"},{name:"影棚录播式",cover:"covers/form-09.jpg",link:"https://qr61.cn/op7J8B/qayaVAI"}] },
-  { no:"04", day:"30", title:"课程制作", desc:"样片设计制作 7–10 天，定稿后批量制作；设计片头片尾、人名条、调色、背景板等元素。",
-    samples:[{name:"动画传播式",cover:"covers/form-03.jpg",link:"https://qr61.cn/op7J8B/qfWtn9f"},{name:"现场实操式",cover:"covers/form-08.jpg",link:"https://qr61.cn/op7J8B/qMqXONA"}] },
-  { no:"05", day:"05", title:"反馈修改", desc:"教师审核视频，反馈修改意见并汇总给后期制作团队统一修改。",
-    samples:[{name:"高端访谈式",cover:"covers/form-07.jpg",link:"https://qr61.cn/op7J8B/qmdHq3a"},{name:"公开讲堂式",cover:"covers/form-10.jpg",link:"https://qr61.cn/op7J8B/qj3Yfs7"}] },
-  { no:"06", day:"03", title:"字幕添加", desc:"所有视频定稿完成后，统一添加画面字幕文件。",
-    samples:[{name:"实验室现场录像",cover:"covers/form-11.jpg",link:"https://qr61.cn/op7J8B/qo0YhLI"},{name:"虚拟数字人式",cover:"covers/form-12.jpg",link:"https://qr61.cn/op7J8B/qvOHzJ6"}] },
-];
-var PLAY = '<svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg>';
-var REMOTE = 'https://liangchen-edu.app.workbuddy.host/';
-document.addEventListener('error', function(e){
-  var t=e.target;
-  if(t && t.tagName==='IMG' && t.dataset.remote && !t.dataset.fallback){t.dataset.fallback='1';t.src=t.dataset.remote;}
-}, true);
-
-var topRow = document.getElementById('fbTop');
-var bottomRow = document.getElementById('fbBottom');
-STEPS.forEach(function(st,i){
-  var isTop = i % 2 === 0;
-  var el = document.createElement('div');
-  el.className = 'fb-item' + (isTop ? ' fb-up' : ' fb-down');
-  el.dataset.i = i;
-  el.innerHTML =
-    '<div class="fb-card"><div class="fb-card-hd"><span class="fb-no">'+st.no+'</span>'+
-      '<span class="fb-day">'+st.day+'<small>天</small></span></div>'+
-      '<div class="fb-title">'+st.title+'</div><p class="fb-desc">'+st.desc+'</p></div>'+
-    '<div class="fb-twigs">'+st.samples.map(function(b){
-      return '<a class="fb-sample" href="'+b.link+'" target="_blank" rel="noreferrer">'+
-        '<div class="fb-thumb"><img src="'+b.cover+'" data-remote="'+REMOTE+b.cover+'?sharecode=LSTAUJOQAU" alt="'+b.name+'" loading="lazy">'+
-        '<span class="fb-play">'+PLAY+'</span></div>'+
-        '<div><div class="fb-sname">'+b.name+'</div><div class="fb-smeta">点击直接播放 ↗</div></div></a>';
-    }).join('')+'</div>';
-  (isTop ? topRow : bottomRow).appendChild(el);
-});
-
-var items = [...document.querySelectorAll('.fb-item')];
-var fb = document.getElementById('fb');
-var svg = document.getElementById('fbLines');
-items.forEach(function(el){el.querySelector('.fb-card').addEventListener('click',function(){
-  items.forEach(function(x){x.classList.remove('active')});el.classList.add('active');draw();
-})});
-
-function draw(){
-  var R = fb.getBoundingClientRect();
-  var mobile = window.innerWidth <= 960;
-  svg.setAttribute('viewBox','0 0 '+R.width+' '+R.height);
-  var parts = [];
-  if(!mobile){
-    var sy = document.getElementById('fbSpine').getBoundingClientRect().top - R.top + 48;
-    var x1 = 92, x2 = R.width - 122;
-    // 主脊
-    parts.push('<line x1="'+x1+'" y1="'+sy+'" x2="'+x2+'" y2="'+sy+'" stroke="#1f5a9e" stroke-width="1.6"/>');
-    parts.push('<circle cx="'+x1+'" cy="'+sy+'" r="3.5" fill="#1f5a9e"/>');
-    parts.push('<circle cx="'+x2+'" cy="'+sy+'" r="4.5" fill="#1f5a9e"/>');
-    // 六根骨刺：主脊等距锚点 -> 上下交错卡片
-    items.forEach(function(el){
-      var i = Number(el.dataset.i);
-      var cr = el.querySelector('.fb-card').getBoundingClientRect();
-      var ax = x1 + (i + 0.5) * (x2 - x1) / 6;
-      var up = i % 2 === 0;
-      var cy = up ? cr.bottom - R.top : cr.top - R.top;
-      var cx = cr.left - R.left + cr.width/2;
-      var active = el.classList.contains('active');
-      var col = active ? '#1f5a9e' : '#9cb6d4';
-      parts.push('<circle cx="'+ax.toFixed(1)+'" cy="'+sy+'" r="'+(active?4:3)+'" fill="'+col+'"/>');
-      parts.push('<polyline points="'+ax.toFixed(1)+','+sy+' '+cx.toFixed(1)+','+cy.toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="'+(active?1.7:1.2)+'"/>');
-      // 卡片向外的细骨刺：沿卡片外侧走廊分叉，不穿过任何卡片
-      var br = el.querySelector('.fb-twigs').getBoundingClientRect();
-      var outerY = up ? cr.top - R.top : cr.bottom - R.top;
-      var railY = up ? br.top - R.top - 9 : br.bottom - R.top + 9;
-      var railX = br.left - R.left - 7;
-      parts.push('<polyline points="'+cx.toFixed(1)+','+outerY.toFixed(1)+' '+cx.toFixed(1)+','+railY.toFixed(1)+' '+railX.toFixed(1)+','+railY.toFixed(1)+'" fill="none" stroke="#9cb9db" stroke-width="1.2"/>');
-      [...el.querySelectorAll('.fb-sample')].forEach(function(sp){
-        var sr = sp.getBoundingClientRect();
-        var ty = sr.top - R.top + sr.height/2;
-        parts.push('<polyline points="'+railX.toFixed(1)+','+railY.toFixed(1)+' '+railX.toFixed(1)+','+ty.toFixed(1)+' '+(br.left-R.left).toFixed(1)+','+ty.toFixed(1)+'" fill="none" stroke="#9cb9db" stroke-width="1.2"/>');
-      });
-    });
-  }else{
-    var sx = 12;
-    parts.push('<line x1="'+sx+'" y1="12" x2="'+sx+'" y2="'+(R.height-12)+'" stroke="#1f5a9e" stroke-width="1.6"/>');
-    parts.push('<circle cx="'+sx+'" cy="12" r="3.5" fill="#1f5a9e"/>');
-    parts.push('<circle cx="'+sx+'" cy="'+(R.height-12)+'" r="4.5" fill="#1f5a9e"/>');
-    items.forEach(function(el){
-      var i = Number(el.dataset.i);
-      var cr = el.querySelector('.fb-card').getBoundingClientRect();
-      var ay = cr.top - R.top + 26;
-      var cx = cr.left - R.left;
-      var active = el.classList.contains('active');
-      var col = active ? '#1f5a9e' : '#9cb6d4';
-      parts.push('<circle cx="'+sx+'" cy="'+ay.toFixed(1)+'" r="'+(active?4:3)+'" fill="'+col+'"/>');
-      parts.push('<polyline points="'+sx+','+ay.toFixed(1)+' '+(cx-10).toFixed(1)+','+ay.toFixed(1)+' '+cx.toFixed(1)+','+(ay+10).toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="'+(active?1.7:1.2)+'"/>');
-      var br = el.querySelector('.fb-twigs').getBoundingClientRect();
-      var railY = br.top - R.top - 7;
-      parts.push('<line x1="'+cx.toFixed(1)+'" y1="'+(cr.bottom-R.top).toFixed(1)+'" x2="'+cx.toFixed(1)+'" y2="'+railY.toFixed(1)+'" stroke="#c9d9ec" stroke-width="1"/>');
-      [...el.querySelectorAll('.fb-sample')].forEach(function(sp){
-        var sr = sp.getBoundingClientRect();
-        var tx = sr.left - R.left + sr.width/2;
-        parts.push('<polyline points="'+cx.toFixed(1)+','+railY.toFixed(1)+' '+tx.toFixed(1)+','+railY.toFixed(1)+' '+tx.toFixed(1)+','+(br.top-R.top).toFixed(1)+'" fill="none" stroke="#c9d9ec" stroke-width="1"/>');
-      });
-    });
+  const STEPS = [
+    { no:"01", day:"07", title:"课程规划设计", icon:"M3 3h7v7H3z M14 3h7v4h-7z M14 11h7v10h-7z M3 14h7v7H3z",
+      desc:"完成课程整体规划表及视频制作形式设计；编导协助整理课程大纲、答疑解惑。",
+      samples:[{name:"课程宣传片",cover:"covers/form-02.jpg",link:"https://qr61.cn/op7J8B/qVIw97K"},{name:"剧情播报式",cover:"covers/form-04.jpg",link:"https://qr61.cn/op7J8B/qgiC4Ov"}] },
+    { no:"02", day:"10", title:"课程脚本编写", icon:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h6",
+      desc:"教师编写课程脚本与 PPT；结合课程特点提供参考样例、PPT、讲稿、脚本。",
+      samples:[{name:"笔录屏幕式",cover:"covers/form-01.jpg",link:"https://qr61.cn/op7J8B/qMcxaA4"},{name:"手写板书法式",cover:"covers/form-06.jpg",link:"https://qr61.cn/op7J8B/qxhcbjs"}] },
+    { no:"03", day:"04", title:"课程录制", icon:"M23 7l-7 5 7 5V7z M1 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5z",
+      desc:"正常录制以每天 15 节为基准，可多位教师同期拍摄；首次拍摄预留半天试录。",
+      samples:[{name:"现场教学式",cover:"covers/form-05.jpg",link:"https://qr61.cn/op7J8B/q9xBAp9"},{name:"影棚录播式",cover:"covers/form-09.jpg",link:"https://qr61.cn/op7J8B/qayaVAI"}] },
+    { no:"04", day:"30", title:"课程制作", icon:"M4 3h16v18H4z M4 7h16 M4 17h16 M8 3v18 M16 3v18",
+      desc:"样片设计制作 7–10 天，定稿后批量制作；设计片头片尾、人名条、调色、背景板等元素。",
+      samples:[{name:"动画传播式",cover:"covers/form-03.jpg",link:"https://qr61.cn/op7J8B/qfWtn9f"},{name:"现场实操式",cover:"covers/form-08.jpg",link:"https://qr61.cn/op7J8B/qMqXONA"}] },
+    { no:"05", day:"05", title:"反馈修改", icon:"M21 12a9 9 0 1 1-3-6.7 M21 3v6h-6",
+      desc:"教师审核视频，反馈修改意见并汇总给后期制作团队统一修改。",
+      samples:[{name:"高端访谈式",cover:"covers/form-07.jpg",link:"https://qr61.cn/op7J8B/qmdHq3a"},{name:"公开讲堂式",cover:"covers/form-10.jpg",link:"https://qr61.cn/op7J8B/qj3Yfs7"}] },
+    { no:"06", day:"03", title:"字幕添加", icon:"M4 5h16v14H4z M7 11h4 M13 11h4 M7 15h10",
+      desc:"所有视频定稿完成后，统一添加画面字幕文件。",
+      samples:[{name:"实验室现场录像",cover:"covers/form-11.jpg",link:"https://qr61.cn/op7J8B/qo0YhLI"},{name:"虚拟数字人式",cover:"covers/form-12.jpg",link:"https://qr61.cn/op7J8B/qvOHzJ6"}] },
+  ];
+  const PLAY = '<svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg>';
+  const REMOTE = 'https://liangchen-edu.app.workbuddy.host/';
+  document.addEventListener('error', function(e){
+    var t=e.target;
+    if(t && t.tagName==='IMG' && t.dataset.remote && !t.dataset.fallback){t.dataset.fallback='1';t.src=t.dataset.remote;}
+  }, true);
+  
+  const grid = document.getElementById('mmGrid');
+  const mm = document.getElementById('mm');
+  const svg = document.getElementById('mmLines');
+  const detail = document.getElementById('mmDetail');
+  let active = 0;
+  
+  STEPS.forEach(function(st,i){
+    var g = document.createElement('div');
+    g.className = 'mm-group' + (i < 3 ? ' mm-left' : ' mm-right');
+    g.dataset.i = i;
+    var branch = document.createElement('div');
+    branch.className = 'mm-branch';
+    branch.setAttribute('role','button');
+    branch.tabIndex = 0;
+    branch.innerHTML = '<div class="mm-branch-hd"><span class="mm-no">'+st.no+'</span>'+
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+st.icon+'"/></svg>'+
+      '<span class="mm-day">'+st.day+'<small>天</small></span></div>'+
+      '<div class="mm-title">'+st.title+'</div>'+
+      '<div class="mm-tag">2 个代表样片</div>';
+    var twigs = document.createElement('div');
+    twigs.className = 'mm-twigs';
+    twigs.innerHTML = st.samples.map(function(b){
+      return '<a class="mm-leaf" href="'+b.link+'" target="_blank" rel="noreferrer">'+
+        '<div class="mm-thumb"><img src="'+b.cover+'" data-remote="'+REMOTE+b.cover+'?sharecode=LSTAUJOQAU" alt="'+b.name+'" loading="lazy">'+
+        '<span class="mm-play">'+PLAY+'</span></div>'+
+        '<div><div class="mm-lname">'+b.name+'</div><div class="mm-lmeta">点击播放 ↗</div></div></a>';
+    }).join('');
+    g.appendChild(branch);
+    g.appendChild(twigs);
+    grid.appendChild(g);
+    function select(){ active = i; draw(); }
+    branch.addEventListener('click', select);
+    branch.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); select(); } });
+  });
+  
+  function bez(x1,y1,x2,y2){
+    var dx = Math.abs(x2-x1)*0.48;
+    return 'M '+x1.toFixed(1)+' '+y1.toFixed(1)+' C '+(x1+(x2>x1?dx:-dx)).toFixed(1)+' '+y1.toFixed(1)+
+      ', '+(x2-(x2>x1?dx:-dx)).toFixed(1)+' '+y2.toFixed(1)+', '+x2.toFixed(1)+' '+y2.toFixed(1);
   }
-  svg.innerHTML = parts.join('');
-}
-items[0].classList.add('active');
-window.addEventListener('resize', draw);
-window.addEventListener('load', draw);
-setTimeout(draw, 300);
+  
+  function draw(){
+    var R = mm.getBoundingClientRect();
+    if(!R.width || !R.height) return;
+    svg.setAttribute('viewBox','0 0 '+R.width+' '+R.height);
+    var core = document.getElementById('mmCore').getBoundingClientRect();
+    var mobile = window.innerWidth <= 960;
+    var parts = [];
+    var groups = [...grid.querySelectorAll('.mm-group')];
+  
+    groups.forEach(function(g){
+      var i = Number(g.dataset.i);
+      var left = i < 3;
+      var br = g.querySelector('.mm-branch').getBoundingClientRect();
+      var tw = g.querySelector('.mm-twigs');
+      var on = i === active;
+      var colMain = on ? '#1f5a9e' : '#a8c2df';
+      var colSub  = on ? '#7eaad9' : '#c9daee';
+  
+      if(!mobile){
+        // 中心主题 -> 主分支（贝塞尔曲线）
+        var sy = core.top - R.top + core.height * (left ? [0.26,0.50,0.74][i] : [0.26,0.50,0.74][i-3]);
+        var sx = left ? core.left - R.left : core.right - R.left;
+        var tx = left ? br.right - R.left : br.left - R.left;
+        var ty = br.top - R.top + br.height/2;
+        parts.push('<path d="'+bez(sx,sy,tx,ty)+'" fill="none" stroke="'+colMain+'" stroke-width="'+(on?2:1.3)+'"/>');
+        parts.push('<circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="'+(on?3.2:2.4)+'" fill="'+colMain+'"/>');
+  
+        // 主分支 -> 2 个样片子分支
+        var px = left ? br.left - R.left : br.right - R.left;
+        [...tw.querySelectorAll('.mm-leaf')].forEach(function(lf){
+          var lr = lf.getBoundingClientRect();
+          var lx = left ? lr.right - R.left : lr.left - R.left;
+          var ly = lr.top - R.top + lr.height/2;
+          parts.push('<path d="'+bez(px,ty,lx,ly)+'" fill="none" stroke="'+colSub+'" stroke-width="'+(on?1.4:1.1)+'"/>');
+        });
+      }else{
+        // 移动端：中心底部 -> 阶段卡左侧（贝塞尔曲线）
+        var csx = core.left - R.left + 14;
+        var csy = core.bottom - R.top;
+        var ctx = br.left - R.left;
+        var cty = br.top - R.top + br.height/2;
+        parts.push('<path d="'+bez(csx,csy,ctx,cty)+'" fill="none" stroke="'+colMain+'" stroke-width="'+(on?2:1.3)+'"/>');
+        // 阶段卡底部 -> 2 个样片顶部
+        var bx = br.left - R.left + br.width/2;
+        var by = br.bottom - R.top;
+        [...tw.querySelectorAll('.mm-leaf')].forEach(function(lf){
+          var lr = lf.getBoundingClientRect();
+          var ltx = lr.left - R.left + lr.width/2;
+          var lty = lr.top - R.top;
+          parts.push('<path d="'+bez(bx,by,ltx,lty)+'" fill="none" stroke="'+colSub+'" stroke-width="'+(on?1.4:1.1)+'"/>');
+        });
+      }
+      g.classList.toggle('active', on);
+    });
+    var st = STEPS[active];
+    detail.innerHTML = '<span class="mm-detail-id">STAGE '+st.no+' · '+st.day+' 天</span>'+
+      '<span class="mm-detail-t">'+st.title+'</span><p class="mm-detail-d">'+st.desc+'</p>';
+    svg.innerHTML = parts.join('');
+  }
+  window.addEventListener('resize', draw);
+  window.addEventListener('load', draw);
+  setTimeout(draw, 300);
+  if(typeof ResizeObserver!=='undefined') new ResizeObserver(draw).observe(mm);
   })();
 </script>
 

@@ -4,6 +4,15 @@ import SectionTitle from "./SectionTitle"
 
 const REMOTE = "https://liangchen-edu.app.workbuddy.host/"
 
+const ICONS = [
+  "M3 3h7v7H3z M14 3h7v4h-7z M14 11h7v10h-7z M3 14h7v7H3z",
+  "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h6",
+  "M23 7l-7 5 7 5V7z M1 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5z",
+  "M4 3h16v18H4z M4 7h16 M4 17h16 M8 3v18 M16 3v18",
+  "M21 12a9 9 0 1 1-3-6.7 M21 3v6h-6",
+  "M4 5h16v14H4z M7 11h4 M13 11h4 M7 15h10",
+]
+
 function PlayIcon() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -12,136 +21,91 @@ function PlayIcon() {
   )
 }
 
+function bez(x1: number, y1: number, x2: number, y2: number) {
+  const dx = Math.abs(x2 - x1) * 0.48
+  const d = x2 > x1 ? dx : -dx
+  return `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + d).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - d).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`
+}
+
 export default function Timeline() {
   const steps = siteConfig.timeline
   const [active, setActive] = useState(0)
-  const fbRef = useRef<HTMLDivElement>(null)
+  const mmRef = useRef<HTMLDivElement>(null)
+  const gridRef = useRef<HTMLDivElement>(null)
   const svgRef = useRef<SVGSVGElement>(null)
 
   useEffect(() => {
     const draw = () => {
-      const fb = fbRef.current
+      const mm = mmRef.current
+      const grid = gridRef.current
       const svg = svgRef.current
-      if (!fb || !svg) return
-      const R = fb.getBoundingClientRect()
-      if (!R.width || !R.height) return
+      if (!mm || !grid || !svg) return
+      const R = mm.getBoundingClientRect()
+      const core = grid.querySelector<HTMLElement>(".mm-core")?.getBoundingClientRect()
+      if (!R.width || !R.height || !core) return
       svg.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`)
-      const items = [...fb.querySelectorAll<HTMLElement>(".fb-item")]
       const mobile = window.innerWidth <= 960
       const parts: string[] = []
+      const groups = [...grid.querySelectorAll<HTMLElement>(".mm-group")]
 
-      if (!mobile) {
-        const spineEl = fb.querySelector<HTMLElement>("#fbSpine")
-        if (!spineEl) return
-        const sy = spineEl.getBoundingClientRect().top - R.top + spineEl.offsetHeight / 2
-        const x1 = 92
-        const x2 = R.width - 122
-        parts.push(`<line x1="${x1}" y1="${sy}" x2="${x2}" y2="${sy}" stroke="#1f5a9e" stroke-width="1.6"/>`)
-        parts.push(`<circle cx="${x1}" cy="${sy}" r="3.5" fill="#1f5a9e"/>`)
-        parts.push(`<circle cx="${x2}" cy="${sy}" r="4.5" fill="#1f5a9e"/>`)
+      groups.forEach((g) => {
+        const i = Number(g.dataset.i)
+        const left = i < 3
+        const br = g.querySelector<HTMLElement>(".mm-branch")!.getBoundingClientRect()
+        const tw = g.querySelector<HTMLElement>(".mm-twigs")!
+        const on = active === i
+        const colMain = on ? "#1f5a9e" : "#a8c2df"
+        const colSub = on ? "#7eaad9" : "#c9daee"
 
-        items.forEach((el) => {
-          const i = Number(el.dataset.i)
-          const cr = el.querySelector<HTMLElement>(".fb-card")!.getBoundingClientRect()
-          const ax = x1 + (i + 0.5) * (x2 - x1) / 6
-          const up = i % 2 === 0
-          const cy = up ? cr.bottom - R.top : cr.top - R.top
-          const cx = cr.left - R.left + cr.width / 2
-          const isActive = el.classList.contains("active")
-          const col = isActive ? "#1f5a9e" : "#9cb6d4"
-          parts.push(`<circle cx="${ax.toFixed(1)}" cy="${sy}" r="${isActive ? 4 : 3}" fill="${col}"/>`)
-          parts.push(`<polyline points="${ax.toFixed(1)},${sy} ${cx.toFixed(1)},${cy.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${isActive ? 1.7 : 1.2}"/>`)
-
-          const br = el.querySelector<HTMLElement>(".fb-twigs")!.getBoundingClientRect()
-          const outerY = up ? cr.top - R.top : cr.bottom - R.top
-          const railY = up ? br.top - R.top - 9 : br.bottom - R.top + 9
-          const railX = br.left - R.left - 7
-          parts.push(`<polyline points="${cx.toFixed(1)},${outerY.toFixed(1)} ${cx.toFixed(1)},${railY.toFixed(1)} ${railX.toFixed(1)},${railY.toFixed(1)}" fill="none" stroke="#9cb9db" stroke-width="1.2"/>`)
-          el.querySelectorAll<HTMLElement>(".fb-sample").forEach((sp) => {
-            const sr = sp.getBoundingClientRect()
-            const ty = sr.top - R.top + sr.height / 2
-            parts.push(`<polyline points="${railX.toFixed(1)},${railY.toFixed(1)} ${railX.toFixed(1)},${ty.toFixed(1)} ${(br.left - R.left).toFixed(1)},${ty.toFixed(1)}" fill="none" stroke="#9cb9db" stroke-width="1.2"/>`)
+        if (!mobile) {
+          const sy = core.top - R.top + core.height * [0.26, 0.5, 0.74][left ? i : i - 3]
+          const sx = left ? core.left - R.left : core.right - R.left
+          const tx = left ? br.right - R.left : br.left - R.left
+          const ty = br.top - R.top + br.height / 2
+          parts.push(`<path d="${bez(sx, sy, tx, ty)}" fill="none" stroke="${colMain}" stroke-width="${on ? 2 : 1.3}"/>`)
+          parts.push(`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${on ? 3.2 : 2.4}" fill="${colMain}"/>`)
+          const px = left ? br.left - R.left : br.right - R.left
+          tw.querySelectorAll<HTMLElement>(".mm-leaf").forEach((lf) => {
+            const lr = lf.getBoundingClientRect()
+            const lx = left ? lr.right - R.left : lr.left - R.left
+            const ly = lr.top - R.top + lr.height / 2
+            parts.push(`<path d="${bez(px, ty, lx, ly)}" fill="none" stroke="${colSub}" stroke-width="${on ? 1.4 : 1.1}"/>`)
           })
-        })
-      } else {
-        const sx = 12
-        parts.push(`<line x1="${sx}" y1="12" x2="${sx}" y2="${R.height - 12}" stroke="#1f5a9e" stroke-width="1.6"/>`)
-        parts.push(`<circle cx="${sx}" cy="12" r="3.5" fill="#1f5a9e"/>`)
-        parts.push(`<circle cx="${sx}" cy="${R.height - 12}" r="4.5" fill="#1f5a9e"/>`)
-        items.forEach((el) => {
-          const cr = el.querySelector<HTMLElement>(".fb-card")!.getBoundingClientRect()
-          const ay = cr.top - R.top + 26
-          const cx = cr.left - R.left
-          const isActive = el.classList.contains("active")
-          const col = isActive ? "#1f5a9e" : "#9cb6d4"
-          parts.push(`<circle cx="${sx}" cy="${ay.toFixed(1)}" r="${isActive ? 4 : 3}" fill="${col}"/>`)
-          parts.push(`<polyline points="${sx},${ay.toFixed(1)} ${(cx - 10).toFixed(1)},${ay.toFixed(1)} ${cx.toFixed(1)},${(ay + 10).toFixed(1)}" fill="none" stroke="${col}" stroke-width="${isActive ? 1.7 : 1.2}"/>`)
-
-          const br = el.querySelector<HTMLElement>(".fb-twigs")!.getBoundingClientRect()
-          const railY = br.top - R.top - 7
-          parts.push(`<line x1="${cx.toFixed(1)}" y1="${(cr.bottom - R.top).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${railY.toFixed(1)}" stroke="#9cb9db" stroke-width="1.2"/>`)
-          el.querySelectorAll<HTMLElement>(".fb-sample").forEach((sp) => {
-            const sr = sp.getBoundingClientRect()
-            const tx = sr.left - R.left + sr.width / 2
-            parts.push(`<polyline points="${cx.toFixed(1)},${railY.toFixed(1)} ${tx.toFixed(1)},${railY.toFixed(1)} ${tx.toFixed(1)},${(br.top - R.top).toFixed(1)}" fill="none" stroke="#9cb9db" stroke-width="1.2"/>`)
+        } else {
+          const csx = core.left - R.left + 14
+          const csy = core.bottom - R.top
+          const ctx = br.left - R.left
+          const cty = br.top - R.top + br.height / 2
+          parts.push(`<path d="${bez(csx, csy, ctx, cty)}" fill="none" stroke="${colMain}" stroke-width="${on ? 2 : 1.3}"/>`)
+          const bx = br.left - R.left + br.width / 2
+          const by = br.bottom - R.top
+          tw.querySelectorAll<HTMLElement>(".mm-leaf").forEach((lf) => {
+            const lr = lf.getBoundingClientRect()
+            const ltx = lr.left - R.left + lr.width / 2
+            const lty = lr.top - R.top
+            parts.push(`<path d="${bez(bx, by, ltx, lty)}" fill="none" stroke="${colSub}" stroke-width="${on ? 1.4 : 1.1}"/>`)
           })
-        })
-      }
+        }
+        g.classList.toggle("active", on)
+      })
       svg.innerHTML = parts.join("")
     }
 
     draw()
+    const timer = window.setTimeout(draw, 350)
     window.addEventListener("resize", draw)
     window.addEventListener("load", draw)
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(draw) : null
-    if (ro && fbRef.current) ro.observe(fbRef.current)
-    const timer = window.setTimeout(draw, 350)
+    if (ro && mmRef.current) ro.observe(mmRef.current)
     return () => {
+      window.clearTimeout(timer)
       window.removeEventListener("resize", draw)
       window.removeEventListener("load", draw)
-      window.clearTimeout(timer)
       ro?.disconnect()
     }
   }, [active])
 
-  const renderItem = (s: (typeof steps)[number], i: number) => (
-    <div key={s.title} data-i={i} className={`fb-item ${active === i ? "active" : ""}`}>
-      <div className="fb-card" role="button" tabIndex={0} onClick={() => setActive(i)}
-        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setActive(i) }}>
-        <div className="fb-card-hd">
-          <span className="fb-no">{String(i + 1).padStart(2, "0")}</span>
-          <span className="fb-day">{s.day}<small>{s.unit}</small></span>
-        </div>
-        <div className="fb-title">{s.title}</div>
-        <p className="fb-desc">{s.desc}</p>
-      </div>
-      <div className="fb-twigs">
-        {s.samples.map((b) => (
-          <a key={b.name} className="fb-sample" href={b.link} target="_blank" rel="noreferrer">
-            <div className="fb-thumb">
-              <img
-                src={b.cover}
-                alt={b.name}
-                loading="lazy"
-                onError={(e) => {
-                  const img = e.currentTarget
-                  if (!img.dataset.fallback) {
-                    img.dataset.fallback = "1"
-                    img.src = REMOTE + b.cover.replace(/^\//, "") + "?sharecode=LSTAUJOQAU"
-                  }
-                }}
-              />
-              <span className="fb-play"><PlayIcon /></span>
-            </div>
-            <div>
-              <div className="fb-sname">{b.name}</div>
-              <div className="fb-smeta">点击直接播放 ↗</div>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  )
+  const current = steps[active]
 
   return (
     <section id="process" className="relative py-16 md:py-24 bg-white">
@@ -149,24 +113,87 @@ export default function Timeline() {
         <SectionTitle
           en="Our Process"
           title={<>服务<span className="text-brand">流程</span></>}
-          desc="以每门课 40 节视频为基准，六阶段标准化建设流程。主脊串联各阶段，分支直达真实样片。"
+          desc="以每门课 40 节视频为基准，六阶段标准化建设流程。每个阶段分支直达对应环节的代表性样片。"
         />
 
-        <div className="fb" ref={fbRef}>
-          <svg className="fb-lines" id="fbLines" ref={svgRef} aria-hidden="true" />
-          <div className="fb-row fb-top" id="fbTop">
-            {steps.map((s, i) => (i % 2 === 0 ? renderItem(s, i) : null))}
+        <div className="mm" ref={mmRef}>
+          <svg className="mm-lines" aria-hidden="true" ref={svgRef} />
+          <div className="mm-grid" ref={gridRef}>
+            <div className="mm-core">
+              <img className="mm-core-logo" src="/logo/logo-icon.png" alt="" />
+              <div className="mm-core-en">COURSE BUILD</div>
+              <div className="mm-core-t">课程建设流程</div>
+              <div className="mm-core-s">6 阶段 · 40 节 / 门</div>
+            </div>
+            {steps.map((s, i) => (
+              <div
+                key={s.title}
+                data-i={i}
+                className={`mm-group ${i < 3 ? "mm-left" : "mm-right"} ${active === i ? "active" : ""}`}
+              >
+                <div
+                  className="mm-branch"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setActive(i)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault()
+                      setActive(i)
+                    }
+                  }}
+                >
+                  <div className="mm-branch-hd">
+                    <span className="mm-no">{String(i + 1).padStart(2, "0")}</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={ICONS[i] ?? ICONS[0]} />
+                    </svg>
+                    <span className="mm-day">
+                      {s.day}
+                      <small>{s.unit}</small>
+                    </span>
+                  </div>
+                  <div className="mm-title">{s.title}</div>
+                  <div className="mm-tag">2 个代表样片</div>
+                </div>
+                <div className="mm-twigs">
+                  {s.samples.map((b) => (
+                    <a key={b.name} className="mm-leaf" href={b.link} target="_blank" rel="noreferrer">
+                      <div className="mm-thumb">
+                        <img
+                          src={b.cover}
+                          alt={b.name}
+                          loading="lazy"
+                          onError={(e) => {
+                            const img = e.currentTarget
+                            if (!img.dataset.fallback) {
+                              img.dataset.fallback = "1"
+                              img.src = REMOTE + b.cover.replace(/^\//, "") + "?sharecode=LSTAUJOQAU"
+                            }
+                          }}
+                        />
+                        <span className="mm-play">
+                          <PlayIcon />
+                        </span>
+                      </div>
+                      <div>
+                        <div className="mm-lname">{b.name}</div>
+                        <div className="mm-lmeta">点击播放 ↗</div>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
-          <div className="fb-spine" id="fbSpine">
-            <span className="fb-start">课程建设启动</span>
-            <span className="fb-head">
-              <span className="arrow" />
-              <b>课程成片交付</b> 40 节 / 门
-            </span>
-          </div>
-          <div className="fb-row fb-bottom" id="fbBottom">
-            {steps.map((s, i) => (i % 2 === 1 ? renderItem(s, i) : null))}
-          </div>
+        </div>
+
+        <div className="mm-detail">
+          <span className="mm-detail-id">
+            STAGE {String(active + 1).padStart(2, "0")} · {current.day} 天
+          </span>
+          <span className="mm-detail-t">{current.title}</span>
+          <p className="mm-detail-d">{current.desc}</p>
         </div>
 
         <div className="mt-5 text-[13px] text-muted">
