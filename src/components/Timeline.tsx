@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { caseHref, slugFromCover } from "@/config/cases"
 import { siteConfig } from "@/config/site"
 import SectionTitle from "./SectionTitle"
 
@@ -72,18 +73,14 @@ export default function Timeline() {
             parts.push(`<path d="${bez(px, ty, lx, ly)}" fill="none" stroke="${colSub}" stroke-width="${on ? 1.4 : 1.1}"/>`)
           })
         } else {
-          const csx = core.left - R.left + 14
-          const csy = core.bottom - R.top
-          const ctx = br.left - R.left
-          const cty = br.top - R.top + br.height / 2
-          parts.push(`<path d="${bez(csx, csy, ctx, cty)}" fill="none" stroke="${colMain}" stroke-width="${on ? 2 : 1.3}"/>`)
-          const bx = br.left - R.left + br.width / 2
+          // 手机端：竖向目录，只绘制阶段到两个样片的短连接，避免长线穿过文字
+          const bx = br.left - R.left + br.width * 0.32
           const by = br.bottom - R.top
           tw.querySelectorAll<HTMLElement>(".mm-leaf").forEach((lf) => {
             const lr = lf.getBoundingClientRect()
-            const ltx = lr.left - R.left + lr.width / 2
+            const ltx = lr.left - R.left + lr.width * 0.32
             const lty = lr.top - R.top
-            parts.push(`<path d="${bez(bx, by, ltx, lty)}" fill="none" stroke="${colSub}" stroke-width="${on ? 1.4 : 1.1}"/>`)
+            parts.push(`<path d="${bez(bx, by, ltx, lty)}" fill="none" stroke="${on ? colMain : colSub}" stroke-width="${on ? 1.5 : 1.1}"/>`)
           })
         }
         g.classList.toggle("active", on)
@@ -158,7 +155,7 @@ export default function Timeline() {
                 </div>
                 <div className="mm-twigs">
                   {s.samples.map((b) => (
-                    <a key={b.name} className="mm-leaf" href={b.link} target="_blank" rel="noreferrer">
+                    <a key={b.name} className="mm-leaf" href={caseHref(slugFromCover(b.cover))}>
                       <div className="mm-thumb">
                         <img
                           src={b.cover}
@@ -178,7 +175,7 @@ export default function Timeline() {
                       </div>
                       <div>
                         <div className="mm-lname">{b.name}</div>
-                        <div className="mm-lmeta">点击播放 ↗</div>
+                        <div className="mm-lmeta">样片详情 ↗</div>
                       </div>
                     </a>
                   ))}
@@ -197,7 +194,7 @@ export default function Timeline() {
         </div>
 
         <div className="mt-5 text-[13px] text-muted">
-          以上天数节点摘自建设方案（以每门课 40 节视频为基准）。<span className="source-note">来源：建设方案 P.10</span>；各阶段下的分支为对应环节的代表性制作形式样片，点击封面可直接打开视频页观看。
+          以上天数节点摘自建设方案（以每门课 40 节视频为基准）。<span className="source-note">来源：建设方案 P.10</span>；各阶段下的分支为对应环节的代表性制作形式样片，点击即可进入良辰官网样片详情页观看。
         </div>
       </div>
     </section>

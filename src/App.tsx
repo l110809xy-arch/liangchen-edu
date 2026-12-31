@@ -23,6 +23,7 @@ import CTA from "./components/CTA"
 import Contact from "./components/Contact"
 import Footer from "./components/Footer"
 import FormsPage from "./components/FormsPage"
+import CasePage from "./components/CasePage"
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll()
@@ -65,27 +66,45 @@ function FloatingActions() {
   )
 }
 
-const isFormsRoute = () => window.location.hash === "#/forms"
+type Route = { name: "home" } | { name: "forms" } | { name: "case"; slug: string }
+
+const readRoute = (): Route => {
+  const hash = window.location.hash
+  if (hash === "#/forms") return { name: "forms" }
+  const m = hash.match(/^#\/case\/([a-z0-9-]+)$/i)
+  if (m) return { name: "case", slug: m[1].toLowerCase() }
+  return { name: "home" }
+}
 
 export default function App() {
   useTilt()
-  const [page, setPage] = useState<"home" | "forms">(() => (isFormsRoute() ? "forms" : "home"))
+  const [route, setRoute] = useState<Route>(readRoute)
 
   useEffect(() => {
-    const onHash = () => setPage(isFormsRoute() ? "forms" : "home")
+    const onHash = () => setRoute(readRoute())
     window.addEventListener("hashchange", onHash)
     return () => window.removeEventListener("hashchange", onHash)
   }, [])
 
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [page])
+  }, [route])
 
-  if (page === "forms") {
+  if (route.name === "forms") {
     return (
       <div className="relative min-h-screen bg-white text-ink font-sans">
         <ScrollProgress />
         <FormsPage />
+        <ContactDialog />
+      </div>
+    )
+  }
+
+  if (route.name === "case") {
+    return (
+      <div className="relative min-h-screen bg-white text-ink font-sans">
+        <ScrollProgress />
+        <CasePage slug={route.slug} />
         <ContactDialog />
       </div>
     )

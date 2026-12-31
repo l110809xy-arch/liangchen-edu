@@ -1,7 +1,10 @@
 import { motion } from "framer-motion"
-import { Boxes } from "lucide-react"
 import { siteConfig } from "@/config/site"
 import SectionTitle from "./SectionTitle"
+
+const columns = [0, 1, 2, 3].map((c) =>
+  siteConfig.simulation.filter((_, i) => i % 4 === c),
+)
 
 export default function Simulation() {
   return (
@@ -14,27 +17,33 @@ export default function Simulation() {
         />
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="card rounded-xl p-6 md:p-8 bg-white"
+          transition={{ duration: 0.55 }}
+          className="mt-10 grid lg:grid-cols-[0.55fr_1.45fr] gap-10 lg:gap-16 border-t border-line pt-9"
         >
-          <div className="flex items-center gap-2.5 mb-6">
-            <div className="w-8 h-8 rounded-lg bg-brand-tint grid place-items-center text-brand">
-              <Boxes size={16} />
-            </div>
-            <span className="text-[15px] font-semibold text-ink">实训方向</span>
-            <span className="source-note ml-auto">来源：建设方案 P.67–75</span>
+          <div>
+            <div className="eyebrow-mono">Directions</div>
+            <div className="mt-3 serif-en text-[56px] leading-none text-brand tabular">20</div>
+            <div className="mt-2 text-[15px] text-ink font-medium">个实训方向</div>
+            <div className="mt-5 source-note">来源：建设方案 P.67–75</div>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            {siteConfig.simulation.map((item) => (
-              <div
-                key={item}
-                className="rounded-lg border border-line bg-mist/50 px-3.5 py-3 text-[14px] text-ink-soft hover:border-brand/40 hover:text-brand hover:bg-brand-tint/40 transition-colors"
-              >
-                {item}
-              </div>
+
+          {/* 文字目录：无边框无方块，以细竖线与排版建立秩序 */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-7 md:divide-x md:divide-line">
+            {columns.map((col, ci) => (
+              <ul key={ci} className="space-y-3 md:pl-6 first:md:pl-0">
+                {col.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-[14px] leading-6 text-ink-soft hover:text-brand transition-colors"
+                  >
+                    <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-brand/40 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             ))}
           </div>
         </motion.div>

@@ -16,22 +16,22 @@
   .mm-core-t{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:600;margin:8px 0 6px;letter-spacing:.04em}
   .mm-core-s{font-size:11px;opacity:.82;line-height:1.6}
 
-  .mm-branch{background:#fff;border:1px solid var(--line,#e4e9f0);border-radius:12px;padding:14px 15px;
-    cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s;position:relative}
-  .mm-branch:hover,.mm-group.active .mm-branch{border-color:var(--brand,#1f5a9e);
-    box-shadow:0 10px 26px rgba(31,90,158,.10);transform:translateY(-2px)}
-  .mm-branch-hd{display:flex;align-items:center;gap:9px;margin-bottom:8px}
-  .mm-no{width:26px;height:26px;border-radius:8px;background:var(--tint,#eff5fc);color:var(--brand,#1f5a9e);
-    font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;display:grid;place-items:center;flex:none}
-  .mm-group.active .mm-no{background:var(--brand,#1f5a9e);color:#fff}
-  .mm-branch-hd svg{width:18px;height:18px;stroke:var(--brand,#1f5a9e);fill:none;stroke-width:1.6;
-    stroke-linecap:round;stroke-linejoin:round;flex:none}
-  .mm-day{margin-left:auto;font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600;
+  /* 主分支：无框排版式节点，只在底部留一条细线，避免与图例方块重复 */
+  .mm-branch{background:transparent;border:0;border-bottom:1px solid var(--line,#e4e9f0);
+    border-radius:0;padding:10px 4px 12px;cursor:pointer;transition:border-color .25s,opacity .25s;position:relative}
+  .mm-branch:hover,.mm-group.active .mm-branch{border-bottom-color:var(--brand,#1f5a9e);box-shadow:none;transform:none}
+  .mm-branch-hd{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+  .mm-no{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;line-height:1;
+    color:var(--brand,#1f5a9e);opacity:.55;flex:none}
+  .mm-group.active .mm-no{opacity:1}
+  .mm-branch-hd svg{width:16px;height:16px;stroke:var(--brand,#1f5a9e);fill:none;stroke-width:1.5;
+    stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.7}
+  .mm-day{margin-left:auto;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;
     color:var(--brand,#1f5a9e);line-height:1;white-space:nowrap}
   .mm-day small{font-family:"Noto Sans SC",sans-serif;font-size:11px;font-weight:400;color:var(--muted,#7b8798);margin-left:2px}
-  .mm-title{font-size:15px;font-weight:600;color:var(--ink,#1b2430);line-height:1.35}
+  .mm-title{font-size:17px;font-weight:600;color:var(--ink,#1b2430);line-height:1.35}
   .mm-group.active .mm-title{color:var(--brand,#1f5a9e)}
-  .mm-tag{font-size:11px;color:var(--muted,#7b8798);margin-top:5px;font-family:"JetBrains Mono",monospace}
+  .mm-tag{font-size:11px;color:var(--muted,#7b8798);margin-top:4px;font-family:"JetBrains Mono",monospace}
   .mm-branch::after{content:"";position:absolute;top:50%;width:5px;height:5px;border-radius:50%;
     background:var(--brand,#1f5a9e);opacity:0;transition:opacity .25s}
   .mm-group.active .mm-branch::after{opacity:1}
@@ -90,15 +90,17 @@
 @media(max-width:960px){
     .demo-tip{display:none}
     .demo-mark span{display:none}
-    .mm{margin-top:28px;padding-left:28px}
-    .mm-grid{display:flex;flex-direction:column;gap:20px;align-items:stretch}
+    .mm{margin-top:28px;padding-left:0}
+    .mm-grid{display:flex;flex-direction:column;gap:22px;align-items:stretch}
     .mm-core{order:-1;width:auto;justify-self:stretch;display:flex;align-items:center;
       gap:14px;text-align:left;padding:14px 16px;border-radius:12px}
     .mm-core-logo{width:34px;height:34px;margin:0}
     .mm-core-en{display:none}
     .mm-core-t{font-size:17px;margin:0}
     .mm-core-s{margin-left:auto;font-size:11px}
-    .mm-group{display:flex;flex-direction:column;gap:10px}
+    .mm-group{display:flex;flex-direction:column;gap:10px;border-left:2px solid #dce8f6;padding-left:14px;
+      transition:border-color .25s}
+    .mm-group.active{border-left-color:var(--brand,#1f5a9e)}
     .mm-branch::after{display:none}
     .mm-twigs{flex-direction:row;gap:8px}
     .mm-leaf{flex:1;min-width:0;padding:6px}

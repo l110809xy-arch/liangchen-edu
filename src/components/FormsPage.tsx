@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { ArrowLeft, Play, Film, Phone, ScanLine, ArrowUpRight } from "lucide-react"
+import { caseHref, slugFromCover } from "@/config/cases"
 import { siteConfig } from "@/config/site"
 import { Mark } from "./Nav"
 import { openContact } from "./ContactDialog"
@@ -67,7 +68,7 @@ export default function FormsPage() {
               精品课程<span className="text-brand">· 制作形式</span>
             </h1>
             <p className="mt-4 text-[16px] leading-8 text-muted max-w-2xl">
-              依据公司画册「精品课程 · 制作形式」与课程案例整理。以下为真实制作形式与可观看的课程样片，点击封面即可播放。
+              依据公司画册「精品课程 · 制作形式」与课程案例整理。以下为真实制作形式与可观看的课程样片，点击进入良辰官网样片详情页播放。
             </p>
             <div className="mt-8 flex flex-wrap gap-8">
               <div>
@@ -90,16 +91,14 @@ export default function FormsPage() {
                 <div className="eyebrow-mono">12 Forms</div>
                 <h2 className="mt-2 serif-display text-[26px] md:text-[32px] text-ink">制作形式图例</h2>
               </div>
-              <div className="hidden sm:block text-[13px] text-muted">点击任一形式，观看对应样片</div>
+              <div className="hidden sm:block text-[13px] text-muted">点击任一形式，进入样片详情页</div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {formGroup.items.map((item, i) => (
                 <motion.a
                   key={item.name}
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={caseHref(slugFromCover(item.cover))}
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -166,40 +165,42 @@ export default function FormsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.25 }}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+                className="border-t border-line"
               >
-                {filtered.map((item) => (
+                {filtered.map((item, i) => (
                   <a
                     key={`${tab}-${item.name}`}
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group card rounded-xl overflow-hidden bg-white hover:shadow-lift hover:-translate-y-0.5 transition-all block"
+                    href={caseHref(slugFromCover(item.cover))}
+                    className="group flex items-center gap-4 md:gap-7 py-4 border-b border-line hover:pl-2 transition-all"
                   >
-                    <div className="relative aspect-video overflow-hidden bg-brand/5">
+                    <span className="hidden sm:block font-mono text-[12px] text-brand/70 w-7 shrink-0">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div className="w-[116px] md:w-[150px] aspect-video overflow-hidden bg-brand/5 shrink-0 relative">
                       <img
                         src={item.cover ?? item.qr}
                         alt={`${item.name} 课程样片封面`}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <span className="absolute inset-0 grid place-items-center">
-                        <span className="w-12 h-12 rounded-full bg-white/90 grid place-items-center group-hover:scale-110 transition-transform">
-                          <Play size={19} className="text-brand fill-brand ml-0.5" />
+                      <span className="absolute inset-0 grid place-items-center opacity-0 group-hover:opacity-100 transition-opacity bg-ink/20">
+                        <span className="w-9 h-9 rounded-full bg-white/95 grid place-items-center">
+                          <Play size={13} className="text-brand fill-brand ml-0.5" />
                         </span>
                       </span>
-                      <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-ink/55 text-white text-[11px]">
-                        <Film size={12} /> 样片
-                      </span>
                     </div>
-                    <div className="p-4">
-                      <div className="text-[15px] text-ink font-medium leading-snug min-h-[42px] flex items-start">
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[15px] md:text-[16px] text-ink font-medium group-hover:text-brand transition-colors leading-snug">
                         {item.name}
                       </div>
-                      <div className="mt-2 inline-flex items-center gap-1.5 text-[13px] text-brand">
-                        <Play size={12} className="fill-brand" /> 点击观看样片
-                      </div>
+                      {item.groupLabel && tab === "all" && (
+                        <div className="mt-1 text-[12px] text-muted">{item.groupLabel}</div>
+                      )}
                     </div>
+                    <span className="hidden md:inline-flex items-center gap-1.5 text-[13px] text-muted group-hover:text-brand shrink-0 transition-colors">
+                      <Film size={13} /> 样片详情
+                    </span>
+                    <ArrowUpRight size={17} className="text-muted group-hover:text-brand shrink-0" />
                   </a>
                 ))}
               </motion.div>
