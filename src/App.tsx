@@ -3,6 +3,7 @@ import { Phone, ArrowUp } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useTilt } from "./hooks/useTilt"
 import ContactDialog, { openContact } from "./components/ContactDialog"
+import VideoPlayerModal from "./components/VideoPlayerModal"
 import Nav from "./components/Nav"
 import Hero from "./components/Hero"
 import Company from "./components/Company"
@@ -96,6 +97,7 @@ export default function App() {
         <ScrollProgress />
         <FormsPage />
         <ContactDialog />
+        <VideoPlayerModal />
       </div>
     )
   }
@@ -106,6 +108,7 @@ export default function App() {
         <ScrollProgress />
         <CasePage slug={route.slug} />
         <ContactDialog />
+        <VideoPlayerModal />
       </div>
     )
   }
@@ -138,6 +141,7 @@ export default function App() {
       <Footer />
       <FloatingActions />
       <ContactDialog />
+      <VideoPlayerModal />
     </div>
   )
 }

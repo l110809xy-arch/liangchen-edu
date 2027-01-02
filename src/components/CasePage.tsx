@@ -1,25 +1,37 @@
-import { motion } from "framer-motion"
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  ExternalLink,
-  Film,
-  Phone,
-  Play,
-  ScanLine,
-} from "lucide-react"
+import { useEffect, useState } from "react"
+import { ArrowLeft, ArrowUpRight, Phone, Play, RefreshCw, ScanLine } from "lucide-react"
 import { caseHref, getCase, relatedCases } from "@/config/cases"
+import { getVideos } from "@/config/videos"
+import { fetchFreshVideoUrls } from "@/lib/videoUrl"
 import { siteConfig } from "@/config/site"
 import { Mark } from "./Nav"
 import { openContact } from "./ContactDialog"
+import { openVideo } from "./VideoPlayerModal"
 
 type Props = { slug: string }
 
 export default function CasePage({ slug }: Props) {
   const item = getCase(slug)
   const related = relatedCases(slug)
+  const videos = getVideos(slug)
+  const [index, setIndex] = useState(0)
+  const [fresh, setFresh] = useState<Record<string, string>>({})
+  const [error, setError] = useState(false)
+  const [retrying, setRetrying] = useState(false)
 
-  if (!item) {
+  useEffect(() => {
+    setIndex(0)
+    setError(false)
+    setFresh({})
+    if (!videos.length) return
+    let alive = true
+    fetchFreshVideoUrls(videos[0].shortLink).then((map) => {
+      if (alive) setFresh(map)
+    })
+    return () => { alive = false }
+  }, [slug])
+
+  if (!item || !videos.length) {
     return (
       <div className="min-h-screen bg-white text-ink font-sans flex flex-col">
         <header className="border-b border-line">
@@ -42,6 +54,17 @@ export default function CasePage({ slug }: Props) {
         </main>
       </div>
     )
+  }
+
+  const current = videos[index]
+  const src = fresh[current.base] || current.url
+
+  const retry = async () => {
+    setRetrying(true)
+    const map = await fetchFreshVideoUrls(current.shortLink)
+    setFresh((p) => ({ ...p, ...map }))
+    setError(false)
+    setRetrying(false)
   }
 
   return (
@@ -83,93 +106,98 @@ export default function CasePage({ slug }: Props) {
       </header>
 
       <main>
-        {/* 头部：编辑式左右分栏，无方块卡片 */}
-        <section className="py-14 md:py-20 border-b border-line">
+        <section className="py-12 md:py-16 border-b border-line">
           <div className="section-shell">
             <div className="flex flex-wrap items-center gap-3 text-[13px]">
               <span className="eyebrow-mono">{item.groupLabel}</span>
               <span className="text-line">·</span>
               <span className="font-mono text-muted">NO. {String(item.index).padStart(2, "0")}</span>
               <span className="text-line">·</span>
-              <span className="text-muted">信息来源：公司画册 P.22–24</span>
+              <span className="text-muted">共 {videos.length} 个视频 · 信息来源：公司画册 P.22–24</span>
             </div>
 
             <h1 className="mt-5 serif-display text-[32px] md:text-[50px] leading-[1.25] text-ink max-w-4xl">
               {item.name}
             </h1>
 
-            <div className="mt-10 grid lg:grid-cols-[1.35fr_0.65fr] gap-10 lg:gap-14 items-center">
-              {/* 真实封面 + 播放入口 */}
-              <motion.a
-                href={item.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="group relative block w-full aspect-video overflow-hidden bg-mist"
-              >
-                <img
-                  src={item.cover}
-                  alt={`${item.name} 课程样片封面`}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-ink/5 to-transparent" />
-                <span className="absolute inset-0 grid place-items-center">
-                  <span className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-white/95 shadow-lift grid place-items-center group-hover:scale-110 transition-transform">
-                    <Play size={26} className="text-brand fill-brand ml-1" />
+            <div className="mt-10 grid lg:grid-cols-[1.35fr_0.65fr] gap-10 lg:gap-14 items-start">
+              {/* 页面内直接播放，不跳转 */}
+              <div>
+                <div className="w-full aspect-video bg-black relative">
+                  <video
+                    key={src}
+                    src={src}
+                    poster={item.cover}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    onError={() => setError(true)}
+                    className="w-full h-full object-contain"
+                  />
+                  {error && (
+                    <div className="absolute inset-0 bg-black/80 text-white flex flex-col items-center justify-center gap-3 px-6 text-center">
+                      <div className="text-[14px]">播放地址暂时失效</div>
+                      <button
+                        type="button"
+                        onClick={retry}
+                        disabled={retrying}
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-brand text-white text-[14px] rounded-lg"
+                      >
+                        <RefreshCw size={14} className={retrying ? "animate-spin" : ""} />
+                        {retrying ? "获取中" : "重新获取播放地址"}
+                      </button>
+                    </div>
+                  )}
+                </div>
+                <div className="mt-3 flex items-center gap-2 text-[14px] text-ink font-medium">
+                  <span className="font-mono text-brand text-[12px]">
+                    {String(index + 1).padStart(2, "0")} / {String(videos.length).padStart(2, "0")}
                   </span>
-                </span>
-                <span className="absolute bottom-4 left-5 inline-flex items-center gap-1.5 text-white text-[13px] tracking-wide">
-                  <Film size={14} /> 点击封面播放课程样片
-                </span>
-              </motion.a>
+                  <span>{current.title}</span>
+                </div>
+              </div>
 
-              {/* 观看与咨询 */}
               <div className="lg:border-l lg:border-line lg:pl-10">
-                <div className="eyebrow-mono">Sample Video</div>
+                <div className="eyebrow-mono">Sample Videos</div>
                 <h2 className="mt-3 text-[20px] md:text-[22px] font-semibold text-ink leading-snug">
-                  观看课程样片
+                  本组全部 {videos.length} 个视频
                 </h2>
-                <p className="mt-3 text-[15px] leading-8 text-muted">
-                  本页为良辰文化官网课程样片详情页。课程样片视频由课程方平台托管，点击下方按钮将在新窗口打开原视频页面播放。
+                <p className="mt-2 text-[14px] leading-7 text-muted">
+                  点击任一条即可在左侧直接播放，无需跳转外部页面。
                 </p>
 
-                <div className="mt-7 flex flex-col gap-3">
-                  <a
-                    href={item.source}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-[15px] font-medium text-white"
-                  >
-                    <Play size={16} className="fill-white" /> 播放课程样片
-                    <ExternalLink size={15} className="opacity-75" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={openContact}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg border border-line text-[15px] text-ink hover:text-brand hover:border-brand/40 transition-colors"
-                  >
-                    <Phone size={16} /> 咨询更多课程样片
-                  </button>
+                <div className="mt-5 border-t border-line max-h-[420px] overflow-y-auto">
+                  {videos.map((v, i) => (
+                    <button
+                      key={`${v.slug}-${i}`}
+                      type="button"
+                      onClick={() => { setIndex(i); setError(false) }}
+                      className={`w-full flex items-center gap-3 py-3 border-b border-line text-left transition-colors ${
+                        i === index ? "text-brand font-medium" : "text-ink-soft hover:text-brand"
+                      }`}
+                    >
+                      <span className="font-mono text-[11px] opacity-70 w-6 shrink-0">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <Play size={11} className={i === index ? "fill-brand shrink-0" : "shrink-0 opacity-50"} />
+                      <span className="text-[14px] truncate flex-1">{v.title}</span>
+                    </button>
+                  ))}
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-line flex flex-wrap gap-x-8 gap-y-3 text-[13px] text-muted">
-                  <div>
-                    <div className="text-ink font-medium">{item.groupLabel.split(" · ")[0]}</div>
-                    <div className="mt-1">课程类别</div>
-                  </div>
-                  <div>
-                    <div className="font-mono text-ink font-medium">{item.slug.toUpperCase()}</div>
-                    <div className="mt-1">样片编号</div>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={openContact}
+                  className="mt-6 w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-line text-[14px] text-ink hover:text-brand hover:border-brand/40 transition-colors"
+                >
+                  <Phone size={15} /> 咨询更多课程样片
+                </button>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 同类推荐：文字列表行，不做方块卡 */}
+        {/* 同类推荐：点击就地播放 */}
         <section className="py-14 md:py-20">
           <div className="section-shell">
             <div className="flex items-end justify-between gap-4 mb-6">
@@ -187,6 +215,7 @@ export default function CasePage({ slug }: Props) {
                 <a
                   key={r.slug}
                   href={caseHref(r.slug)}
+                  onClick={(e) => { e.preventDefault(); openVideo(r.slug) }}
                   className="group flex items-center gap-4 md:gap-6 py-4 border-b border-line hover:pl-2 transition-all"
                 >
                   <div className="w-[104px] md:w-[132px] aspect-video overflow-hidden bg-mist shrink-0">
@@ -203,14 +232,13 @@ export default function CasePage({ slug }: Props) {
                       {r.name}
                     </div>
                   </div>
-                  <ArrowUpRight size={18} className="text-muted group-hover:text-brand shrink-0 transition-colors" />
+                  <Play size={15} className="text-muted group-hover:text-brand fill-current shrink-0" />
                 </a>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 微信咨询条 */}
         <section className="py-12 bg-mist/50 border-t border-line">
           <div className="section-shell flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>

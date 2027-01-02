@@ -1,10 +1,12 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { ArrowLeft, Play, Film, Phone, ScanLine, ArrowUpRight } from "lucide-react"
+import { ArrowLeft, Play, Film, Phone, ScanLine } from "lucide-react"
 import { caseHref, slugFromCover } from "@/config/cases"
+import { allVideos, getVideos } from "@/config/videos"
 import { siteConfig } from "@/config/site"
 import { Mark } from "./Nav"
 import { openContact } from "./ContactDialog"
+import { openVideo, openVideoByBase } from "./VideoPlayerModal"
 
 type TabKey = "all" | "ug" | "col" | "form"
 
@@ -68,7 +70,7 @@ export default function FormsPage() {
               精品课程<span className="text-brand">· 制作形式</span>
             </h1>
             <p className="mt-4 text-[16px] leading-8 text-muted max-w-2xl">
-              依据公司画册「精品课程 · 制作形式」与课程案例整理。以下为真实制作形式与可观看的课程样片，点击进入良辰官网样片详情页播放。
+              依据公司画册「精品课程 · 制作形式」与课程案例整理。以下为真实制作形式与 {allVideos.length} 个课程视频，点击即可在本页直接播放，无需跳转外部网站。
             </p>
             <div className="mt-8 flex flex-wrap gap-8">
               <div>
@@ -77,7 +79,11 @@ export default function FormsPage() {
               </div>
               <div>
                 <div className="serif-en text-[38px] leading-none text-brand tabular">{allItems.length}</div>
-                <div className="mt-1.5 text-[13px] text-muted">可观看课程样片</div>
+                <div className="mt-1.5 text-[13px] text-muted">课程案例</div>
+              </div>
+              <div>
+                <div className="serif-en text-[38px] leading-none text-brand tabular">{allVideos.length}</div>
+                <div className="mt-1.5 text-[13px] text-muted">可直接播放视频</div>
               </div>
               <div className="self-end text-[13px] text-muted">信息来源：公司画册 P.22–24</div>
             </div>
@@ -91,7 +97,7 @@ export default function FormsPage() {
                 <div className="eyebrow-mono">12 Forms</div>
                 <h2 className="mt-2 serif-display text-[26px] md:text-[32px] text-ink">制作形式图例</h2>
               </div>
-              <div className="hidden sm:block text-[13px] text-muted">点击任一形式，进入样片详情页</div>
+              <div className="hidden sm:block text-[13px] text-muted">点击任一形式，直接播放该形式全部视频</div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -99,6 +105,7 @@ export default function FormsPage() {
                 <motion.a
                   key={item.name}
                   href={caseHref(slugFromCover(item.cover))}
+                  onClick={(e) => { e.preventDefault(); openVideo(slugFromCover(item.cover)) }}
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -120,13 +127,65 @@ export default function FormsPage() {
                     <span className="absolute top-2.5 left-2.5 font-mono text-[11px] text-white bg-ink/55 px-2 py-0.5 rounded">
                       {String(i + 1).padStart(2, "0")}
                     </span>
+                    <span className="absolute top-2.5 right-2.5 text-[11px] text-white bg-brand/85 px-2 py-0.5 rounded">
+                      {getVideos(slugFromCover(item.cover)).length} 个视频
+                    </span>
                   </div>
                   <div className="px-4 py-3.5 flex items-center justify-between gap-2">
                     <span className="text-[15px] font-medium text-ink group-hover:text-brand transition-colors">{item.name}</span>
-                    <ArrowUpRight size={15} className="text-muted group-hover:text-brand shrink-0" />
+                    <Play size={13} className="text-muted group-hover:text-brand fill-current shrink-0" />
                   </div>
                 </motion.a>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 制作形式下全部真实视频逐条展示，点击即播 */}
+        <section className="py-14 md:py-20 bg-white border-b border-line">
+          <div className="section-shell">
+            <div className="flex items-end justify-between gap-4 mb-8 flex-wrap">
+              <div>
+                <div className="eyebrow-mono">All Production Form Videos</div>
+                <h2 className="mt-2 serif-display text-[26px] md:text-[32px] text-ink">制作形式 · 全部视频</h2>
+              </div>
+              <div className="text-[13px] text-muted">
+                12 种形式共 {formGroup.items.reduce((n, item) => n + getVideos(slugFromCover(item.cover)).length, 0)} 个视频，点击任一条直接播放
+              </div>
+            </div>
+
+            <div className="grid lg:grid-cols-2 gap-x-12 gap-y-8">
+              {formGroup.items.map((item, fi) => {
+                const slug = slugFromCover(item.cover)
+                const vids = getVideos(slug)
+                return (
+                  <div key={item.name}>
+                    <div className="flex items-baseline gap-3 pb-3 border-b border-line">
+                      <span className="font-mono text-[12px] text-brand">{String(fi + 1).padStart(2, "0")}</span>
+                      <h3 className="text-[17px] font-semibold text-ink">{item.name}</h3>
+                      <span className="ml-auto font-mono text-[12px] text-muted">{vids.length} 个视频</span>
+                    </div>
+                    <div className="divide-y divide-line/70">
+                      {vids.map((v, vi) => (
+                        <button
+                          key={`${v.slug}-${vi}`}
+                          type="button"
+                          onClick={() => openVideoByBase(slug, v.base)}
+                          className="group w-full flex items-center gap-3 py-2.5 text-left hover:pl-1.5 transition-all"
+                        >
+                          <span className="font-mono text-[11px] text-brand/70 w-6 shrink-0">
+                            {String(vi + 1).padStart(2, "0")}
+                          </span>
+                          <Play size={11} className="text-muted group-hover:text-brand fill-current shrink-0" />
+                          <span className="text-[14px] text-ink-soft group-hover:text-brand transition-colors truncate flex-1">
+                            {v.title}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )
+              })}
             </div>
           </div>
         </section>
@@ -171,6 +230,7 @@ export default function FormsPage() {
                   <a
                     key={`${tab}-${item.name}`}
                     href={caseHref(slugFromCover(item.cover))}
+                    onClick={(e) => { e.preventDefault(); openVideo(slugFromCover(item.cover)) }}
                     className="group flex items-center gap-4 md:gap-7 py-4 border-b border-line hover:pl-2 transition-all"
                   >
                     <span className="hidden sm:block font-mono text-[12px] text-brand/70 w-7 shrink-0">
@@ -198,9 +258,9 @@ export default function FormsPage() {
                       )}
                     </div>
                     <span className="hidden md:inline-flex items-center gap-1.5 text-[13px] text-muted group-hover:text-brand shrink-0 transition-colors">
-                      <Film size={13} /> 样片详情
+                      <Film size={13} /> 点击播放
                     </span>
-                    <ArrowUpRight size={17} className="text-muted group-hover:text-brand shrink-0" />
+                    <Play size={15} className="text-muted group-hover:text-brand fill-current shrink-0" />
                   </a>
                 ))}
               </motion.div>

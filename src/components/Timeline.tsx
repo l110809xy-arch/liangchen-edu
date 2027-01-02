@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { caseHref, slugFromCover } from "@/config/cases"
+import { openVideo } from "./VideoPlayerModal"
 import { siteConfig } from "@/config/site"
 import SectionTitle from "./SectionTitle"
 
@@ -155,7 +156,12 @@ export default function Timeline() {
                 </div>
                 <div className="mm-twigs">
                   {s.samples.map((b) => (
-                    <a key={b.name} className="mm-leaf" href={caseHref(slugFromCover(b.cover))}>
+                    <a
+                      key={b.name}
+                      className="mm-leaf"
+                      href={caseHref(slugFromCover(b.cover))}
+                      onClick={(e) => { e.preventDefault(); openVideo(slugFromCover(b.cover)) }}
+                    >
                       <div className="mm-thumb">
                         <img
                           src={b.cover}
@@ -175,7 +181,7 @@ export default function Timeline() {
                       </div>
                       <div>
                         <div className="mm-lname">{b.name}</div>
-                        <div className="mm-lmeta">样片详情 ↗</div>
+                        <div className="mm-lmeta">点击播放</div>
                       </div>
                     </a>
                   ))}
@@ -194,7 +200,7 @@ export default function Timeline() {
         </div>
 
         <div className="mt-5 text-[13px] text-muted">
-          以上天数节点摘自建设方案（以每门课 40 节视频为基准）。<span className="source-note">来源：建设方案 P.10</span>；各阶段下的分支为对应环节的代表性制作形式样片，点击即可进入良辰官网样片详情页观看。
+          以上天数节点摘自建设方案（以每门课 40 节视频为基准）。<span className="source-note">来源：建设方案 P.10</span>；各阶段下的分支为对应环节的代表性制作形式样片，点击即可在本页直接播放。
         </div>
       </div>
     </section>
